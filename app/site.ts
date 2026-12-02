@@ -6,9 +6,9 @@ import { catalogue } from './catalogue.ts'
 // added here appears in each of them.
 //
 // A section owns the first segment of the paths under it; `site.test.ts`
-// holds every path to a single owner. Brand, brand.kansolabs.org's page moved
-// here, also serves kanso-labs/brand's files under /brand, from public/brand/,
-// so no page of it may take a path one of those files has.
+// holds every path to a single owner. Brand, which was brand.kansolabs.org,
+// also serves the brand's files under /brand, from public/brand/, so no page
+// of it may take a path one of those files has.
 
 export const ORIGIN = 'https://design.kansolabs.org'
 export const NAME = 'Kanso'

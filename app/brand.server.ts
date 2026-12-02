@@ -1,25 +1,25 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-// The palette and its contrast pairs, read from the Brand section's copy of
-// kanso-labs/brand's colors/palette.json at build time, as brand's own page
-// read it: see app/brand.ts.
+import {
+  checkContrast,
+  contrastOf,
+  type Group,
+  type Palette,
+} from '../brand/scripts/contrast.ts'
+
+// The palette and its contrast pairs, read from public/brand/colors/
+// palette.json at build time. The pairs are brand/scripts/contrast.ts', which
+// `npm run brand:build` checks too: one list for both.
 
 const palette = JSON.parse(
   readFileSync(
     join(process.cwd(), 'public', 'brand', 'colors', 'palette.json'),
     'utf8',
   ),
-)
+) as Palette
 
-type Token = {
-  $description: string
-  $extensions?: { 'org.kansolabs.kui'?: Record<string, string[]> }
-  $value: string
-}
-type Group = Record<string, Token>
-
-const colours = palette.color as unknown as { core: Group; support: Group }
+const colours = palette.color
 
 // palette.json orders its keys by name, as every kanso-labs JSON file does;
 // the page shows them by importance.
@@ -83,60 +83,9 @@ export const swatches = {
   support: order.support.map((id) => swatch(colours.support, id)),
 }
 
-// WCAG 2.2 relative luminance and contrast ratio.
-function luminance(hex: string) {
-  const [r, g, b] = [1, 3, 5].map((i) => {
-    const c = parseInt(hex.slice(i, i + 2), 16) / 255
-    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
-  }) as [number, number, number]
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b
-}
-
-export function ratio(a: string, b: string) {
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x) as [
-    number,
-    number,
-  ]
-  return (hi + 0.05) / (lo + 0.05)
-}
-
-const { core, support } = colours
-const pairs: [Token, Token, number, string][] = [
-  [core.ink!, core.paper!, 4.5, 'Text and the logo on paper'],
-  [core.ink!, core.white!, 4.5, 'Text on cards and icon tiles'],
-  [core.ink!, support.container!, 4.5, 'Text on a filled container'],
-  [support.muted!, core.paper!, 4.5, 'Secondary text on paper'],
-  [support.muted!, core.white!, 4.5, 'Secondary text on cards'],
-  [support.outline!, core.paper!, 3, 'A control’s border on paper'],
-  [core.white!, core.ink!, 4.5, 'Text and the reversed logo on ink'],
-  [core.inkDark!, core.night!, 4.5, 'Text on night'],
-  [core.white!, core.night!, 3, 'The reversed logo on night'],
-  [support.mutedDark!, core.night!, 4.5, 'Secondary text on night'],
-  [support.outlineDark!, core.night!, 3, 'A control’s border on night'],
-  [
-    core.inkDark!,
-    support.containerDark!,
-    4.5,
-    'Text on a filled container, dark',
-  ],
-  [core.black!, core.white!, 3, 'The one-colour logo in print'],
-]
-
 /** Every pairing the brand uses, with its ratio and what it needs. */
-export const contrast = pairs.map(([fg, bg, needs, use]) => ({
-  bg: bg.$value,
-  fg: fg.$value,
-  needs,
-  ratio: ratio(fg.$value, bg.$value),
-  use,
-}))
+export const contrast = contrastOf(palette)
 
-// The prerender fails on a pair below its threshold, as brand's build did, so
-// a palette change that breaks one cannot be published.
-for (const c of contrast) {
-  if (c.ratio < c.needs) {
-    throw new Error(
-      `${c.fg} on ${c.bg} is ${c.ratio.toFixed(2)}:1, under ${c.needs}:1`,
-    )
-  }
-}
+// The prerender fails on a pair below its threshold, so a palette change that
+// breaks one cannot be published.
+checkContrast(contrast)

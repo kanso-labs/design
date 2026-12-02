@@ -37,6 +37,16 @@ jobs:
       - name: Run lint
         run: npm run lint
 
+      # The brand's files are built from brand/source/ into public/brand/:
+      # composing, rendering and building again must change nothing. A drawing
+      # edited without its outputs, an output edited by hand, or a palette with
+      # a contrast pair below its threshold fails here.
+      - name: Check the brand's files match their sources
+        run: |
+          npm run brand
+          git add --intent-to-add --all
+          git diff --exit-code --stat
+
       # Pull requests are squash-merged with their title as the commit subject,
       # so the title is the one line that reaches main. It goes through `env`
       # rather than `${{ }}`, which would interpolate it into the script.

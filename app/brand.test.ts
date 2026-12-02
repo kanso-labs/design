@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
 
+import { checkContrast } from '../brand/scripts/contrast.ts'
 import { contrast } from './brand.server.ts'
 import { forms, imageFiles, images, logoMasters } from './brand.ts'
 
@@ -72,4 +73,15 @@ test('every old logo name is a copy of the file that replaced it', () => {
     }
   }
   assert.equal(count, 78)
+})
+
+// The same check fails `npm run brand:build` and the prerender.
+test('the contrast check fails on a pair below its threshold', () => {
+  assert.throws(
+    () =>
+      checkContrast([
+        { bg: '#ffffff', fg: '#cccccc', needs: 4.5, ratio: 1.6, use: 'x' },
+      ]),
+    /under 4.5:1/,
+  )
 })

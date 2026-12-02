@@ -15,7 +15,7 @@ export function pageMeta({
   /**
    * The name the title ends with and the social card's site name: Kanso,
    * except on the Brand pages, which are the company's brand and say Kanso
-   * Labs, as kanso-labs/brand's guidelines set out under Names.
+   * Labs, as the brand's guidelines set out under Names.
    */
   site?: string
   title?: string
