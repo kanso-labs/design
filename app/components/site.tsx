@@ -283,7 +283,8 @@ export function SiteFooter() {
         tone="muted"
         variant="bodySmall"
       >
-        © Kanso Labs. The site and the libraries are MIT licensed.
+        © Kanso Labs. The site and the libraries are MIT licensed; the Kanso
+        Labs brand is Kanso Labs&rsquo; own and is not.
       </Text>
     </footer>
   )
