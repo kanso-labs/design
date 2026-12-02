@@ -74,9 +74,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           <h1 className="hero__title" id="home-title">
             Kanso
           </h1>
-          <p className="hero__claim">
-            Calm in colour. Expressive in shape, motion and scale.
-          </p>
+          <p className="hero__claim">Calm in colour, expressive in form.</p>
           <Text block className="hero__lede" tone="muted" variant="bodyLarge">
             {intro}
           </Text>

@@ -132,7 +132,7 @@ import '@fontsource-variable/roboto-mono/index.css'`}
     },
     'kanso-ui-core': {
       description:
-        'The design data both libraries share: Kanso’s tokens in the Design Tokens Community Group format, the demo schemes and the glyph paths.',
+        "The design data Kanso UI's two component libraries share, in the Kanso design language: every token in each scheme and in Daily's product colour, the demo schemes and the glyphs' path data. It is data and types only; both libraries bundle what they read, so an app installs one of them rather than this.",
       links: [
         {
           href: `${GITHUB}/kanso-ui-core`,

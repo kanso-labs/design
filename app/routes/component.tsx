@@ -438,8 +438,8 @@ function Inline({ children }: { children: string }) {
   )
 }
 
-// Kanso keeps Material 3 Expressive's shape, motion and range of sizes, short
-// of the oversized ones: buttons and icon buttons go up to 56px. kanso-ui
+// Kanso keeps Material 3 Expressive's shape and motion, but not its
+// oversized sizes: buttons and icon buttons go up to 56px. kanso-ui
 // still accepts the larger sizes, so the tables say so.
 const DEPRECATED: Record<string, Record<string, string>> = {
   Button: {

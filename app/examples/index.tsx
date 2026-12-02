@@ -121,7 +121,9 @@ function Buttons() {
 function ButtonGroups() {
   return (
     <Stack gap="lg">
-      <Caption>Standard: press one and its neighbours give way</Caption>
+      <Caption>
+        Standard: a pressed button widens while its neighbours narrow
+      </Caption>
       <ButtonGroup aria-label="Dose" variant="standard">
         <Button variant="filled">Mark as taken</Button>
         <Button variant="tonal">Snooze</Button>
@@ -152,10 +154,7 @@ function ButtonGroups() {
 function Fabs() {
   return (
     <Stack gap="lg">
-      <Caption>
-        Kanso&rsquo;s 56px FAB, extended and icon only · press it to see it
-        tighten
-      </Caption>
+      <Caption>Kanso&rsquo;s 56px FAB, extended and icon only</Caption>
       <Row>
         <Fab label="Log" tone="primary">
           <Icon name="add" />

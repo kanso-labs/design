@@ -42,7 +42,7 @@ const blurbs: Record<string, string> = {
   'resources/kanso-ui':
     'The React library, on React Aria: installing it, its tokens and themes.',
   'resources/kanso-ui-core':
-    'The tokens both libraries read, in the Design Tokens Community Group format.',
+    "The design data Kanso UI's two component libraries share: data and types only.",
   'resources/react-native-kanso-ui':
     'The React Native library, with the same names and props as kanso-ui.',
   'tokens/colour':

@@ -245,7 +245,8 @@ export function Morphs() {
             A press tightens the corners
           </Text>
           <Caption>
-            Hold it down: the pill tightens, then springs back when you let go.
+            Pressed controls tighten slightly and spring back when released.
+            Button does it today.
           </Caption>
           <Stack direction="row" gap="md" wrap>
             <Button size="lg" variant="filled">
@@ -260,11 +261,11 @@ export function Morphs() {
       <Card variant="outlined">
         <Stack gap="md">
           <Text render={<h3 />} variant="titleMedium">
-            A toggle swaps its shape
+            A toggle, selected
           </Text>
           <Caption>
-            Selected, a round toggle turns square, and back: the state is in the
-            shape and the colour, and its name says it too.
+            Either shape tightens while pressed, and a toggle trades one for the
+            other once selected.
           </Caption>
           <Stack direction="row" gap="md" wrap>
             <Button defaultSelected size="lg" variant="tonal">
@@ -291,13 +292,17 @@ export function MotionDemos() {
   const steps = [
     {
       name: 'short2',
-      use: 'A state change: hover, press, a toggle',
+      use: 'A state change on one element: hover, press, a toggle.',
       value: '150ms',
     },
-    { name: 'medium2', use: 'Something entering or leaving', value: '300ms' },
+    {
+      name: 'medium2',
+      use: "Something entering or leaving: a snackbar, a menu, a switch's thumb.",
+      value: '300ms',
+    },
     {
       name: 'long2',
-      use: 'A whole surface: a sheet, a dialog',
+      use: 'A whole surface: a sheet, a dialog, a page change.',
       value: '500ms',
     },
   ]
@@ -315,8 +320,8 @@ export function MotionDemos() {
               A pressed button tightens
             </Text>
             <Caption>
-              The corners close in on a spring and overshoot a little on the way
-              back.
+              A button tightens its corners and springs back. Button does it
+              today; the FAB takes it with its family.
             </Caption>
             <Stack direction="row" gap="md" wrap>
               <Button size="lg" variant="filled">
@@ -331,10 +336,11 @@ export function MotionDemos() {
         <Card variant="outlined">
           <Stack gap="md">
             <Text render={<h3 />} variant="titleMedium">
-              A toggle swaps its shape
+              A toggle, selected
             </Text>
             <Caption>
-              Round to square as it turns on, square to round as it turns off.
+              Either shape tightens while pressed, and a toggle trades one for
+              the other once selected.
             </Caption>
             <Stack direction="row" gap="md" wrap>
               <Button size="lg" variant="tonal">
@@ -349,11 +355,11 @@ export function MotionDemos() {
         <Card variant="outlined">
           <Stack gap="md">
             <Text render={<h3 />} variant="titleMedium">
-              A button group gives way
+              A button group
             </Text>
             <Caption>
-              Press one: it widens and its neighbours make room, then all
-              settle.
+              In a standard group a pressed button widens by 15% of its width
+              while its neighbours narrow, so the group's width holds.
             </Caption>
             <ButtonGroup aria-label="Dose" variant="standard">
               <Button size="lg" variant="filled">
@@ -374,8 +380,8 @@ export function MotionDemos() {
               The FAB menu opens
             </Text>
             <Caption>
-              The FAB turns into a close button and the actions spring out of
-              it.
+              The FAB opening a few related actions, in kanso-ui's FabMenu as it
+              draws today.
             </Caption>
             <div className="example__fab-menu">
               <FabMenu aria-label="Log" icon={<Icon name="add" />}>
@@ -399,8 +405,8 @@ export function MotionDemos() {
             Durations and the spring
           </Text>
           <Caption>
-            Each track moves its dot across at one of the three durations, on
-            the fast spring.
+            Each track moves its dot across in one of the three durations, on
+            the fast spring: spatial changes with a small overshoot.
           </Caption>
           <div className="tracks">
             {steps.map((step) => (
@@ -445,9 +451,9 @@ export function Layers({ shadows }: { shadows: Scalar[] }) {
         >
           <Text block variant="titleMedium">
             {[
-              'Cards and rows',
-              'Menus, the FAB, popovers',
-              'Sheets and dialogs',
+              'Raised: cards, a summary, the selected navigation item, the selected segment.',
+              'Floating: the FAB, menus, snackbars, tooltips.',
+              'Overlay: dialogs and sheets.',
             ][index] ?? token.name}
           </Text>
           <Text block tone="muted" variant="bodySmall">
