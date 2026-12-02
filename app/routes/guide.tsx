@@ -174,7 +174,8 @@ export default function Guide({ loaderData }: Route.ComponentProps) {
   // The demo follows what the page says it is about, before its first
   // section.
   const first = rest!.search(/^## /m)
-  const [intro, sections] = first > 0 ? [rest!.slice(0, first), rest!.slice(first)] : ['', rest!]
+  const [intro, sections] =
+    first > 0 ? [rest!.slice(0, first), rest!.slice(first)] : ['', rest!]
 
   return (
     <Shell
