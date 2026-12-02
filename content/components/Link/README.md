@@ -4,9 +4,9 @@ Underlined text that takes people to another place, used inside sentences and fo
 
 ## When to use
 
-Use a link when the press goes somewhere: a receipt, a group, a settings page, an article. It reads as part of a sentence: "See the 5 receipts behind it."
+Use a link when the press goes somewhere: a payment, a project, a settings page, an article. It reads as part of a sentence: "See the 5 payments behind it."
 
-Use Button for anything that changes data ("Settle up", "Delete receipt"), NavigationBar or NavigationPane to move between the main destinations, and Breadcrumbs for the way back up.
+Use Button for anything that changes data ("Continue", "Delete"), NavigationBar or NavigationPane to move between the main destinations, and Breadcrumbs for the way back up.
 
 ## Anatomy
 
@@ -29,7 +29,7 @@ Use Button for anything that changes data ("Settle up", "Delete receipt"), Navig
 
 ## Accessibility
 
-- An `<a href>` whose words are its name. They make sense out of the sentence: "See the 5 receipts", never "here" or "more".
+- An `<a href>` whose words are its name. They make sense out of the sentence: "See the 5 payments", never "here" or "more".
 - Tab reaches it; Enter follows it.
 - Contrast, light / dark: `accent` on `paper` 7.3 / 9.0:1 and on `surface` 7.6 / 8.2:1; a quiet link in `ink-muted` on `paper` 6.4 / 8.9:1; the focus ring on `paper` 7.3 / 9.0:1.
 - On an ink ground, such as a tooltip, the link takes `accent-on-ink`: 8.4 / 6.5:1.
@@ -38,7 +38,7 @@ Use Button for anything that changes data ("Settle up", "Delete receipt"), Navig
 
 ## Do and don't
 
-- Do say where it goes: "See the 5 receipts", "Change the split".
+- Do say where it goes: "See the 5 payments", "Manage members".
 - Do keep the underline, in every colour.
 - Don't use a link to run an action.
 - Don't drop the underline to calm a busy line; use the quiet link.

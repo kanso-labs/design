@@ -1,10 +1,10 @@
 # Sheet
 
-A sheet holds a short task over the page, such as logging something at the current time, without leaving it: it rises from the bottom on phones and opens from the side on wide windows.
+A sheet holds a short task over the page, such as adding an entry at the current time, without leaving it: it rises from the bottom on phones and opens from the side on wide windows.
 
 ## When to use
 
-- Use it for a task with a few controls that the person finishes in one go: log an expense, a task, a dose or a focus session.
+- Use it for a task with a few controls that the person finishes in one go: add a payment, a task, an event or a session.
 - Don't use it for one question: use Dialog. Don't use it for a list of commands: use Menu. Don't use it for a long form: give that its own page.
 
 ## Anatomy
@@ -32,7 +32,7 @@ A sheet holds a short task over the page, such as logging something at the curre
 ## Accessibility
 
 - `role="dialog"` with `aria-modal="true"` and `aria-labelledby` (the title).
-- Focus moves to the first control when it opens, stays inside while it is open, and returns to the control that opened it (Log something) when it closes.
+- Focus moves to the first control when it opens, stays inside while it is open, and returns to the control that opened it (Add something) when it closes.
 - Dragging is never the only way (WCAG 2.5.7): Close, Escape and the scrim close it too. The handle is decorative (`aria-hidden`); Close does its job for keyboards and screen readers.
 - The kind switch is a group named "Kind" (`role="group"`), with `aria-pressed` on each segment.
 - Targets are at least 48 px on phones.
@@ -40,8 +40,8 @@ A sheet holds a short task over the page, such as logging something at the curre
 
 ## Do and don't
 
-- Do title it with the task and the moment: "Log at 14:32".
-- Do keep one main action, full width, at the bottom: "Add to the day".
+- Do title it with the task and the moment: "Add at 14:32".
+- Do keep one main action, full width, at the bottom: "Add an entry".
 - Do fit the content on a phone screen without scrolling.
 - Don't open a sheet from a sheet.
 - Don't make a drag the only way to close it.

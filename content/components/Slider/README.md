@@ -1,6 +1,6 @@
 # Slider
 
-A slider sets a number in a known range by dragging, tapping or the arrow keys, such as the length of a focus session, and always shows the value in text.
+A slider sets a number in a known range by dragging, tapping or the arrow keys, such as the length of a session, and always shows the value in text.
 
 ## When to use
 
@@ -9,7 +9,7 @@ A slider sets a number in a known range by dragging, tapping or the arrow keys, 
 
 ## Anatomy
 
-1. Label (in `k-slider__head`): what it sets, "Focus session length".
+1. Label (in `k-slider__head`): what it sets, "Session length".
 2. Value (`k-slider__value`): the value and its unit in `font-mono`, "25 min".
 3. Track: 6px, `accent` up to the thumb, like a meter's fill, and `container` after it.
 4. Thumb: a 24px `ink` circle with a 3px `surface` border and `shadow-1`.

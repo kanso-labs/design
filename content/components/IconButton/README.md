@@ -4,7 +4,7 @@ A round button that shows only an icon, used for familiar actions where space is
 
 ## When to use
 
-Use it when the icon is unmistakable: search, edit, more options, previous and next, close, and toggles such as reminders on or off. Use Button with an icon when the action needs words, Fab for the floating "Log" on phones, and Chip for filters.
+Use it when the icon is unmistakable: search, edit, more options, previous and next, close, and toggles such as reminders on or off. Use Button with an icon when the action needs words, Fab for the floating "Add" on phones, and Chip for filters.
 
 ## Anatomy
 
@@ -15,8 +15,8 @@ Use it when the icon is unmistakable: search, edit, more options, previous and n
 ## Variants
 
 - `k-iconbtn`: plain, no fill, for app bars, rows and toolbars.
-- `k-iconbtn--tonal`: a `container` fill for a little weight: "Edit receipt".
-- `k-iconbtn--ink`: the strong icon action: "Log something" in a compact bar.
+- `k-iconbtn--tonal`: a `container` fill for a little weight: "Edit payment".
+- `k-iconbtn--ink`: the strong icon action: "Add something" in a compact bar.
 - `k-iconbtn--outline`: a 1px `outline` ring: "Previous day", "Next day".
 - `k-iconbtn--sm`: 32px, for dense web toolbars only.
 - Toggle: any variant with `aria-pressed`.
@@ -30,7 +30,7 @@ Use it when the icon is unmistakable: search, edit, more options, previous and n
 
 ## Accessibility
 
-- Name each one with `aria-label`, action and object: "Edit receipt", "Next day", "Reminders for Omega 3". The icon is `aria-hidden`.
+- Name each one with `aria-label`, action and object: "Edit payment", "Next day", "Reminders for Weekly review". The icon is `aria-hidden`.
 - A toggle keeps its name and icon in both states; `aria-pressed` tells the state.
 - On the web, add a Tooltip with the same words, shown on hover and focus.
 - Tab reaches it; Enter and Space press it.
@@ -40,7 +40,7 @@ Use it when the icon is unmistakable: search, edit, more options, previous and n
 
 ## Do and don't
 
-- Do name the object: "Edit receipt", not "Edit".
+- Do name the object: "Edit payment", not "Edit".
 - Do fill the icon only when a toggle is on.
 - Don't use the small size on phones.
 - Don't swap the icon or the name when a toggle flips.

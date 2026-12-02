@@ -70,7 +70,7 @@ export const catalogue: Component[] = [
     'A row of pills and the two-up',
     'ButtonGroup',
   ),
-  entry('Fab', 'Actions', 'Log on phones, ink on the web', 'Fab', 'FAB'),
+  entry('Fab', 'Actions', 'Add on phones, ink on the web', 'Fab', 'FAB'),
   entry(
     'IconButton',
     'Actions',
@@ -127,7 +127,7 @@ export const catalogue: Component[] = [
   ),
   entry('ListItem', 'Content', 'Statement, day and web rows', 'ListItem'),
   entry('SpotlightCard', 'Content', 'The one thing that needs you now', null),
-  entry('Table', 'Content', 'The day as a compact table', 'Table'),
+  entry('Table', 'Content', 'The timeline as a compact table', 'Table'),
   entry('InlineAlert', 'Status', 'Icon, bold lead, short text', null),
   entry('Meter', 'Status', 'A value against a known total', 'Meter'),
   entry(
@@ -138,12 +138,7 @@ export const catalogue: Component[] = [
   ),
   entry('StatusMark', 'Status', 'Shape is the type, fill is the state', null),
   entry('Dialog', 'Feedback', 'One question before going on', 'Dialog'),
-  entry(
-    'EmptyState',
-    'Feedback',
-    'No receipts yet, one next step',
-    'EmptyState',
-  ),
+  entry('EmptyState', 'Feedback', 'No files yet, one next step', 'EmptyState'),
   entry('Sheet', 'Feedback', 'A short task over the page', 'Sheet'),
   entry('Snackbar', 'Feedback', 'A brief confirmation with Undo', 'Snackbar'),
   entry(
@@ -153,8 +148,13 @@ export const catalogue: Component[] = [
     'Tooltip',
   ),
   entry('AppBar', 'Navigation', 'Web app bar and phone top bars', 'AppBar'),
-  entry('Breadcrumbs', 'Navigation', 'Money › Groups › Home', 'Breadcrumbs'),
-  entry('Menu', 'Navigation', 'Group options on shadow-2', 'Menu'),
+  entry(
+    'Breadcrumbs',
+    'Navigation',
+    'Payments › Projects › Studio',
+    'Breadcrumbs',
+  ),
+  entry('Menu', 'Navigation', 'Project options on shadow-2', 'Menu'),
   entry(
     'NavigationBar',
     'Navigation',
@@ -162,7 +162,7 @@ export const catalogue: Component[] = [
     'NavigationBar',
   ),
   entry('NavigationPane', 'Navigation', 'Web side pane with groups', null),
-  entry('Tabs', 'Navigation', 'Receipts, members and settings', 'Tabs'),
+  entry('Tabs', 'Navigation', 'Payments, members and settings', 'Tabs'),
 ]
 
 export function componentBySlug(slug: string) {

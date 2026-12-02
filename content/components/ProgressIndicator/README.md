@@ -4,14 +4,14 @@ A progress indicator shows that the app is working on something the person asked
 
 ## When to use
 
-- Use the determinate bar when you know how much is done: uploading a receipt photo, 64%.
-- Use the indeterminate bar or a spinner when you don't: syncing the Home group, loading receipts.
+- Use the determinate bar when you know how much is done: uploading a photo, 64%.
+- Use the indeterminate bar or a spinner when you don't: syncing the Studio project, loading files.
 - Show it only once the wait passes 500 ms, so fast loads don't flash.
-- Don't use it for a value against a goal, such as focus minutes or doses: use Meter. Don't cover a whole screen for a short task: keep the page usable and show the bar where the result will land.
+- Don't use it for a value against a goal, such as focus minutes or items done: use Meter. Don't cover a whole screen for a short task: keep the page usable and show the bar where the result will land.
 
 ## Anatomy
 
-1. Label: what is loading ("Loading receipts").
+1. Label: what is loading ("Loading files").
 2. Track (`k-progress`): 4 px, `container`.
 3. Bar (`k-progress__bar`): `accent`.
 4. Value, optional, in figures: "64%".
@@ -32,7 +32,7 @@ A progress indicator shows that the app is working on something the person asked
 
 ## Accessibility
 
-- `role="progressbar"` with a name: `aria-labelledby` the visible label, or `aria-label="Loading receipts"` on a spinner shown alone.
+- `role="progressbar"` with a name: `aria-labelledby` the visible label, or `aria-label="Loading files"` on a spinner shown alone.
 - Determinate: `aria-valuemin="0"`, `aria-valuemax="100"` and `aria-valuenow`. Indeterminate: leave `aria-valuenow` out.
 - Set `aria-busy="true"` on the region that is loading, and announce the end or the failure in a polite live region (`role="status"`).
 - Contrast: the `accent` bar is 7.3:1 on paper in light and 9.0:1 in dark, and 6.3:1 and 6.8:1 on the `container` track (computed from the tokens). The track is decorative; the label and value carry the meaning.
@@ -40,7 +40,7 @@ A progress indicator shows that the app is working on something the person asked
 
 ## Do and don't
 
-- Do say what is loading: "Loading receipts", not "Loading".
+- Do say what is loading: "Loading files", not "Loading".
 - Do switch to the determinate bar as soon as you know the share.
 - Don't show more than one spinner on a screen.
 - Don't leave a spinner turning after an error: replace it with the message.

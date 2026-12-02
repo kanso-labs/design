@@ -10,7 +10,6 @@ import {
   CheckboxGroup,
   Chip,
   ChipGroup,
-  Currency,
   Dialog,
   EmptyState,
   Fab,
@@ -45,9 +44,9 @@ import { type ComponentType, useState } from 'react'
 import { Icon } from '../components/marks'
 
 // A live example of each component kanso-ui has, by the component's slug,
-// with the content the design system's own pages use: Daily's day, the
-// Omega 3 dose, the Home group. Each shows the component as it is in kanso-ui
-// today, in Kanso's tokens.
+// with the content the design system's own pages use: a timeline, the
+// Weekly review task, the Studio project, Ada and Grace. Each shows the
+// component as it is in kanso-ui today, in Kanso's tokens.
 
 function Row({ children }: { children: React.ReactNode }) {
   return (
@@ -70,9 +69,9 @@ function Buttons() {
     <Stack gap="lg">
       <Caption>Filled, the strong action · tonal · outlined · text</Caption>
       <Row>
-        <Button variant="filled">Mark as taken</Button>
-        <Button variant="tonal">Snooze 30 min</Button>
-        <Button variant="outlined">Skip today</Button>
+        <Button variant="filled">Mark as done</Button>
+        <Button variant="tonal">Remind me later</Button>
+        <Button variant="outlined">Skip</Button>
         <Button variant="text">Undo</Button>
       </Row>
       <Caption>
@@ -80,13 +79,13 @@ function Buttons() {
       </Caption>
       <Row>
         <Button size="xs" variant="filled">
-          Log
+          Add
         </Button>
         <Button size="md" variant="filled">
-          Log
+          Add
         </Button>
         <Button icon={<Icon name="add" />} size="lg" variant="filled">
-          Log
+          Add
         </Button>
       </Row>
       <Caption>
@@ -107,10 +106,10 @@ function Buttons() {
       <Caption>Disabled, with the reason beside it</Caption>
       <Row>
         <Button isDisabled variant="filled">
-          Save expense
+          Save
         </Button>
         <Text tone="muted" variant="bodySmall">
-          Add an amount to save
+          Add a title to save
         </Text>
       </Row>
     </Stack>
@@ -123,9 +122,9 @@ function ButtonGroups() {
       <Caption>
         Standard: a pressed button widens while its neighbours narrow
       </Caption>
-      <ButtonGroup aria-label="Dose" variant="standard">
-        <Button variant="filled">Mark as taken</Button>
-        <Button variant="tonal">Snooze</Button>
+      <ButtonGroup aria-label="Item" variant="standard">
+        <Button variant="filled">Mark as done</Button>
+        <Button variant="tonal">Remind me later</Button>
         <Button variant="outlined">Skip</Button>
       </ButtonGroup>
       <Caption>Connected, choosing one</Caption>
@@ -155,27 +154,27 @@ function Fabs() {
     <Stack gap="lg">
       <Caption>Kanso&rsquo;s 56px FAB, extended and icon only</Caption>
       <Row>
-        <Fab label="Log" tone="primary">
+        <Fab label="Add" tone="primary">
           <Icon name="add" />
         </Fab>
-        <Fab aria-label="Log something" tone="primary">
+        <Fab aria-label="Add an entry" tone="primary">
           <Icon name="add" />
         </Fab>
       </Row>
-      <Caption>The FAB menu: it opens into the things to log</Caption>
+      <Caption>The FAB menu: it opens into the things to add</Caption>
       <div className="example__fab-menu">
-        <FabMenu aria-label="Log" icon={<Icon name="add" />}>
-          <FabMenu.Item icon={<Icon name="payments" />} id="expense">
-            Expense
+        <FabMenu aria-label="Add" icon={<Icon name="add" />}>
+          <FabMenu.Item icon={<Icon name="payments" />} id="payment">
+            Payment
           </FabMenu.Item>
           <FabMenu.Item icon={<Icon name="checklist" />} id="task">
             Task
           </FabMenu.Item>
-          <FabMenu.Item icon={<Icon name="pill" />} id="dose">
-            Dose
+          <FabMenu.Item icon={<Icon name="event" />} id="event">
+            Event
           </FabMenu.Item>
-          <FabMenu.Item icon={<Icon name="timer" />} id="focus">
-            Focus
+          <FabMenu.Item icon={<Icon name="timer" />} id="session">
+            Session
           </FabMenu.Item>
         </FabMenu>
       </div>
@@ -194,8 +193,8 @@ function IconButtons() {
         <IconButton aria-label="Notifications" variant="tonal">
           <Icon name="notifications" />
         </IconButton>
-        <IconButton aria-label="Add receipt" variant="filled">
-          <Icon name="receipt_long" />
+        <IconButton aria-label="Attach file" variant="filled">
+          <Icon name="attach_file" />
         </IconButton>
         <IconButton aria-label="More" variant="outlined">
           <Icon name="more_horiz" />
@@ -214,7 +213,7 @@ function IconButtons() {
         <IconButton aria-label="Add, large" size="lg" variant="tonal">
           <Icon name="add" />
         </IconButton>
-        <IconButton aria-label="Pin to the day" defaultSelected variant="tonal">
+        <IconButton aria-label="Pin to the top" defaultSelected variant="tonal">
           <Icon name="push_pin" />
         </IconButton>
       </Row>
@@ -226,14 +225,14 @@ function Links() {
   return (
     <Stack gap="md">
       <Text block variant="bodyLarge">
-        Marina paid the receipt.{' '}
+        Ada paid you 250.00 on 20 Nov.{' '}
         <Link href="#examples" tone="primary" underline="always">
-          See the split
+          See the payments
         </Link>
       </Text>
       <Text block variant="bodyMedium">
         <Link href="#examples" tone="inherit" underline="hover">
-          All groups
+          All projects
         </Link>
       </Text>
     </Stack>
@@ -242,11 +241,11 @@ function Links() {
 
 function Checkboxes() {
   return (
-    <CheckboxGroup defaultValue={['omega']} label="Tonight's doses">
-      <Checkbox value="omega">Omega 3</Checkbox>
-      <Checkbox value="vitamin">Vitamin D</Checkbox>
-      <Checkbox isDisabled value="iron">
-        Iron · paused
+    <CheckboxGroup defaultValue={['invoice']} label="Files to delete">
+      <Checkbox value="invoice">Invoice.pdf</Checkbox>
+      <Checkbox value="contract">Contract.pdf</Checkbox>
+      <Checkbox isDisabled value="photo">
+        Photo.jpg · Ada&rsquo;s file
       </Checkbox>
     </CheckboxGroup>
   )
@@ -256,18 +255,17 @@ function Chips() {
   return (
     <Stack gap="lg">
       <ChipGroup
-        defaultSelectedKeys={['meds']}
+        defaultSelectedKeys={['home']}
         label="Show"
         selectionMode="multiple"
       >
-        <ChipGroup.Chip id="meds">Meds</ChipGroup.Chip>
-        <ChipGroup.Chip id="money">Money</ChipGroup.Chip>
-        <ChipGroup.Chip id="focus">Focus</ChipGroup.Chip>
-        <ChipGroup.Chip id="tasks">Tasks</ChipGroup.Chip>
+        <ChipGroup.Chip id="home">Home</ChipGroup.Chip>
+        <ChipGroup.Chip id="work">Work</ChipGroup.Chip>
+        <ChipGroup.Chip id="due">Due today</ChipGroup.Chip>
       </ChipGroup>
       <Row>
-        <Chip icon={<Icon name="add" />} variant="assist">
-          Add to the day
+        <Chip icon={<Icon name="event" />} variant="assist">
+          Add to calendar
         </Chip>
       </Row>
     </Stack>
@@ -276,11 +274,11 @@ function Chips() {
 
 function Radios() {
   return (
-    <RadioGroup defaultValue="equal" label="Split">
-      <Radio value="equal">Equally</Radio>
-      <Radio value="shares">By shares</Radio>
-      <Radio isDisabled value="exact">
-        By exact amounts
+    <RadioGroup defaultValue="time" label="Remind me">
+      <Radio value="time">At the time</Radio>
+      <Radio value="quarter">15 min before</Radio>
+      <Radio isDisabled value="hour">
+        1 hour before
       </Radio>
     </RadioGroup>
   )
@@ -300,8 +298,8 @@ function Sliders() {
   return (
     <div className="example__narrow">
       <Slider
-        defaultValue={50}
-        label="Focus length"
+        defaultValue={25}
+        label="Session length"
         maxValue={120}
         minValue={10}
         step={5}
@@ -315,7 +313,7 @@ function Switches() {
     <Stack gap="md">
       <Switch defaultSelected>Remind me at 21:00</Switch>
       <Switch>Count weekends</Switch>
-      <Switch isDisabled>Share with the group</Switch>
+      <Switch isDisabled>Share with the team</Switch>
     </Stack>
   )
 }
@@ -323,7 +321,7 @@ function Switches() {
 function SearchFields() {
   return (
     <div className="example__narrow">
-      <SearchField label="Search" placeholder="Search receipts" />
+      <SearchField label="Search" placeholder="Search files" />
     </div>
   )
 }
@@ -332,13 +330,13 @@ function Selects() {
   return (
     <div className="example__narrow">
       <Select
-        defaultValue="home"
-        label="Group"
+        defaultValue="studio"
+        label="Project"
         options={
           <>
-            <ListBox.Item id="home">Home</ListBox.Item>
-            <ListBox.Item id="trip">Lisbon trip</ListBox.Item>
-            <ListBox.Item id="office">Office lunch</ListBox.Item>
+            <ListBox.Item id="me">Just me</ListBox.Item>
+            <ListBox.Item id="studio">Studio</ListBox.Item>
+            <ListBox.Item id="offsite">Offsite</ListBox.Item>
           </>
         }
       />
@@ -350,10 +348,10 @@ function TextFields() {
   return (
     <div className="example__narrow">
       <Stack gap="lg">
-        <TextField defaultValue="Groceries" label="Description" />
+        <TextField defaultValue="Office supplies" label="Description" />
         <TextField
-          description="In R$, what you paid"
-          error="Add an amount to save"
+          description="What you paid"
+          error="Enter an amount, like 12.50"
           label="Amount"
         />
       </Stack>
@@ -364,9 +362,9 @@ function TextFields() {
 function Avatars() {
   return (
     <Row>
-      <Avatar name="Marina Costa" size="sm" />
-      <Avatar name="Marina Costa" size="md" />
-      <Avatar name="Rafael Lima" size="lg" tone="secondary" />
+      <Avatar name="Ada Lovelace" size="sm" />
+      <Avatar name="Ada Lovelace" size="md" />
+      <Avatar name="Grace Hopper" size="lg" tone="secondary" />
     </Row>
   )
 }
@@ -386,9 +384,9 @@ function Cards() {
     <div className="example__grid">
       <Card variant="elevated">
         <Stack gap="xs">
-          <Text variant="titleMedium">Home</Text>
+          <Text variant="titleMedium">Studio</Text>
           <Text tone="muted" variant="bodyMedium">
-            Marina owes you R$ 241,86
+            Balance 241.86
           </Text>
         </Stack>
       </Card>
@@ -416,15 +414,15 @@ function Dividers() {
   return (
     <div className="example__narrow">
       <Text block variant="bodyLarge">
-        Omega 3
+        Morning check-in
       </Text>
       <Separator />
       <Text block variant="bodyLarge">
-        Vitamin D
+        Weekly review
       </Text>
       <Separator />
       <Text block variant="bodyLarge">
-        Iron
+        Evening call
       </Text>
     </div>
   )
@@ -434,60 +432,58 @@ function ListItems() {
   return (
     <div className="example__narrow example__surface">
       <ListItem
-        leading={<Avatar name="Marina Costa" size="md" />}
-        supporting="Groceries · 28 Nov"
-        trailing={
-          <Currency currency="BRL" locale="pt-BR" sign="always" value={46.9} />
-        }
+        leading={<Avatar name="Grace Hopper" size="md" />}
+        supporting="30 Nov · You paid 212.40"
+        trailing={<span className="example__amount">+106.20</span>}
       >
-        Marina paid
+        Office supplies
       </ListItem>
       <ListItem
-        leading={<Avatar name="Rafael Lima" size="md" tone="secondary" />}
-        supporting="Dinner · 27 Nov"
-        trailing={<Currency currency="BRL" locale="pt-BR" value={-11.95} />}
+        leading={<Avatar name="Ada Lovelace" size="md" tone="secondary" />}
+        supporting="30 Nov · Ada paid 23.90"
+        trailing={<span className="example__amount">−11.95</span>}
       >
-        You owe Rafael
+        Coffee
       </ListItem>
     </div>
   )
 }
 
-const DAY = [
+const TIMELINE = [
   {
-    id: 'omega',
-    kind: 'Dose',
-    status: 'Late · 1 h 32',
-    time: '08:00',
-    what: 'Omega 3',
+    id: 'check-in',
+    kind: 'Event',
+    status: 'Done',
+    time: '08:04',
+    what: 'Morning check-in',
   },
   {
-    id: 'focus',
-    kind: 'Focus',
+    id: 'budget',
+    kind: 'Session',
     status: 'Done',
-    time: '10:30',
-    what: 'Deep work · 50 min',
+    time: '09:10',
+    what: 'Q4 budget review · 50 min',
   },
   {
     id: 'lunch',
-    kind: 'Money',
+    kind: 'Payment',
     status: 'Paid',
-    time: '12:40',
-    what: 'Lunch · R$ 46,90',
+    time: '12:47',
+    what: 'Team lunch · 46.90',
   },
   {
-    id: 'call',
+    id: 'review',
     kind: 'Task',
-    status: 'Next',
-    time: '15:00',
-    what: 'Call the bank',
+    status: 'Late · 1 h 32',
+    time: '13:00',
+    what: 'Weekly review',
   },
 ]
 
 function Tables() {
   return (
     <Card padding="none" variant="outlined">
-      <Table aria-label="The day">
+      <Table aria-label="Timeline">
         <Table.Header>
           <Table.Column id="time" isRowHeader>
             Time
@@ -497,7 +493,7 @@ function Tables() {
           <Table.Column id="status">Status</Table.Column>
         </Table.Header>
         <Table.Body>
-          {DAY.map((row) => (
+          {TIMELINE.map((row) => (
             <Table.Row id={row.id} key={row.id}>
               <Table.Cell>{row.time}</Table.Cell>
               <Table.Cell>{row.what}</Table.Cell>
@@ -516,7 +512,7 @@ function Meters() {
     <div className="example__narrow">
       <Stack gap="lg">
         <Meter label="Focus today" value={50} />
-        <Meter label="Home budget" tone="negative" value={94} />
+        <Meter label="Studio budget" tone="negative" value={94} />
       </Stack>
     </div>
   )
@@ -526,11 +522,11 @@ function Progress() {
   return (
     <div className="example__narrow">
       <Stack gap="lg">
-        <ProgressIndicator label="Uploading the receipt" value={40} />
+        <ProgressIndicator label="Uploading the file" value={40} />
         <ProgressIndicator isIndeterminate label="Syncing" />
         <ProgressIndicator
           isIndeterminate
-          label="Loading the day"
+          label="Loading the timeline"
           variant="circular"
         />
       </Stack>
@@ -541,22 +537,22 @@ function Progress() {
 function Dialogs() {
   return (
     <Dialog>
-      <Button variant="outlined">Skip today&rsquo;s dose</Button>
+      <Button variant="outlined">Skip</Button>
       <Dialog.Content>
         <Dialog.Header>
-          <Dialog.Title>Skip today&rsquo;s dose?</Dialog.Title>
+          <Dialog.Title>Skip this item?</Dialog.Title>
         </Dialog.Header>
         <Dialog.Body>
           <Text tone="muted" variant="bodyMedium">
-            Omega 3 moves to tomorrow at 08:00. You can still log it today.
+            Weekly review will show as skipped. You can still add it later.
           </Text>
         </Dialog.Body>
         <Dialog.Footer>
           <Button slot="close" variant="text">
-            Keep it
+            Cancel
           </Button>
           <Button slot="close" variant="text">
-            Skip today
+            Skip item
           </Button>
         </Dialog.Footer>
       </Dialog.Content>
@@ -568,11 +564,11 @@ function EmptyStates() {
   return (
     <Card variant="outlined">
       <EmptyState
-        action={{ label: 'Add receipt', onPress: () => {} }}
-        description="Add the first receipt and Daily splits it for you."
+        action={{ label: 'Attach file', onPress: () => {} }}
+        description="Attach the first file and it shows up here."
         headingLevel={3}
-        icon={<Icon name="receipt_long" />}
-        title="No receipts yet"
+        icon={<Icon name="attach_file" />}
+        title="No files yet"
       />
     </Card>
   )
@@ -581,14 +577,14 @@ function EmptyStates() {
 function Sheets() {
   return (
     <Sheet>
-      <Button variant="outlined">Log an expense</Button>
+      <Button variant="outlined">Add an entry</Button>
       <Sheet.Content>
         <Sheet.Header>
-          <Sheet.Title>Log an expense</Sheet.Title>
+          <Sheet.Title>Add an entry</Sheet.Title>
         </Sheet.Header>
         <Sheet.Body>
           <Stack gap="lg">
-            <TextField label="Description" />
+            <TextField label="Title" />
             <TextField label="Amount" />
           </Stack>
         </Sheet.Body>
@@ -597,7 +593,7 @@ function Sheets() {
             Cancel
           </Button>
           <Button slot="close" variant="filled">
-            Save expense
+            Save
           </Button>
         </Sheet.Footer>
       </Sheet.Content>
@@ -611,13 +607,13 @@ function Snackbars() {
     <>
       <Button
         onPress={() => {
-          queue.add('Receipt saved', {
+          queue.add('File saved', {
             action: { label: 'Undo', onPress: () => {} },
           })
         }}
         variant="outlined"
       >
-        Save the receipt
+        Save the file
       </Button>
       <Snackbar aria-label="Notifications" queue={queue} />
     </>
@@ -670,9 +666,9 @@ function AppBars() {
 function Crumbs() {
   return (
     <Breadcrumbs aria-label="Breadcrumbs example">
-      <Breadcrumbs.Item href="#examples">Money</Breadcrumbs.Item>
-      <Breadcrumbs.Item href="#examples">Groups</Breadcrumbs.Item>
-      <Breadcrumbs.Item>Home</Breadcrumbs.Item>
+      <Breadcrumbs.Item href="#examples">Payments</Breadcrumbs.Item>
+      <Breadcrumbs.Item href="#examples">Projects</Breadcrumbs.Item>
+      <Breadcrumbs.Item>Studio</Breadcrumbs.Item>
     </Breadcrumbs>
   )
 }
@@ -681,30 +677,30 @@ function Menus() {
   return (
     <Menu>
       <Button icon={<Icon name="more_horiz" />} variant="outlined">
-        Group options
+        Project options
       </Button>
       <Menu.Content>
-        <Menu.Item id="edit">Edit the group</Menu.Item>
+        <Menu.Item id="edit">Edit project</Menu.Item>
         <Menu.Item id="members">Members</Menu.Item>
         <Menu.Separator />
-        <Menu.Item id="leave">Leave the group</Menu.Item>
+        <Menu.Item id="leave">Leave project</Menu.Item>
       </Menu.Content>
     </Menu>
   )
 }
 
 const DESTINATIONS = [
-  { href: '#today', icon: 'today', label: 'Today' },
-  { href: '#money', icon: 'payments', label: 'Money' },
-  { href: '#focus', icon: 'timer', label: 'Focus' },
-  { href: '#meds', icon: 'pill', label: 'Meds' },
+  { href: '#home', icon: 'home', label: 'Home' },
+  { href: '#payments', icon: 'payments', label: 'Payments' },
+  { href: '#sessions', icon: 'timer', label: 'Sessions' },
+  { href: '#events', icon: 'event', label: 'Events' },
   { href: '#tasks', icon: 'checklist', label: 'Tasks' },
 ]
 
 function NavigationBars() {
   return (
     <div className="example__frame example__phone">
-      <NavigationBar aria-label="Daily, example" selectedRoute="#today">
+      <NavigationBar aria-label="Navigation, example" selectedRoute="#home">
         {DESTINATIONS.map((destination) => (
           <NavigationBar.Item
             href={destination.href}
@@ -721,20 +717,20 @@ function NavigationBars() {
 
 function TabSet() {
   return (
-    <Tabs defaultSelectedKey="receipts">
-      <Tabs.List aria-label="Group">
-        <Tabs.Tab id="receipts">Receipts</Tabs.Tab>
+    <Tabs defaultSelectedKey="payments">
+      <Tabs.List aria-label="Project">
+        <Tabs.Tab id="payments">Payments</Tabs.Tab>
         <Tabs.Tab id="members">Members</Tabs.Tab>
         <Tabs.Tab id="settings">Settings</Tabs.Tab>
       </Tabs.List>
-      <Tabs.Panel id="receipts">
+      <Tabs.Panel id="payments">
         <Text
           block
           className="example__panel"
           tone="muted"
           variant="bodyMedium"
         >
-          Four receipts this month.
+          Four payments this month.
         </Text>
       </Tabs.Panel>
       <Tabs.Panel id="members">
@@ -744,7 +740,7 @@ function TabSet() {
           tone="muted"
           variant="bodyMedium"
         >
-          Marina, Rafael and you.
+          Ada, Alan and you.
         </Text>
       </Tabs.Panel>
       <Tabs.Panel id="settings">
@@ -754,7 +750,7 @@ function TabSet() {
           tone="muted"
           variant="bodyMedium"
         >
-          Split equally, in R$.
+          Reminders at 09:00.
         </Text>
       </Tabs.Panel>
     </Tabs>
@@ -802,5 +798,5 @@ export const examples: Record<string, ComponentType> = {
  */
 export const thumbnails: Record<string, ComponentType> = {
   ...examples,
-  snackbar: () => <Button variant="outlined">Save the receipt</Button>,
+  snackbar: () => <Button variant="outlined">Save the file</Button>,
 }

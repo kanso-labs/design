@@ -35,7 +35,7 @@ One style, `k-tooltip`. It opens 4 px below the trigger, centred, or above it wh
 
 ## Do and don't
 
-- Do name the action in one to three words: "Notifications", "Log something".
+- Do name the action in one to three words: "Notifications", "Add something".
 - Do show it on keyboard focus as well as on hover.
 - Don't put links, buttons or images in it.
 - Don't use it to explain a disabled control: a disabled button can't take focus. Say why next to it.

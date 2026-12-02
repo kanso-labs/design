@@ -22,7 +22,7 @@ The components read Material Design's five levels, `kui-shadow-elevation1` to `k
 
 ## Rules
 
-- Do lift a group into a card only when it is one object (a summary, a list of receipts, a form). A list of rows on its own sits flat on paper.
+- Do lift a group into a card only when it is one object (a summary, a list of payments, a form). A list of rows on its own sits flat on paper.
 - Do keep one level of cards: no card inside a card. Use a `Separator` or space inside instead.
 - Do use the shadow that matches the job, never a stronger one to draw attention: attention is the spotlight's job.
 - Don't add borders to raised surfaces.

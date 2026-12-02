@@ -106,18 +106,18 @@ export const sections: Section[] = [
   },
   {
     description:
-      'How the components come together for the jobs Kanso Labs products share: the now, the day, money, logging, navigation and the states between.',
+      'How the components come together for the jobs Kanso Labs products share: a spotlight, a timeline, amounts and people, quick entry, navigation and the states between.',
     icon: 'dashboard',
     index: true,
     pages: [
-      guide('patterns/the-now', 'The now', 'the-now'),
-      guide('patterns/the-day', 'The day', 'the-day'),
+      guide('patterns/spotlight', 'Spotlight', 'spotlight'),
+      guide('patterns/timeline', 'Timeline', 'timeline'),
       guide(
-        'patterns/money-and-groups',
-        'Money and groups',
-        'money-and-groups',
+        'patterns/amounts-and-people',
+        'Amounts and people',
+        'amounts-and-people',
       ),
-      guide('patterns/logging', 'Logging', 'logging'),
+      guide('patterns/quick-entry', 'Quick entry', 'quick-entry'),
       guide('patterns/app-shell', 'App shell and navigation', 'app-shell'),
       guide(
         'patterns/empty-loading-and-errors',

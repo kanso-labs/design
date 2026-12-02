@@ -21,7 +21,7 @@ The scale has the steps around these too: `short1` and `short3` (100 and 200ms),
 ## Where Kanso moves
 
 - **Press.** A button tightens its corners and springs back. `Button` does it today; the FAB takes it with its family.
-- **The spotlight.** When the person settles the item, the card slides out and the next item in the queue springs in.
+- **The spotlight.** When the person completes the item, the card slides out and the next item in the queue springs in.
 - **The now line.** It moves down a day's list as time passes, without animation; the list never jumps under the person's finger.
 - **Sheets and dialogs.** A `Sheet` rises from the bottom edge on narrow windows and slides from the side on wide ones; a `Dialog` fades and scales in.
 - **Feedback.** A `Snackbar` rises and fades; nothing shakes, bounces or flashes.

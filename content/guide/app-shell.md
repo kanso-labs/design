@@ -11,13 +11,13 @@ The shell is what stays put while the content changes: how the person moves betw
 
 ## Web (expanded and large)
 
-- **App bar:** the product's accent square and name in the voice face; the `SearchField` pill; at the end the ink "Log" button, notifications and the avatar.
+- **App bar:** the product's accent square and name in the voice face; the `SearchField` pill; at the end the ink "Add" button, notifications and the avatar.
 - **Navigation pane** on the left, 248px: the same destinations, the current one lifted on surface with the accent bar; below, a short list of places the person returns to. NavigationPane is coming; `NavigationRail` holds the destinations on wide windows today, and `NavigationTree` a deeper list.
-- **Content** in the middle, the side column at the end for the spotlight and the log form (`SupportingPane`).
+- **Content** in the middle, the side column at the end for the spotlight and the quick-entry form (`SupportingPane`).
 
-## Destinations in Daily
+## Example destinations
 
-Today (`today`), Money (`payments`), Focus (`timer`), Meds (`pill`), Tasks (`checklist`).
+Home (`home`), Payments (`payments`), Sessions (`timer`), Events (`event`), Tasks (`checklist`).
 
 ## Rules
 
@@ -25,7 +25,7 @@ Today (`today`), Money (`payments`), Focus (`timer`), Meds (`pill`), Tasks (`che
 - Do keep labels visible on the navigation bar: icons alone are not enough.
 - Do put search where it is on every Kanso product: at the end of the top bar on phones, the middle of the app bar on the web.
 - Don't hide primary destinations in a menu, or put actions in the navigation bar.
-- Don't show the FAB and the app bar's "Log" button at the same time.
+- Don't show the FAB and the app bar's "Add" button at the same time.
 
 ## Components
 

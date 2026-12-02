@@ -16,7 +16,7 @@ When two of these pull apart, the earlier one wins. The Principles section has t
 
 - Write plainly and concretely. Say what happened and what to do next, and address the person as "you".
 - Use sentence case for every title, label, heading, button and menu item: "Save changes", never "Save Changes".
-- Write actions as imperatives that name the outcome: "Save changes", "Add item", "Skip today". Never "OK", "Submit" or "Click here".
+- Write actions as imperatives that name the outcome: "Save changes", "Add item", "Skip". Never "OK", "Submit" or "Click here".
 - Lead with the state, then the detail: "Late · 1 h 32 past due", "Saved · 14:32".
 - No exclamation marks, no emoji, no hedging ("might", "please try to", "please wait"), no jargon or component names in copy a person reads, and no blame in errors: "Couldn't save the file. Check your connection and try again."
 - Write numbers the way the person's locale does, with the real minus sign (−) in amounts. Wrap the app in `I18nProvider` and the components write every name, number and date in that locale.
@@ -24,7 +24,7 @@ When two of these pull apart, the earlier one wins. The Principles section has t
 
 | Say | Don't say |
 | --- | --- |
-| Ada Lovelace owes you €24.00 | Balance: +24.00 EUR |
+| Ada paid you 24.00 | Balance: +24.00 EUR |
 | 1 h 32 late | Overdue!!! |
 | Delete this item? | Are you sure? |
 | No items yet. Add the first one and it shows here. | Nothing here 😢 |
@@ -35,7 +35,7 @@ When two of these pull apart, the earlier one wins. The Principles section has t
 - Set text in `kui-color-ink`; secondary text, captions and inactive icons in `kui-color-ink-muted`. Both read on paper, surface, surface-sunken and container in both themes; the ratios are in each token's note.
 - Spend the product colour, `kui-color-accent`, only on the one highlighted action per screen, the now marker, meter fills, selection bars, links and the focus ring. Text on it is `kui-color-on-accent`, never a literal white.
 - Use ink for structure and selection: the strong button, the FAB, a checked box, a switch that is on, a selected chip, the active navigation pill, the selected tab's indicator.
-- Keep status apart from the accent: `kui-color-positive` (done, money owed to you), `kui-color-caution` (late, needs attention), `kui-color-negative` (money you owe) and `kui-color-critical` (validation errors and destructive actions only). Each has a `-soft` fill with its `on-…-soft` text. None ever stands alone: add a word, an icon or a sign.
+- Keep status apart from the accent: `kui-color-positive` (done, money coming in), `kui-color-caution` (late, needs attention), `kui-color-negative` (losses and debts that need action) and `kui-color-critical` (validation errors and destructive actions only). Each has a `-soft` fill with its `on-…-soft` text. None ever stands alone: add a word, an icon or a sign.
 - Borders of controls are `kui-color-outline`; hairlines between rows are `kui-color-divider`, which is never the only boundary of a control.
 - Dark is the same roles at other tones, never an inversion. The base accent in dark is light ink, so the text on it is dark.
 

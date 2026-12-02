@@ -4,8 +4,8 @@ Two or three related buttons laid out together, as a row of pills or as equal fi
 
 ## When to use
 
-- A row, `k-btngroup`, for the actions on one thing: a dose's "Mark as taken", "Snooze 30 min" and "Skip today".
-- The filled two-up, `k-btngroup--fill`, when two actions share the width: "Snooze 30 min" and "Skip today" under the spotlight's main action, or "Settle up" and "Add receipt" on the group screen.
+- A row, `k-btngroup`, for the actions on one thing: a task's "Mark as done", "Remind me later" and "Skip".
+- The filled two-up, `k-btngroup--fill`, when two actions share the width: "Remind me later" and "Skip" under the spotlight's main action, or "Continue" and "Attach file" on the project screen.
 
 Use SegmentedControl to pick one of several options, Chip for filters, and Dialog's own action row (`k-dialog__actions`) inside a dialog.
 
@@ -19,7 +19,7 @@ Use SegmentedControl to pick one of several options, Chip for filters, and Dialo
 
 - `k-btngroup`: pills at their natural width; they wrap to a second line when space runs out.
 - `k-btngroup k-btngroup--fill`: one equal column per button across the full width; each button stretches, and its side padding drops to `space-md` so the label fits.
-- In the spotlight: "Snooze 30 min" (`k-btn--on-spot-tonal`) and "Skip today" (`k-btn--on-spot-outline`) in a `k-btngroup--fill`, under the `k-btn--on-spot k-btn--xl k-btn--block` main action. SpotlightCard's `k-spot__actions` is the same two-up, built into the card.
+- In the spotlight: "Remind me later" (`k-btn--on-spot-tonal`) and "Skip" (`k-btn--on-spot-outline`) in a `k-btngroup--fill`, under the `k-btn--on-spot k-btn--xl k-btn--block` main action. SpotlightCard's `k-spot__actions` is the same two-up, built into the card.
 
 ## States
 
@@ -27,7 +27,7 @@ The group has no state of its own; each button keeps its hover, pressed, focus a
 
 ## Accessibility
 
-- Give the group `role="group"` and an `aria-label` naming what the actions act on, "Omega 3" or "Home group", unless a heading beside it already says so.
+- Give the group `role="group"` and an `aria-label` naming what the actions act on, "Weekly review" or "Studio project", unless a heading beside it already says so.
 - The DOM order is the visual order, strongest first, so Tab moves left to right, then down.
 - Targets: every button keeps 48px on phones; the 8px gap keeps neighbours apart.
 - Contrast, light / dark: each button keeps its Button pair. In the spotlight, `on-spotlight` on `spotlight-tonal` is 5.2 / 6.5:1, `on-spotlight-button` on `spotlight-button` 11.1 / 11.6:1, the `spotlight-line` edge 3.8:1, and the focus ring turns `on-spotlight`, 7.6 / 9.4:1.
@@ -36,7 +36,7 @@ The group has no state of its own; each button keeps its hover, pressed, focus a
 ## Do and don't
 
 - Do lead with the strongest action, and keep one ink or accent button per group.
-- Do keep two-up labels to a few short words: "Snooze 30 min", "Skip today".
+- Do keep two-up labels to a few short words: "Remind me later", "Skip".
 - Don't put more than two buttons in a two-up, or more than three in a row.
 - Don't mix button sizes in one group.
 - Don't group actions that act on different things.

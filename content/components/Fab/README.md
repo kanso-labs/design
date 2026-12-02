@@ -1,11 +1,11 @@
 # Fab
 
-The floating action button: a 56px ink button at the bottom right of a phone screen that starts the action people take most, "Log".
+The floating action button: a 56px ink button at the bottom right of a phone screen that starts the action people take most, "Add".
 
 ## When to use
 
-- On phones, for the one creation action people reach for most: "Log" opens the log form (Expense, Task, Dose, Focus). One per screen.
-- On the web there is no FAB. The same action sits in the app bar as an ink button: `k-btn k-btn--ink k-btn--md` with the `add` icon and "Log".
+- On phones, for the one creation action people reach for most: "Add" opens the form (Payment, Task, Event, Session). One per screen.
+- On the web there is no FAB. The same action sits in the app bar as an ink button: `k-btn k-btn--ink k-btn--md` with the `add` icon and "Add".
 
 Use Button for secondary actions and for actions on one item, NavigationBar to move between screens, and no FAB at all inside a sheet or a dialog.
 
@@ -13,13 +13,13 @@ Use Button for secondary actions and for actions on one item, NavigationBar to m
 
 1. Container: 56px tall (`size-control-xl`), `radius-lg` corners, `shadow-2`.
 2. Icon: `add`, 24px.
-3. Label, extended only: "Log", 16px at weight 600.
+3. Label, extended only: "Add", 16px at weight 600.
 4. State layer: the label colour laid over the fill on hover and press.
 
 ## Variants
 
 - `k-fab`: extended, ink, icon and label. The default.
-- `k-fab k-fab--icon`: icon only, a 56px rounded square named "Log something", for screens where the label would cover rows.
+- `k-fab k-fab--icon`: icon only, a 56px rounded square named "Add something", for screens where the label would cover rows.
 - `k-fab--accent`: an accent fill, only when the FAB is the screen's one highlighted action: no spotlight card and no accent button on screen.
 
 ## States
@@ -27,11 +27,11 @@ Use Button for secondary actions and for actions on one item, NavigationBar to m
 - Hover: the state layer at `state-hover` (8%).
 - Pressed: `state-pressed` (12%); the button shrinks to 96% and its corners tighten from `radius-lg` to `radius-md`, a change of shape as well as tone.
 - Focus: the 2px `focus-ring`, 2px outside.
-- Disabled: there is none; logging is always possible.
+- Disabled: there is none; adding is always possible.
 
 ## Accessibility
 
-- A `<button>`. Extended, the label "Log" is its name; icon only, `aria-label="Log something"`.
+- A `<button>`. Extended, the label "Add" is its name; icon only, `aria-label="Add something"`.
 - Place it in the DOM after the screen's content and before the navigation bar, where it sits on screen, so Tab and screen readers meet it in that order.
 - Keep it 16px (`space-lg`) from the right edge and above the navigation bar, and pad the end of the scroll by 72px so the last row clears it.
 - Target: 56px.
@@ -48,10 +48,10 @@ Use Button for secondary actions and for actions on one item, NavigationBar to m
 
 ## What you provide
 
-- Label, "Log"; for icon only, the accessible name "Log something".
+- Label, "Add"; for icon only, the accessible name "Add something".
 - Icon name: `add`.
 - Variant.
-- The press handler: open the log form.
+- The press handler: open the form.
 
 ## Tokens
 

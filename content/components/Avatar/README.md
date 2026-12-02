@@ -1,17 +1,17 @@
 # Avatar
 
-An avatar marks a person with their initial in a circle, or a group with its initial in a rounded square, wherever it matters who did something.
+An avatar marks a person with their initial in a circle, or a team with its initial in a rounded square, wherever it matters who did something.
 
 ## When to use
 
-- Use avatars where people matter: who paid a receipt, who is in a group, who is signed in.
+- Use avatars where people matter: who made a payment, who is in a team, who is signed in.
 - Use a persona (`k-persona`) when the avatar comes with the person's name and a line about them.
-- Use a stack (`k-avatars`) for a group's members beside its title.
+- Use a stack (`k-avatars`) for a team's members beside its title.
 - Don't use an avatar for a thing or a category; use an icon.
 
 ## Anatomy
 
-1. Shape: a circle for a person, a rounded square (`radius-sm`) for a group.
+1. Shape: a circle for a person, a rounded square (`radius-sm`) for a team.
 2. Fill: the person's one style (see Variants).
 3. Initial: one letter in the voice face, Roboto Serif.
 4. Ring, in stacks only: 2px of the ground colour around each avatar, set by `--k-ring` (`paper` by default).
@@ -20,12 +20,12 @@ An avatar marks a person with their initial in a circle, or a group with its ini
 ## Variants
 
 - Sizes: `k-avatar--sm`, 28px (`size-avatar-sm`), for stacks beside a title; the default, 36px (`size-avatar-md`), for row leads and the app bar; `k-avatar--lg`, 56px (`size-avatar-lg`), for large leads.
-- `k-avatar--ink`: the signed-in person, R.
-- `k-avatar`: the tonal default on `container`, for another person, Marina (M).
-- `k-avatar--accent`: `accent-soft`, for a persona that speaks for the product, such as Daily itself. Never for a person.
-- `k-avatar--group`: the rounded square, for a group such as Home.
+- `k-avatar--ink`: the signed-in person, G.
+- `k-avatar`: the tonal default on `container`, for another person, Ada (A).
+- `k-avatar--accent`: `accent-soft`, for a persona that speaks for the product, such as Kanso itself. Never for a person.
+- `k-avatar--group`: the rounded square, for a team such as Studio.
 - `k-avatars`: a stack that overlaps by 6px.
-- `k-persona`: avatar, name and meta, "You paid 627,52".
+- `k-persona`: avatar, name and meta, "You paid 627.52".
 
 ## States
 
@@ -33,9 +33,9 @@ Avatars are static. An avatar that opens a profile or a menu sits inside a butto
 
 ## Accessibility
 
-- A person keeps one avatar style everywhere, as in Fluent's persona: R is ink in the app bar, in statement rows and in stacks, and Marina is tonal in all of them. The initial and the name tell people apart, never the colour alone.
-- When a name is next to the avatar, as in a persona or a row whose meta says "You paid 212,40", the initial is `aria-hidden="true"`; otherwise a screen reader reads "R, You".
-- An avatar on its own gets `role="img"` and the person's name as `aria-label`. A stack gets one label for everyone in it: "You and Marina".
+- A person keeps one avatar style everywhere, as in Fluent's persona: G is ink in the app bar, in statement rows and in stacks, and Ada is tonal in all of them. The initial and the name tell people apart, never the colour alone.
+- When a name is next to the avatar, as in a persona or a row whose meta says "You paid 212.40", the initial is `aria-hidden="true"`; otherwise a screen reader reads "G, You".
+- An avatar on its own gets `role="img"` and the person's name as `aria-label`. A stack gets one label for everyone in it: "You and Ada".
 - Keyboard: avatars are not tab stops; the button around one is.
 - Contrast from tokens.json, light then dark: `on-ink` on `ink` 16.7:1 and 15.9:1; `ink` on `container` 14.3:1 and 12.0:1; `on-accent-soft` on `accent-soft` 9.5:1 and 9.6:1; the persona's meta, `ink-muted` on `paper`, 6.4:1 and 8.9:1. The fill is not a control boundary, so it needs no 3:1 against the ground.
 - Motion: none.
@@ -47,14 +47,14 @@ Avatars are static. An avatar that opens a profile or a menu sits inside a butto
 - Do set `--k-ring` to the ground under a stack: `var(--surface)` on a card.
 - Don't switch the signed-in person's style from screen to screen.
 - Don't use the accent fill for a person.
-- Don't use a person's circle for a group, or a group's square for a person.
+- Don't use a person's circle for a team, or a team's square for a person.
 
 ## What you provide
 
 - The initial and the person's name.
-- Who it is: the signed-in person, another person, the product or a group.
+- Who it is: the signed-in person, another person, the product or a team.
 - The size.
-- For a persona, the name ("You") and the meta line ("You paid 627,52").
+- For a persona, the name ("You") and the meta line ("You paid 627.52").
 
 ## Tokens
 

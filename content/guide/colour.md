@@ -12,7 +12,7 @@ Kanso's colour is ink and paper with a single product colour, plus four status c
 | Text | `kui-color-ink`, `kui-color-ink-muted`, `kui-color-on-ink` | Body and titles; secondary text; text on ink fills. |
 | Product | `kui-color-accent`, `kui-color-on-accent`, `kui-color-accent-soft`, `kui-color-on-accent-soft`, `kui-color-accent-on-ink` | The one highlighted action, the now marker, meters, selection bars, links, focus. |
 | Spotlight | `kui-color-spotlight`, `kui-color-on-spotlight`, `kui-color-on-spotlight-muted`, `kui-color-spotlight-button`, `kui-color-on-spotlight-button`, `kui-color-spotlight-tonal`, `kui-color-spotlight-line` | The card for what needs the person now. |
-| Status | `kui-color-positive`, `kui-color-caution`, `kui-color-negative`, `kui-color-critical`, each with `-soft` and `on-…-soft` | Done and owed; late; owing; errors. |
+| Status | `kui-color-positive`, `kui-color-caution`, `kui-color-negative`, `kui-color-critical`, each with `-soft` and `on-…-soft` | Done and money in; late; losses and debts; errors. |
 | Utility | `kui-color-focus-ring`, `kui-color-scrim` | Keyboard focus; behind dialogs and sheets. |
 
 ## The Material Design role names
@@ -56,7 +56,7 @@ The neutrals are the brand's own: paper `#fafafa`, ink `#1a1a1a`, container `#e9
 
 ## Amounts
 
-Money owed to the person is positive with a `+`; money they owe is negative with a `−` where it is a loss, and plain ink with a `−` where it is an ordinary share between people. The sign is the meaning; the colour repeats it. `Currency` writes the sign with its `sign` prop and reads the tone off the value with `tone="auto"`.
+Money coming to the person is positive with a `+`; money going out is negative with a `−` where it is a loss, and plain ink with a `−` where it is an ordinary movement, such as a planned payment. The sign is the meaning; the colour repeats it. `Currency` writes the sign with its `sign` prop and reads the tone off the value with `tone="auto"`.
 
 ## Product colours
 

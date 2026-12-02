@@ -250,10 +250,10 @@ export function Morphs() {
           </Caption>
           <Stack direction="row" gap="md" wrap>
             <Button size="lg" variant="filled">
-              Mark as taken
+              Mark as done
             </Button>
             <Button shape="square" size="lg" variant="tonal">
-              Snooze
+              Remind me later
             </Button>
           </Stack>
         </Stack>
@@ -272,7 +272,7 @@ export function Morphs() {
               Reminder
             </Button>
             <IconButton
-              aria-label="Pin to the day"
+              aria-label="Pin to the top"
               defaultSelected
               size="lg"
               variant="tonal"
@@ -325,10 +325,10 @@ export function MotionDemos() {
             </Caption>
             <Stack direction="row" gap="md" wrap>
               <Button size="lg" variant="filled">
-                Settle up
+                Continue
               </Button>
               <Button size="lg" variant="outlined">
-                Skip today
+                Skip
               </Button>
             </Stack>
           </Stack>
@@ -361,12 +361,12 @@ export function MotionDemos() {
               In a standard group a pressed button widens by 15% of its width
               while its neighbours narrow, so the group's width holds.
             </Caption>
-            <ButtonGroup aria-label="Dose" variant="standard">
+            <ButtonGroup aria-label="Item" variant="standard">
               <Button size="lg" variant="filled">
-                Taken
+                Done
               </Button>
               <Button size="lg" variant="tonal">
-                Snooze
+                Remind me later
               </Button>
               <Button size="lg" variant="tonal">
                 Skip
@@ -384,15 +384,15 @@ export function MotionDemos() {
               draws today.
             </Caption>
             <div className="example__fab-menu">
-              <FabMenu aria-label="Log" icon={<Icon name="add" />}>
-                <FabMenu.Item icon={<Icon name="payments" />} id="expense">
-                  Expense
+              <FabMenu aria-label="Add" icon={<Icon name="add" />}>
+                <FabMenu.Item icon={<Icon name="payments" />} id="payment">
+                  Payment
                 </FabMenu.Item>
                 <FabMenu.Item icon={<Icon name="checklist" />} id="task">
                   Task
                 </FabMenu.Item>
-                <FabMenu.Item icon={<Icon name="pill" />} id="dose">
-                  Dose
+                <FabMenu.Item icon={<Icon name="event" />} id="event">
+                  Event
                 </FabMenu.Item>
               </FabMenu>
             </div>
@@ -502,7 +502,7 @@ export function IconSampler({ names }: { names: string[] }) {
         <SearchField
           label="Search the icons"
           onChange={setQuery}
-          placeholder="receipt, timer"
+          placeholder="attach, timer"
           value={query}
         />
       </div>

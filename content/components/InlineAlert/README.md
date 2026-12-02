@@ -4,7 +4,7 @@ An inline alert is a short message in the flow of a page, next to what it is abo
 
 ## When to use
 
-- Use it for the state of something on screen: a late dose, a payment that arrived, a receipt that didn't save.
+- Use it for the state of something on screen: a late task, a payment that arrived, a file that didn't save.
 - Don't use it to confirm an action that just happened: use Snackbar. Don't use it for a question that must be answered first: use Dialog. Don't use it for an error in one field: use the field's error text (`k-field--error`).
 
 ## Anatomy
@@ -40,10 +40,10 @@ The alert has no interactive states of its own; its action follows Button (hover
 
 ## Do and don't
 
-- Do lead with the words that name the situation: "Late", "Couldn't save the receipt."
+- Do lead with the words that name the situation: "Late", "Couldn't save the file."
 - Do say how to fix it, and give at most one action that does it.
 - Do place the alert next to what it is about.
-- Don't use critical for money the person owes: that is `negative` text in the row, not an alert.
+- Don't use critical for money over budget: that is `negative` text in the row, not an alert.
 - Don't stack more than two alerts: merge them or fix the cause.
 
 ## What you provide

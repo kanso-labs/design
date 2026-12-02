@@ -4,7 +4,7 @@ Five rules decide every case this system does not spell out. When two of them pu
 
 ## 1. One thing at a time
 
-A screen has one job, and the thing that needs the person now is shown first and larger than the rest. In a Kanso product that is the spotlight card: the late item, with the action that settles it as the biggest control on the screen. A queue behind it ("Now · 1 of 3") says there is more without showing it all.
+A screen has one job, and the thing that needs the person now is shown first and larger than the rest. In a Kanso product that is the spotlight card: the late item, with the action that completes it as the biggest control on the screen. A queue behind it ("Now · 1 of 3") says there is more without showing it all.
 
 - Do give the spotlight the product colour and one main action.
 - Don't put two spotlights, or two accent buttons, on one screen. In Kanso UI today that means one `filled` `Button` per screen; SpotlightCard is coming.
@@ -18,7 +18,7 @@ Kinds of thing are told apart by shape, and their state by fill, so nothing depe
 
 ## 3. The number is the hero
 
-People open a product for a number: what is owed, how much is left, how much is done. One figure per screen is set in `t-hero`, the voice face at 52px. Every other figure is set in Roboto Mono so it lines up, with its unit and its sign.
+People open a product for a number: what the total is, how much is left, how much is done. One figure per screen is set in `t-hero`, the voice face at 52px. Every other figure is set in Roboto Mono so it lines up, with its unit and its sign.
 
 - Do write `€241.86`, `+106.20`, `−11.95`, `50 / 100 min`, in the person's locale.
 - Don't style numbers by colour alone: a `+` and a `−` carry the meaning, and `positive` only repeats it. `Currency`'s `sign` and `tone` props write both.

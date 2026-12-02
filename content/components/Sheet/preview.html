@@ -14,23 +14,23 @@
   <div class="sh-frame sh-phone k-scrim">
     <div class="k-sheet" role="dialog" aria-labelledby="s1-title">
       <div class="k-sheet__handle" aria-hidden="true"></div>
-      <div class="k-sheet__head"><h2 class="k-sheet__title" id="s1-title">Log at 14:32</h2><button class="k-iconbtn" type="button" aria-label="Close"><span class="k-icon" aria-hidden="true">close</span></button></div>
-      <div class="k-seg k-seg--fill" role="group" aria-label="Kind"><button class="k-seg__item" type="button" aria-pressed="true">Expense</button><button class="k-seg__item" type="button" aria-pressed="false">Task</button><button class="k-seg__item" type="button" aria-pressed="false">Dose</button><button class="k-seg__item" type="button" aria-pressed="false">Focus</button></div>
-      <div class="k-field"><label class="k-field__label" for="s1-what">Amount</label><div class="k-field__control"><input class="k-field__input k-field__input--mono" id="s1-what" inputmode="decimal" placeholder="R$ 0,00"></div></div>
-      <button class="k-btn k-btn--ink k-btn--block" type="button">Add to the day</button>
+      <div class="k-sheet__head"><h2 class="k-sheet__title" id="s1-title">Add at 14:32</h2><button class="k-iconbtn" type="button" aria-label="Close"><span class="k-icon" aria-hidden="true">close</span></button></div>
+      <div class="k-seg k-seg--fill" role="group" aria-label="Kind"><button class="k-seg__item" type="button" aria-pressed="true">Payment</button><button class="k-seg__item" type="button" aria-pressed="false">Task</button><button class="k-seg__item" type="button" aria-pressed="false">Event</button><button class="k-seg__item" type="button" aria-pressed="false">Session</button></div>
+      <div class="k-field"><label class="k-field__label" for="s1-what">Amount</label><div class="k-field__control"><input class="k-field__input k-field__input--mono" id="s1-what" inputmode="decimal" placeholder="0.00"></div></div>
+      <button class="k-btn k-btn--ink k-btn--block" type="button">Add an entry</button>
     </div>
   </div>
   <div class="sh-frame sh-wide k-scrim">
     <div class="k-sheet k-sheet--side" role="dialog" aria-labelledby="s2-title">
-      <div class="k-sheet__head"><h2 class="k-sheet__title" id="s2-title">Log at 14:32</h2><button class="k-iconbtn" type="button" aria-label="Close"><span class="k-icon" aria-hidden="true">close</span></button></div>
-      <div class="k-seg k-seg--fill" role="group" aria-label="Kind"><button class="k-seg__item" type="button" aria-pressed="true">Expense</button><button class="k-seg__item" type="button" aria-pressed="false">Task</button><button class="k-seg__item" type="button" aria-pressed="false">Dose</button><button class="k-seg__item" type="button" aria-pressed="false">Focus</button></div>
-      <div class="k-field"><label class="k-field__label" for="s2-what">Amount</label><div class="k-field__control"><input class="k-field__input k-field__input--mono" id="s2-what" inputmode="decimal" placeholder="R$ 0,00"></div></div>
-      <button class="k-btn k-btn--ink k-btn--block" type="button">Add to the day</button>
+      <div class="k-sheet__head"><h2 class="k-sheet__title" id="s2-title">Add at 14:32</h2><button class="k-iconbtn" type="button" aria-label="Close"><span class="k-icon" aria-hidden="true">close</span></button></div>
+      <div class="k-seg k-seg--fill" role="group" aria-label="Kind"><button class="k-seg__item" type="button" aria-pressed="true">Payment</button><button class="k-seg__item" type="button" aria-pressed="false">Task</button><button class="k-seg__item" type="button" aria-pressed="false">Event</button><button class="k-seg__item" type="button" aria-pressed="false">Session</button></div>
+      <div class="k-field"><label class="k-field__label" for="s2-what">Amount</label><div class="k-field__control"><input class="k-field__input k-field__input--mono" id="s2-what" inputmode="decimal" placeholder="0.00"></div></div>
+      <button class="k-btn k-btn--ink k-btn--block" type="button">Add an entry</button>
     </div>
   </div>
 </div>
 <script>
-const kinds = { Expense: ['Amount', 'R$ 0,00', 'decimal'], Task: ['Task', 'Call the building manager', 'text'], Dose: ['Medicine', 'Magnesium, 400 mg', 'text'], Focus: ['Session', 'Q4 budget review', 'text'] };
+const kinds = { Payment: ['Amount', '0.00', 'decimal'], Task: ['Task', 'Call the building manager', 'text'], Event: ['Event', 'Team meeting', 'text'], Session: ['Session', 'Q4 budget review', 'text'] };
 document.querySelectorAll('.k-sheet').forEach(sheet => {
   const items = sheet.querySelectorAll('.k-seg__item');
   const label = sheet.querySelector('.k-field__label'), input = sheet.querySelector('.k-field__input');

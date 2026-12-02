@@ -44,6 +44,6 @@ Kanso was made by taking what each of four public design systems does best and f
 
 ## What was left out
 
-- Apple's Liquid Glass and IBM Carbon were tried for Daily and turned down.
+- Apple's Liquid Glass and IBM Carbon were tried and turned down.
 - Polaris's bevelled buttons were tried as an option and not taken.
 - No component copies another company's look, logo or proprietary font.

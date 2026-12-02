@@ -1,6 +1,6 @@
 # SearchField
 
-A search field is the pill a person types into to find expenses, tasks and doses; put it at the top of anything that can be searched.
+A search field is the pill a person types into to find payments, tasks and events; put it at the top of anything that can be searched.
 
 ## When to use
 
@@ -28,7 +28,7 @@ A search field is the pill a person types into to find expenses, tasks and doses
 
 ## Accessibility
 
-- Name: `aria-label` on the input, since the pill has no visible label. The placeholder vanishes at the first keystroke and is not a dependable name, so the `aria-label` repeats its words, "Search expenses, tasks, doses", and voice-control users can say what they see.
+- Name: `aria-label` on the input, since the pill has no visible label. The placeholder vanishes at the first keystroke and is not a dependable name, so the `aria-label` repeats its words, "Search payments, tasks, events", and voice-control users can say what they see.
 - Role: `type="search"` gives the searchbox role; `enterkeyhint="search"` puts a Search key on phone keyboards. Wrap the pill in `<search>` when it searches the page.
 - Keyboard: Tab reaches the field, then Clear search; Enter submits; Escape clears.
 - Results that update while the person types: announce the count ("3 results") from the results list, with a polite live region.
@@ -38,7 +38,7 @@ A search field is the pill a person types into to find expenses, tasks and doses
 
 ## Do and don't
 
-- Do name what can be found: "Search expenses, tasks, doses".
+- Do name what can be found: "Search payments, tasks, events".
 - Do keep the `aria-label` in the placeholder's words.
 - Do keep the query when the person opens a result and comes back.
 - Don't drop the search icon; with the placeholder, it is what marks the pill as a field.

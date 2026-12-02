@@ -1,11 +1,11 @@
 # SegmentedControl
 
-A pill of two to five segments with exactly one selected, used to switch the view below it or the kind of thing a form logs.
+A pill of two to five segments with exactly one selected, used to switch the view below it or the kind of thing a form adds.
 
 ## When to use
 
-- To filter the content below at once: the day by All, Money, Focus, Meds and Tasks.
-- To set what a form is about before it is filled in: the log form's Expense, Task, Dose and Focus.
+- To filter the content below at once: the timeline by All, Payments, Sessions, Events and Tasks.
+- To set what a form is about before it is filled in: the form's Payment, Task, Event and Session.
 
 Use Chip when several filters can be on together, Tabs to move between pages of content, Switch for on and off, and Select for more than five options or long labels.
 
@@ -39,7 +39,7 @@ Use Chip when several filters can be on together, Tabs to move between pages of 
 ## Do and don't
 
 - Do keep labels to one word, in sentence case.
-- Do start with a sensible choice selected: "All", "Expense".
+- Do start with a sensible choice selected: "All", "Payment".
 - Do use `k-seg--fill` in forms and on phones.
 - Don't use more than five segments, or leave none selected.
 - Don't use a segment to run an action.

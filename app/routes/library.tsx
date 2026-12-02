@@ -56,8 +56,8 @@ function fallback(name: string) {
 }
 
 /** The kanso-ui page's example of an app's own CSS reading the tokens. */
-function receipt() {
-  return `.receipt {
+function summary() {
+  return `.summary {
   background: ${fallback('kui-color-kanso-surface')};
   border-radius: ${fallback('kui-radius-kanso-xl')};
   color: ${fallback('kui-color-ink')};
@@ -103,8 +103,8 @@ function libraries(
               <Snippet label="A first component">
                 {`import { Button } from '@kanso-labs/kanso-ui'
 
-export function Dose() {
-  return <Button variant="filled">Mark as taken</Button>
+export function Done() {
+  return <Button variant="filled">Mark as done</Button>
 }`}
               </Snippet>
             </>
@@ -268,7 +268,7 @@ export function loader({ params }: Route.LoaderArgs) {
     throw new Response('Not found', { status: 404 })
   }
   return {
-    css: params.library === 'kanso-ui' ? receipt() : '',
+    css: params.library === 'kanso-ui' ? summary() : '',
     library: params.library,
     versions,
   }

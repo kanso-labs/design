@@ -29,21 +29,21 @@ Kanso UI ships no icon font. Its controls draw their own glyphs, the checkmarks,
 
 The components' own icon slots use the library's scale, `kui-sizing-icon-xs` (16px) to `-xl` (40px), which has an 18px step for chips and small buttons.
 
-## Daily's icons
+## Icons in the examples
 
 | Meaning | Symbol |
 | --- | --- |
-| Today | `today` |
-| Money | `payments` |
-| Focus | `timer` |
-| A dose | `pill` |
+| Home | `home` |
+| Payments | `payments` |
+| Sessions | `timer` |
+| An event | `event` |
 | Tasks | `checklist` |
-| Log something | `add` |
+| Add something | `add` |
 | Search | `search` |
 | Notifications | `notifications` |
 | Late, scheduled | `schedule` |
 | Done | `check` |
-| A receipt | `receipt_long` |
+| A file | `attach_file` |
 
 ## Rules
 

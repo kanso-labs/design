@@ -1,12 +1,12 @@
 # NavigationBar
 
-The navigation bar is the row of three to five destinations at the bottom of a phone screen; use it to move between Daily's top-level sections.
+The navigation bar is the row of three to five destinations at the bottom of a phone screen; use it to move between a product's top-level sections.
 
 ## When to use
 
-- Use it on phones and on windows narrower than 840px, for 3 to 5 top-level destinations of equal weight: Today, Money, Focus, Meds, Tasks.
+- Use it on phones and on windows narrower than 840px, for 3 to 5 top-level destinations of equal weight: Home, Payments, Sessions, Events, Tasks.
 - On windows 840px and wider, use NavigationPane: the same destinations, in the same order.
-- To switch views inside one destination (Receipts, Members, Settings), use Tabs. To log something, use the FAB (`k-fab`) above the bar: actions never go in the bar.
+- To switch views inside one destination (Payments, Members, Settings), use Tabs. To add something, use the FAB (`k-fab`) above the bar: actions never go in the bar.
 
 ## Anatomy
 
@@ -44,12 +44,12 @@ The navigation bar is the row of three to five destinations at the bottom of a p
 - Do use one-word labels in sentence case.
 - Do fill the icon of the current destination only.
 - Don't hide the labels, even on small phones.
-- Don't add a sixth destination, or an action such as Log.
+- Don't add a sixth destination, or an action such as Add.
 - Don't paint the pill with `accent`: ink is selection, and the accent is kept for the one highlighted action.
 
 ## What you provide
 
-- 3 to 5 destinations, each with a label, a Material Symbols icon name (`today`, `payments`, `timer`, `pill`, `checklist`) and a link or route.
+- 3 to 5 destinations, each with a label, a Material Symbols icon name (`home`, `payments`, `timer`, `event`, `checklist`) and a link or route.
 - Which destination is current.
 - The landmark's name, "Main".
 

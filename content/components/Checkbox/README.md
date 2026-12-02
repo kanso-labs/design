@@ -4,7 +4,7 @@ A checkbox turns one option on or off, alone or in a group where any number can 
 
 ## When to use
 
-- Use it to choose any number of options, or to confirm one statement, when the choice applies on save or with an action, like the receipts a bulk delete will remove.
+- Use it to choose any number of options, or to confirm one statement, when the choice applies on save or with an action, like the files a bulk delete will remove.
 - Don't use it for a setting that applies at once: use Switch. For one choice among several, use RadioGroup; to filter a list by a few values, Chip.
 
 ## Anatomy
@@ -13,7 +13,7 @@ A checkbox turns one option on or off, alone or in a group where any number can 
 2. Mark: a tick when checked, a bar when mixed, in `on-ink` on an `ink` fill.
 3. Label: right of the box. The whole row, at least 48px tall, is the target.
 4. Group (optional): a `<fieldset>` whose `<legend>` names the list.
-5. Parent (optional): "Select all receipts", above items indented to line up with its label.
+5. Parent (optional): "Select all files", above items indented to line up with its label.
 
 ## Variants
 
@@ -28,7 +28,7 @@ A checkbox turns one option on or off, alone or in a group where any number can 
 - Mixed: an `ink` box with a bar, on a parent whose items are partly checked. Choosing it checks every enabled item.
 - Hover: the pointer turns into a hand.
 - Focus: a 2px `focus-ring` ring 2px outside the box, for keyboard focus.
-- Disabled: box and label drop to `ink` at 38% (`state-disabled-content`), with the reason underneath (`k-check__reason`): "Marina added this receipt, so only she can delete it".
+- Disabled: box and label drop to `ink` at 38% (`state-disabled-content`), with the reason underneath (`k-check__reason`): "Ada added this file, so only she can delete it".
 - Error: for a required box, the message goes under it with the `error` icon, as in TextField.
 
 ## Accessibility
@@ -44,7 +44,7 @@ A checkbox turns one option on or off, alone or in a group where any number can 
 
 ## Do and don't
 
-- Do word each label as the thing chosen, in the positive: "Remind me about refills", not "Don't remind me".
+- Do word each label as the thing chosen, in the positive: "Remind me about due dates", not "Don't remind me".
 - Do name every group with a legend.
 - Do make "Select all" act on enabled items only.
 - Do say why an item is disabled, right under it.
