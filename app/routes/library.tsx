@@ -3,7 +3,8 @@ import { Code, Link, Stack, Text } from '@kanso-labs/kanso-ui'
 import { PageHeader, SectionHeading, Shell } from '../components/page'
 import { pageMeta } from '../meta'
 import { GITHUB, sectionOf, STORYBOOK } from '../site'
-import { versions } from '../tokens.server'
+import { resolve } from '../tokens'
+import { stylesheet, versions } from '../tokens.server'
 import type { Route } from './+types/library'
 
 // The three libraries Kanso reaches code through. The words are this site's,
@@ -33,7 +34,42 @@ function Snippet({ children, label }: { children: string; label: string }) {
   )
 }
 
-function libraries(kansoUi: string, core: string): Record<string, Library> {
+/**
+ * `var(--name, value)`, with the value the installed `tokens.css` gives the
+ * token: in `light-dark()` where the two schemes differ, which a pinned scheme
+ * reaches as it reaches the components.
+ */
+function fallback(name: string) {
+  const { dark, light } = stylesheet.root
+  const value = {
+    dark: resolve(dark[name] ?? light[name] ?? '', { ...light, ...dark }),
+    light: resolve(light[name] ?? '', light),
+  }
+  if (!value.light) {
+    throw new Error(`tokens.css declares no --${name}`)
+  }
+  return `var(--${name}, ${
+    value.light === value.dark
+      ? value.light
+      : `light-dark(${value.light}, ${value.dark})`
+  })`
+}
+
+/** The kanso-ui page's example of an app's own CSS reading the tokens. */
+function receipt() {
+  return `.receipt {
+  background: ${fallback('kui-color-kanso-surface')};
+  border-radius: ${fallback('kui-radius-kanso-xl')};
+  color: ${fallback('kui-color-ink')};
+  padding: ${fallback('kui-spacing-kanso-lg')};
+}`
+}
+
+function libraries(
+  kansoUi: string,
+  core: string,
+  css = '',
+): Record<string, Library> {
   return {
     'kanso-ui': {
       description:
@@ -101,18 +137,18 @@ import '@fontsource-variable/roboto-mono/index.css'`}
               <Paragraph>
                 Every token is a <Code>--kui-*</Code> custom property, listed on
                 the Tokens pages, and the components read each one before their
-                built-in value. Your own CSS can name them the same way, and
-                theme by overriding them on <Code>:root</Code> or inside a{' '}
-                <Code>ThemeScope</Code>.
+                built-in value, so an app themes them by overriding it on{' '}
+                <Code>:root</Code> or inside a <Code>ThemeScope</Code>.
               </Paragraph>
-              <Snippet label="Read the tokens">
-                {`.receipt {
-  background: var(--kui-color-kanso-surface);
-  border-radius: var(--kui-radius-kanso-xl);
-  box-shadow: var(--kui-shadow-kanso-1);
-  padding: var(--kui-spacing-kanso-lg);
-}`}
-              </Snippet>
+              <Paragraph>
+                The components carry their values inside their own styles,
+                though, and declare none of those properties. In your own CSS a
+                name resolves only where something declares it: your overrides,
+                or <Code>tokens.css</Code>. So give each one its value as the
+                fallback, in <Code>light-dark()</Code> where the schemes differ,
+                which follows a pinned scheme as the components do:
+              </Paragraph>
+              <Snippet label="Read the tokens">{css}</Snippet>
               <Paragraph>
                 <Code>tokens.css</Code> lists those properties, a reference
                 rather than a runtime dependency. A page that loads it declares
@@ -231,7 +267,11 @@ export function loader({ params }: Route.LoaderArgs) {
   if (!(params.library in libraries('', ''))) {
     throw new Response('Not found', { status: 404 })
   }
-  return { library: params.library, versions }
+  return {
+    css: params.library === 'kanso-ui' ? receipt() : '',
+    library: params.library,
+    versions,
+  }
 }
 
 export const meta: Route.MetaFunction = ({ loaderData }) =>
@@ -244,8 +284,8 @@ export const meta: Route.MetaFunction = ({ loaderData }) =>
     : []
 
 export default function LibraryPage({ loaderData }: Route.ComponentProps) {
-  const { library, versions } = loaderData
-  const entry = libraries(versions.kansoUi, versions.core)[library]!
+  const { css, library, versions } = loaderData
+  const entry = libraries(versions.kansoUi, versions.core, css)[library]!
   const path = `resources/${library}`
 
   return (

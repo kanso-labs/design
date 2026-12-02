@@ -7,11 +7,28 @@
  * Fontsource, as kansolabs.org hosts them, so the page asks no third party
  * for anything, and so is Material Symbols Rounded, for the icons. Fontsource
  * names its variable faces with a "Variable" suffix, so the family tokens name
- * those first. */
+ * those first. The icon face is the one with the weight and fill axes, the
+ * file the preview frames load too, and the build cuts it down to the icons
+ * the site draws (scripts/symbols.ts). */
 @import '@fontsource-variable/roboto-flex/opsz.css';
 @import '@fontsource-variable/roboto-serif/opsz.css';
 @import '@fontsource-variable/roboto-mono/index.css';
-@import '@fontsource-variable/material-symbols-rounded/wght.css';
+@import '@fontsource-variable/material-symbols-rounded/fill.css';
+
+/* Kanso's name and Daily's colour are written in Japanese, 簡素 and 藍, and
+ * no face above has those glyphs, so a reader without a Japanese face of
+ * their own would see empty boxes. Kanso Han is Noto Sans JP cut down to just
+ * those three characters, 2KB, from google/fonts at 295d98a, under the SIL
+ * Open Font License (kanso-han-OFL.txt beside it). Its unicode-range keeps a
+ * page without them from downloading it. */
+@font-face {
+  font-display: swap;
+  font-family: 'Kanso Han';
+  font-style: normal;
+  font-weight: 100 900;
+  src: url('../assets/fonts/kanso-han.woff2') format('woff2');
+  unicode-range: U+7C21, U+7D20, U+85CD;
+}
 
 :root {
   color-scheme: light dark;
@@ -28,13 +45,15 @@
 
 :root {
   --kui-typography-font-family-brand:
-    'Roboto Serif Variable', 'Roboto Serif', 'Iowan Old Style', Georgia, serif;
+    'Roboto Serif Variable', 'Roboto Serif', 'Kanso Han', 'Iowan Old Style',
+    Georgia, serif;
   --kui-typography-font-family-voice:
-    'Roboto Serif Variable', 'Roboto Serif', 'Iowan Old Style', Georgia, serif;
+    'Roboto Serif Variable', 'Roboto Serif', 'Kanso Han', 'Iowan Old Style',
+    Georgia, serif;
   --kui-typography-font-family-plain:
-    'Roboto Flex Variable', 'Roboto Flex', -apple-system, BlinkMacSystemFont,
-    'Segoe UI', Roboto, sans-serif;
+    'Roboto Flex Variable', 'Roboto Flex', 'Kanso Han', -apple-system,
+    BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --kui-typography-font-family-mono:
-    'Roboto Mono Variable', 'Roboto Mono', ui-monospace, 'SF Mono', Menlo,
-    monospace;
+    'Roboto Mono Variable', 'Roboto Mono', 'Kanso Han', ui-monospace, 'SF Mono',
+    Menlo, monospace;
 }

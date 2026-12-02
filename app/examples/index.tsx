@@ -22,7 +22,6 @@ import {
   Menu,
   Meter,
   NavigationBar,
-  NavigationRail,
   ProgressIndicator,
   Radio,
   RadioGroup,
@@ -431,20 +430,6 @@ function Dividers() {
   )
 }
 
-function Figures() {
-  return (
-    <Stack gap="md">
-      <Text block variant="displaySmall">
-        <Currency currency="BRL" locale="pt-BR" value={241.86} />
-      </Text>
-      <Row>
-        <Currency currency="BRL" locale="pt-BR" sign="always" value={106.2} />
-        <Currency currency="BRL" locale="pt-BR" value={-11.95} />
-      </Row>
-    </Stack>
-  )
-}
-
 function ListItems() {
   return (
     <div className="example__narrow example__surface">
@@ -660,7 +645,11 @@ function AppBars() {
   return (
     <div className="example__frame">
       <section aria-label="App bar example">
+        {/* kanso-ui's bar always draws its headline as a heading, an h1
+            unless told otherwise. Here it sits under the page's "Live in
+            kanso-ui", an h2, so it is an h3 rather than a second h1. */}
         <AppBar
+          headingLevel={3}
           headline="Home"
           leading={
             <IconButton aria-label="Back" variant="standard">
@@ -730,28 +719,6 @@ function NavigationBars() {
   )
 }
 
-function NavigationPanes() {
-  return (
-    <div className="example__frame example__rail">
-      <NavigationRail
-        aria-label="Daily, example"
-        isExpanded
-        selectedRoute="#money"
-      >
-        {DESTINATIONS.map((destination) => (
-          <NavigationRail.Item
-            href={destination.href}
-            icon={<Icon name={destination.icon} />}
-            key={destination.href}
-          >
-            {destination.label}
-          </NavigationRail.Item>
-        ))}
-      </NavigationRail>
-    </div>
-  )
-}
-
 function TabSet() {
   return (
     <Tabs defaultSelectedKey="receipts">
@@ -808,14 +775,12 @@ export const examples: Record<string, ComponentType> = {
   divider: Dividers,
   'empty-state': EmptyStates,
   fab: Fabs,
-  figure: Figures,
   'icon-button': IconButtons,
   link: Links,
   'list-item': ListItems,
   menu: Menus,
   meter: Meters,
   'navigation-bar': NavigationBars,
-  'navigation-pane': NavigationPanes,
   'progress-indicator': Progress,
   'radio-group': Radios,
   'search-field': SearchFields,

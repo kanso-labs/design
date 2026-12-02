@@ -26,6 +26,11 @@ export type Component = {
    * "Designed, coming to kanso-ui".
    */
   kansoUi: string | null
+  /**
+   * What stands in for it meanwhile, in the implementation page's own words,
+   * where that page names something.
+   */
+  meanwhile?: string
   /** The folder under content/components, and the component's Kanso name. */
   name: string
   slug: string
@@ -41,9 +46,11 @@ const entry = (
   // The page's title in sentence case, as Kanso writes every title, unless
   // the name is an initialism.
   title = sentence(name),
+  meanwhile?: string,
 ): Component => ({
   group,
   kansoUi,
+  ...(meanwhile ? { meanwhile } : {}),
   name,
   slug: name.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase(),
   subtitle,
@@ -109,7 +116,15 @@ export const catalogue: Component[] = [
   entry('Badge', 'Content', 'Status in words, colour second', 'Badge'),
   entry('Card', 'Content', 'Default, web, flush and flat', 'Card'),
   entry('Divider', 'Content', 'Hairline and the now line', 'Separator'),
-  entry('Figure', 'Content', 'Hero, display and signed figures', 'Currency'),
+  // content/guide/implementation.md: both are coming, not yet built.
+  entry(
+    'Figure',
+    'Content',
+    'Hero, display and signed figures',
+    null,
+    undefined,
+    '`Currency` sets amounts today.',
+  ),
   entry('ListItem', 'Content', 'Statement, day and web rows', 'ListItem'),
   entry('SpotlightCard', 'Content', 'The one thing that needs you now', null),
   entry('Table', 'Content', 'The day as a compact table', 'Table'),
@@ -146,12 +161,7 @@ export const catalogue: Component[] = [
     'Phone bar, five destinations',
     'NavigationBar',
   ),
-  entry(
-    'NavigationPane',
-    'Navigation',
-    'Web side pane with groups',
-    'NavigationRail',
-  ),
+  entry('NavigationPane', 'Navigation', 'Web side pane with groups', null),
   entry('Tabs', 'Navigation', 'Receipts, members and settings', 'Tabs'),
 ]
 

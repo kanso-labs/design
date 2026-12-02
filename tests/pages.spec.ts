@@ -1,24 +1,31 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
-import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-// Every page the sitemap lists, and the not-found page, against WCAG 2.2 AA
-// as axe checks it, with nothing wider than the window and nothing logged as
-// an error. One page of each kind is photographed into test-results/pages.
+import { paths } from './paths'
 
-const sitemap = readFileSync(
-  join(import.meta.dirname, '..', 'build', 'client', 'sitemap.xml'),
-  'utf8',
-)
-const paths = [
-  ...[
-    ...sitemap.matchAll(
-      /<loc>https:\/\/design\.kansolabs\.org\/([^<]*)<\/loc>/g,
-    ),
-  ].map((match) => `/${match[1]}`),
-  '/404',
-]
+// Every page the sitemap lists, and the not-found page, against WCAG 2.2 AA
+// and axe's best practices, with nothing wider than the window, every icon
+// drawn as its glyph and nothing logged as an error. One page of each kind is
+// photographed into test-results/pages.
+
+// Best-practice rules a page is let off, each with its reason.
+const allowed: Record<string, string[]> = {
+  // The brand book's own table leaves its first header empty; the copy stays
+  // as its source has it, and the fix is the source's.
+  '/foundations/layout-and-density': ['empty-table-header'],
+}
+
+/** Whether the element axe reports opens with an icon's exact class. */
+const ICON = /(?:^|\s)(?:k-icon|icon)(?:\s|$)/
+const classOf = (html: string) =>
+  /^<[a-z]+\b[^>]*\bclass="([^"]*)"/.exec(html)?.[1] ?? ''
+const isIcon = (html: string) => ICON.test(classOf(html))
+/** An icon, or an avatar's initials: a picture, not a word of the label. */
+const GRAPHIC = /(?:^|\s)(?:k-icon|icon|k-avatar)(?:\s|$)/
+
+const words = (text: string) =>
+  text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []
 
 const kinds: Record<string, string> = {
   '/': 'home',
@@ -61,36 +68,76 @@ for (const path of paths) {
     )
     expect(overflow, 'nothing wider than the window').toBeLessThanOrEqual(0)
 
+    // An icon left out of the build's cut of Material Symbols, or missing
+    // from the font, draws as its name in letters, far wider than a glyph.
+    const unsubset: string[] = []
+    for (const frame of page.frames()) {
+      unsubset.push(
+        ...(await frame.evaluate(() =>
+          [...document.querySelectorAll<HTMLElement>('.icon, .k-icon')]
+            .filter((icon) => {
+              const { width } = icon.getBoundingClientRect()
+              const size = parseFloat(getComputedStyle(icon).fontSize)
+              return width > 0 && width > size * 1.5
+            })
+            .map((icon) => icon.textContent ?? ''),
+        )),
+      )
+    }
+    expect(unsubset, 'every icon drawn as its glyph').toEqual([])
+
     const results = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .withTags([
+        'wcag2a',
+        'wcag2aa',
+        'wcag21a',
+        'wcag21aa',
+        'wcag22aa',
+        'best-practice',
+      ])
+      .disableRules(allowed[path] ?? [])
       .analyze()
+
+    // Contrast axe could not decide, over an image or a gradient, say, is
+    // listed with the run for a person to look at.
+    const undecided = results.incomplete
+      .filter((result) => result.id === 'color-contrast')
+      .flatMap((result) => result.nodes.map((node) => node.target.join(' ')))
+    if (undecided.length) {
+      info.annotations.push({
+        description: undecided.join(', '),
+        type: 'contrast to check by eye',
+      })
+    }
+
     // A Material Symbols glyph is a ligature, so axe measures it as text, at
     // 4.5:1. It is an icon, every one beside the words it stands for, so it
     // is held to the 3:1 of a graphic instead (WCAG 1.4.11). Nothing else is
     // let off.
-    const icon = /^<span[^>]*class="[^"]*\b(k-icon|icon)\b/
     // The same ligatures read to axe as a control's visible label, so it
     // finds an icon button named "Clear search" whose label is "close". WCAG
     // 2.5.3 asks that the words a reader sees be in the name, so that is
-    // checked here instead: every word left once the aria-hidden parts are
-    // taken out must be in the aria-label.
+    // checked here instead: once the hidden icons and avatars' initials are
+    // taken out, every word left must be a word of the aria-label.
     const labelInName = (html: string) => {
-      const name = /aria-label="([^"]*)"/.exec(html)?.[1]?.toLowerCase()
-      if (name === undefined) return false
+      const label = /aria-label="([^"]*)"/.exec(html)?.[1]
+      if (label === undefined) return false
+      const name = new Set(words(label))
       const seen = html
-        .replace(/<span[^>]*aria-hidden="true"[^>]*>[^<]*<\/span>/g, ' ')
+        .replace(/<span\b[^>]*>[^<]*<\/span>/g, (span) =>
+          GRAPHIC.test(classOf(span)) && /aria-hidden="true"/.test(span)
+            ? ' '
+            : span,
+        )
         .replace(/<[^>]*>/g, ' ')
-        .toLowerCase()
-      return (seen.match(/[\p{L}\p{N}][\p{L}\p{N},.]*/gu) ?? []).every((word) =>
-        name.includes(word),
-      )
+      return words(seen).every((word) => name.has(word))
     }
     const failures = results.violations
       .map((violation) => ({
         ...violation,
         nodes: violation.nodes.filter((node) =>
           violation.id === 'color-contrast'
-            ? !icon.test(node.html) ||
+            ? !isIcon(node.html) ||
               Number(node.any[0]?.data?.contrastRatio ?? 0) < 3
             : violation.id !== 'label-content-name-mismatch' ||
               !labelInName(node.html),

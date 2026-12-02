@@ -210,13 +210,17 @@ export function SiteHeader({
         <div className="site-header__tools">
           <Search />
           <AppearanceMenu />
-          <IconButton
-            aria-label="Kanso on GitHub"
-            href={REPOSITORY}
-            variant="standard"
-          >
-            <GitHubMark />
-          </IconButton>
+          {/* Left out on the narrowest phones, where it would push the row
+              past the window; the footer links the repository too. */}
+          <span className="site-header__github">
+            <IconButton
+              aria-label="Kanso on GitHub"
+              href={REPOSITORY}
+              variant="standard"
+            >
+              <GitHubMark />
+            </IconButton>
+          </span>
         </div>
       </div>
     </header>

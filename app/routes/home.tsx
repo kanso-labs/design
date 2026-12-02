@@ -4,12 +4,16 @@ import { join } from 'node:path'
 import { Button, Card, Link, Stack, Text } from '@kanso-labs/kanso-ui'
 
 import { Icon } from '../components/marks'
-import { Prose } from '../components/page'
+import { Prose, withJapanese } from '../components/page'
 import { loadMarkdown } from '../content.server'
 import { catalogue } from '../catalogue'
 import { href, sections } from '../site'
 import { stylesheet } from '../tokens.server'
 import type { Route } from './+types/home'
+
+// The cover's 480 by 288 box, grown to its band's right edge, at 496, and its
+// slab's top, at -28, each with a 16px margin past it.
+const ART = { height: 332, top: 44, width: 512 }
 
 // The home page: what Kanso is, in the brand book's own opening words, the
 // cover's art, a way into each section, the principles, and what is new.
@@ -26,10 +30,15 @@ export async function loader() {
     join(process.cwd(), 'content', 'components', 'Cover', 'preview.html'),
     'utf8',
   )
-  const art = (/<svg[\s\S]*?<\/svg>/.exec(cover)?.[0] ?? '').replace(
-    /<!--[\s\S]*?-->/g,
-    '',
-  )
+  // The cover bleeds its band off the right and its slab off the top, which
+  // its frame's edges hide. Here the art ends inside the column, so the box is
+  // widened to take both in whole, with the cover's one-step margin all round.
+  const art = (/<svg[\s\S]*?<\/svg>/.exec(cover)?.[0] ?? '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(
+      /<svg [^>]*>/,
+      `<svg viewBox="0 ${-ART.top} ${ART.width} ${ART.height}" width="${ART.width}" height="${ART.height}">`,
+    )
   const ai = {
     dark: stylesheet.daily.dark['kui-color-accent'] ?? '',
     light: stylesheet.daily.light['kui-color-accent'] ?? '',
@@ -76,7 +85,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           </h1>
           <p className="hero__claim">Calm in colour, expressive in form.</p>
           <Text block className="hero__lede" tone="muted" variant="bodyLarge">
-            {intro}
+            {withJapanese(intro)}
           </Text>
           <Stack direction="row" gap="md" wrap>
             <Button
@@ -99,6 +108,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           dangerouslySetInnerHTML={{ __html: art }}
           style={{
             ['--hero-ai' as string]: `light-dark(${ai.light}, ${ai.dark})`,
+            aspectRatio: `${ART.width} / ${ART.height}`,
           }}
         />
       </section>
@@ -109,8 +119,9 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             The system
           </Text>
           <Text block tone="muted" variant="bodyLarge">
-            {catalogue.length} components, {built} of them live in kanso-ui
-            today, on the foundations and tokens both libraries share.
+            {catalogue.length} components, {built} of them in kanso-ui today,
+            moving to Kanso family by family, on the foundations and tokens both
+            libraries share.
           </Text>
         </div>
         <ul className="entry-grid">

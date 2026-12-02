@@ -46,7 +46,9 @@ export function AppearanceMenu() {
             value={appearance.product}
           >
             <Radio value="base">The base: ink</Radio>
-            <Radio value="daily">Daily: ai (藍)</Radio>
+            <Radio value="daily">
+              Daily: ai (<span lang="ja">藍</span>)
+            </Radio>
           </RadioGroup>
         </Stack>
       </Popover.Content>

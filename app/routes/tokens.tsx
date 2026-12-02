@@ -157,7 +157,7 @@ function RoleTable({ items }: { items: Colour[] }) {
   return (
     // A wide table scrolls in its own box, which the keyboard can reach.
     <div
-      aria-label="Material Design roles"
+      aria-label="Material Design roles, table"
       className="prose__table"
       role="region"
       tabIndex={0}

@@ -118,14 +118,19 @@ here.
 | `kanso/bundle.css`                          | The Kanso design system's stylesheet                                                                    |
 | `content/guide/changelog.md`                | The Kanso design system's changelog; the brand book has none                                            |
 
-The copies are adapted where the artifact speaks of itself, and only there: a
-`const { … } = window.KansoLabsKansoUi` line becomes an import from
-`@kanso-labs/kanso-ui`, "Every component is on `window.KansoLabsKansoUi`"
-becomes the package, the brand book's "Where this system lives", which is about
-editing the artifact, is left out, `get-started.md` points at the Resources
-pages, and `bundle.css` loses its `@import` of Material Symbols from Google
-Fonts, since the frame loads the self-hosted face. Recopying means applying the
-same edits again.
+The copies are adapted where the artifact speaks of itself, and only there. Some
+of that is done as the page is drawn, and survives a recopy; the rest is edited
+into the copy, and **a recopy undoes it, so it has to be made again**:
+
+| File                               | Adapted                                                                                                                                                                                                   | How                                              |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| `content/kanso-ui/*.md`            | A `const { … } = window.KansoLabsKansoUi` line becomes an import from `@kanso-labs/kanso-ui`                                                                                                              | At render, `asImport` in `app/component-docs.ts` |
+| `content/overview.md`              | The two bullets on `window.KansoLabsKansoUi` speak of the package instead, the example's `const { … }` line is an import, and "Where this system lives", which is about editing the artifact, is left out | Edited in the copy                               |
+| `content/guide/get-started.md`     | The bullet on `window.KansoLabsKansoUi` points at the two packages                                                                                                                                        | Edited in the copy                               |
+| `content/guide/product-colours.md` | The example's `const { … }` line is an import                                                                                                                                                             | Edited in the copy                               |
+| `kanso/bundle.css`                 | Its `@import` of Material Symbols from Google Fonts is left out, since the frame loads the self-hosted face                                                                                               | Edited in the copy                               |
+
+Every other file under `content/` is its source's, byte for byte.
 
 **A component page is split by its own headings.** Every Kanso component page
 has the same sections; Overview takes "When to use", Usage "Variants", "States",
@@ -252,6 +257,11 @@ react-native-kanso-ui's tarball from npm. Offline, it fails.
 **`app/styles/generated/` is the build's.** It is ignored by git and rewritten
 every time Vite starts; edit `app/schemes.ts`, not the file.
 
-**Material Symbols is loaded with its weight axis alone**, about 1MB. The fill,
-grade and optical-size axes would add megabytes, so `k-icon--fill` draws
-outlined in the previews.
+**Material Symbols is cut down to the icons the site draws** after the build, by
+`scripts/symbols.ts`, which takes the names from the built pages and from
+`<Icon name=…>` and `icon: '…'` in `app/`. An icon whose name is built at run
+time some other way is missed and draws as its name in letters, which
+`tests/pages.spec.ts` fails. The face keeps the weight and fill axes, so
+`k-icon--fill` draws filled; the grade and optical-size axes would add
+megabytes, so `GRAD` and `opsz` in `bundle.css` change nothing. `npm run dev`
+serves the whole font.
