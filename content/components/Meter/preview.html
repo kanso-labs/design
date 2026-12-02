@@ -1,0 +1,33 @@
+<!-- @dsCard group="Status" height=280 subtitle="A value against a known total" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Meter · Kanso</title></head>
+<body class="k-canvas">
+<style>
+.k-meter--segmented .k-meter__fill { flex: 1; }
+.k-meter__track { position: relative; }
+.k-meter__marker { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--on-ink); }
+.k-meter__caption.k-meter__caption--caution { color: var(--caution); }
+</style>
+<div class="k-demo k-demo--col" style="max-width: 420px; gap: var(--space-xl)">
+  <div class="k-meter" role="progressbar" aria-labelledby="m-focus" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 of 100 minutes">
+    <div class="k-meter__head"><span id="m-focus">Focus</span><span class="k-meter__value">50/100<span class="k-figure__unit"> min</span></span></div>
+    <div class="k-meter__track"><div class="k-meter__fill" style="width: 50%"></div></div>
+  </div>
+  <div class="k-meter k-meter--segmented" role="progressbar" aria-labelledby="m-doses" aria-valuemin="0" aria-valuemax="4" aria-valuenow="2" aria-valuetext="2 of 4 taken, 1 late">
+    <div class="k-meter__head"><span id="m-doses">Doses</span><span class="k-meter__value">2/4<span class="k-figure__unit"> taken</span></span></div>
+    <div class="k-meter__track"><div class="k-meter__fill"></div><div class="k-meter__fill"></div><div class="k-meter__fill k-meter__fill--late"></div><div class="k-meter__fill k-meter__fill--empty"></div></div>
+    <span class="k-meter__caption k-meter__caption--caution">1 late</span>
+  </div>
+  <div class="k-meter k-meter--segmented" role="progressbar" aria-labelledby="m-tasks" aria-valuemin="0" aria-valuemax="4" aria-valuenow="1" aria-valuetext="1 of 4 done">
+    <div class="k-meter__head"><span id="m-tasks">Tasks</span><span class="k-meter__value">1/4<span class="k-figure__unit"> done</span></span></div>
+    <div class="k-meter__track"><div class="k-meter__fill"></div><div class="k-meter__fill k-meter__fill--empty"></div><div class="k-meter__fill k-meter__fill--empty"></div><div class="k-meter__fill k-meter__fill--empty"></div></div>
+  </div>
+  <div class="k-meter k-meter--thick" role="img" aria-label="Who paid in Home: you 81%, R$ 627,52; Marina 19%, R$ 143,80. The fair share is 50%, R$ 385,66 each.">
+    <div class="k-meter__head"><span>You <span class="k-meter__value">81%</span></span><span>Marina <span class="k-meter__value">19%</span></span></div>
+    <div class="k-meter__track"><div class="k-meter__fill k-meter__fill--ink" style="width: 81%"></div><span class="k-meter__marker" style="left: 50%"></span></div>
+    <span class="k-meter__caption">Fair share at the line: <span class="k-mono">385,66</span> each</span>
+  </div>
+</div>
+</body>
+</html>

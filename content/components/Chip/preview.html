@@ -1,0 +1,41 @@
+<!-- @dsCard group="Selection" height=248 subtitle="Filter, assist and input" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Chip · Kanso</title></head>
+<body class="k-canvas">
+<div class="k-demo k-demo--col" style="gap:var(--space-xl)">
+  <div class="k-stack" style="gap:var(--space-sm)">
+    <div class="k-caption">Filter: several can be on; selected is ink with a check</div>
+    <div class="k-row-wrap" role="group" aria-label="Filter tasks">
+      <button class="k-chip" type="button" aria-pressed="true"><span class="k-icon" aria-hidden="true">check</span>Home</button>
+      <button class="k-chip" type="button" aria-pressed="false">Joy</button>
+      <button class="k-chip" type="button" aria-pressed="false">Due today</button>
+    </div>
+  </div>
+  <div class="k-stack" style="gap:var(--space-sm)">
+    <div class="k-caption">Assist: a shortcut, with an icon</div>
+    <div class="k-row-wrap">
+      <button class="k-chip" type="button"><span class="k-icon" aria-hidden="true">call_split</span>Split with Marina</button>
+      <button class="k-chip" type="button"><span class="k-icon" aria-hidden="true">event</span>Add to calendar</button>
+    </div>
+  </div>
+  <div class="k-stack" style="gap:var(--space-sm)">
+    <div class="k-caption">Input: what was typed, with a remove button</div>
+    <div class="k-row-wrap">
+      <span class="k-chip k-chip--input">Groceries<button class="k-chip__remove" type="button" aria-label="Remove Groceries"><span class="k-icon" aria-hidden="true">close</span></button></span>
+      <span class="k-chip k-chip--input">Marina<button class="k-chip__remove" type="button" aria-label="Remove Marina"><span class="k-icon" aria-hidden="true">close</span></button></span>
+    </div>
+  </div>
+</div>
+<script>
+document.querySelectorAll('.k-chip[aria-pressed]').forEach(function (c) {
+  c.addEventListener('click', function () {
+    var on = c.getAttribute('aria-pressed') !== 'true', icon = c.querySelector('.k-icon');
+    c.setAttribute('aria-pressed', String(on));
+    if (on && !icon) c.insertAdjacentHTML('afterbegin', '<span class="k-icon" aria-hidden="true">check</span>');
+    if (!on && icon) icon.remove();
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!-- @dsCard group="Selection" height=334 subtitle="Checked, mixed and disabled, in a group" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Checkbox · Kanso</title></head>
+<body class="k-canvas">
+<style>
+  /* Missing from bundle.css. Items under a parent line up with its label: the 20px box plus its 12px gap. */
+  .k-group--nested { padding-left: var(--space-3xl); }
+  /* A disabled checkbox dims its label too, not only the box. */
+  .k-canvas .k-check:has(input:disabled) { color: color-mix(in srgb, var(--ink) 38%, transparent); cursor: not-allowed; }
+  /* The reason sits right under the disabled label. */
+  .k-check__reason { margin: calc(var(--space-sm) * -1) 0 0 var(--space-3xl); }
+</style>
+<div class="k-demo k-demo--col">
+  <div class="k-stack" style="gap:var(--space-sm)">
+    <div class="k-caption">Parent, mixed · checked · unchecked · disabled, with the reason</div>
+    <fieldset class="k-group">
+      <legend class="k-group__legend">Receipts to delete</legend>
+      <label class="k-check"><input type="checkbox" id="cb-all"> Select all receipts</label>
+      <div class="k-group k-group--nested">
+        <label class="k-check"><input type="checkbox" checked> Groceries · Pão de Açúcar</label>
+        <label class="k-check"><input type="checkbox"> Gas refill · Ultragaz</label>
+        <label class="k-check"><input type="checkbox" checked> Electricity · Enel</label>
+        <label class="k-check"><input type="checkbox" disabled aria-describedby="cb-why"> Bakery</label>
+        <div class="k-caption k-check__reason" id="cb-why">Marina added this receipt, so only she can delete it.</div>
+      </div>
+    </fieldset>
+  </div>
+</div>
+<script>
+(function () {
+  var all = document.getElementById('cb-all');
+  var items = [].slice.call(document.querySelectorAll('.k-group--nested input:not(:disabled)'));
+  function sync() {
+    var on = items.filter(function (i) { return i.checked; }).length;
+    all.checked = on === items.length;
+    all.indeterminate = on > 0 && on < items.length;
+  }
+  all.addEventListener('change', function () {
+    items.forEach(function (i) { i.checked = all.checked; });
+    sync();
+  });
+  items.forEach(function (i) { i.addEventListener('change', sync); });
+  sync();
+})();
+</script>
+</body>
+</html>

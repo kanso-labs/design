@@ -1,0 +1,39 @@
+<!-- @dsCard group="Selection" height=196 subtitle="One choice, outlined when selected" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>SegmentedControl · Kanso</title></head>
+<body class="k-canvas">
+<div class="k-demo k-demo--col" style="gap:var(--space-xl)">
+  <div class="k-stack" style="gap:var(--space-sm)">
+    <div class="k-caption">Filter the day · selected has an outline border, not only a fill</div>
+    <div class="k-seg" role="group" aria-label="Show" style="align-self:flex-start">
+      <button class="k-seg__item" type="button" aria-pressed="true">All</button>
+      <button class="k-seg__item" type="button" aria-pressed="false">Money</button>
+      <button class="k-seg__item" type="button" aria-pressed="false">Focus</button>
+      <button class="k-seg__item" type="button" aria-pressed="false">Meds</button>
+      <button class="k-seg__item" type="button" aria-pressed="false">Tasks</button>
+    </div>
+  </div>
+  <div class="k-stack" style="gap:var(--space-sm);max-width:360px">
+    <div class="k-caption">Full width in the log form, k-seg--fill</div>
+    <div class="k-seg k-seg--fill" role="group" aria-label="What to log">
+      <button class="k-seg__item" type="button" aria-pressed="true">Expense</button>
+      <button class="k-seg__item" type="button" aria-pressed="false">Task</button>
+      <button class="k-seg__item" type="button" aria-pressed="false">Dose</button>
+      <button class="k-seg__item" type="button" aria-pressed="false">Focus</button>
+    </div>
+  </div>
+</div>
+<script>
+document.querySelectorAll('.k-seg').forEach(function (seg) {
+  seg.addEventListener('click', function (e) {
+    var hit = e.target.closest('.k-seg__item');
+    if (!hit) return;
+    seg.querySelectorAll('.k-seg__item').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b === hit));
+    });
+  });
+});
+</script>
+</body>
+</html>

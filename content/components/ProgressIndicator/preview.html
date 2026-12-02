@@ -1,0 +1,25 @@
+<!-- @dsCard group="Status" height=230 subtitle="Bars and spinners while work runs" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>ProgressIndicator · Kanso</title></head>
+<body class="k-canvas">
+<div class="k-demo k-demo--col" style="max-width: 420px; gap: var(--space-xl)">
+  <div class="k-stack" style="gap: 6px" role="progressbar" aria-labelledby="p-upload" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64">
+    <div class="k-meter__head"><span id="p-upload">Uploading receipt photo</span><span class="k-meter__value">64%</span></div>
+    <div class="k-progress"><div class="k-progress__bar" style="width: 64%"></div></div>
+  </div>
+  <div class="k-stack" style="gap: 6px" role="progressbar" aria-labelledby="p-sync">
+    <div class="k-meter__head"><span id="p-sync">Syncing the Home group</span></div>
+    <div class="k-progress k-progress--indeterminate"><div class="k-progress__bar"></div></div>
+  </div>
+  <div class="k-stack" style="gap: 6px" role="progressbar" aria-labelledby="p-still p-still-note">
+    <div class="k-meter__head"><span id="p-still">Syncing the Home group</span><span id="p-still-note">With reduced motion</span></div>
+    <div class="k-progress"><div class="k-progress__bar" style="width: 100%; opacity: 0.4"></div></div>
+  </div>
+  <div class="k-row-wrap" style="gap: var(--space-xl)">
+    <span class="k-row-wrap k-muted" role="progressbar" aria-label="Loading receipts"><span class="k-spinner"></span>Loading receipts</span>
+    <span class="k-spinner k-spinner--lg" role="progressbar" aria-label="Loading receipts"></span>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!-- @dsCard group="Feedback" height=160 subtitle="Names an icon button on hover or focus" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Tooltip · Kanso</title></head>
+<body class="k-canvas">
+<style>
+.k-tip { position: relative; display: inline-flex; }
+.k-tip > .k-tooltip { position: absolute; top: calc(100% + var(--space-xs)); left: 50%; transform: translateX(-50%); white-space: nowrap; visibility: hidden; opacity: 0; transition: opacity var(--k-motion-short) var(--k-ease-standard), visibility 0s linear var(--k-motion-short); }
+.k-tip > .k-tooltip::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--space-xs); }
+.k-tip:hover > .k-tooltip { visibility: visible; opacity: 1; transition-delay: 500ms; }
+.k-tip.is-open > .k-tooltip { visibility: visible; opacity: 1; transition-delay: 0s; }
+.k-tip:has(:focus-visible) > .k-tooltip { visibility: visible; opacity: 1; transition-delay: 0s; }
+.k-tip.is-dismissed > .k-tooltip { visibility: hidden; opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .k-tip > .k-tooltip { transition: none; } }
+</style>
+<div class="k-demo k-demo--col" style="align-items: center; gap: var(--space-4xl)">
+  <span class="k-tip is-open">
+    <button class="k-iconbtn" type="button" aria-labelledby="tip-bell"><span class="k-icon" aria-hidden="true">notifications</span></button>
+    <span class="k-tooltip" role="tooltip" id="tip-bell">Notifications</span>
+  </span>
+  <p class="k-caption" style="margin: 0; text-align: center">Point at the button or reach it with Tab. Escape hides the tooltip.</p>
+</div>
+<script>
+const tip = document.querySelector('.k-tip');
+const reset = () => tip.classList.remove('is-open', 'is-dismissed');
+const dismiss = () => { tip.classList.remove('is-open'); tip.classList.add('is-dismissed'); };
+tip.addEventListener('mouseleave', reset);
+tip.addEventListener('focusout', reset);
+tip.addEventListener('pointerdown', dismiss);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') dismiss(); });
+</script>
+</body>
+</html>
