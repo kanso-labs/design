@@ -66,14 +66,31 @@ for (const path of paths) {
     // is held to the 3:1 of a graphic instead (WCAG 1.4.11). Nothing else is
     // let off.
     const icon = /^<span[^>]*class="[^"]*\b(k-icon|icon)\b/
+    // The same ligatures read to axe as a control's visible label, so it
+    // finds an icon button named "Clear search" whose label is "close". WCAG
+    // 2.5.3 asks that the words a reader sees be in the name, so that is
+    // checked here instead: every word left once the aria-hidden parts are
+    // taken out must be in the aria-label.
+    const labelInName = (html: string) => {
+      const name = /aria-label="([^"]*)"/.exec(html)?.[1]?.toLowerCase()
+      if (name === undefined) return false
+      const seen = html
+        .replace(/<span[^>]*aria-hidden="true"[^>]*>[^<]*<\/span>/g, ' ')
+        .replace(/<[^>]*>/g, ' ')
+        .toLowerCase()
+      return (seen.match(/[\p{L}\p{N}][\p{L}\p{N},.]*/gu) ?? []).every((word) =>
+        name.includes(word),
+      )
+    }
     const failures = results.violations
       .map((violation) => ({
         ...violation,
-        nodes: violation.nodes.filter(
-          (node) =>
-            violation.id !== 'color-contrast' ||
-            !icon.test(node.html) ||
-            Number(node.any[0]?.data?.contrastRatio ?? 0) < 3,
+        nodes: violation.nodes.filter((node) =>
+          violation.id === 'color-contrast'
+            ? !icon.test(node.html) ||
+              Number(node.any[0]?.data?.contrastRatio ?? 0) < 3
+            : violation.id !== 'label-content-name-mismatch' ||
+              !labelInName(node.html),
         ),
       }))
       .filter((violation) => violation.nodes.length)
