@@ -25,3 +25,14 @@ html .k-search input {
   min-block-size: 24px;
   min-inline-size: 48px;
 }
+
+/* The web app bar is drawn for windows 840px and wider. In a phone-width
+ * frame it keeps a width it was drawn for and scrolls sideways, rather than
+ * squeezing its search field and buttons into one another. */
+html .k-frame--web {
+  overflow-x: auto;
+}
+
+html .k-frame--web > .k-appbar {
+  min-inline-size: 600px;
+}
