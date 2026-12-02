@@ -15,6 +15,19 @@ import type { Route } from './+types/home'
 // slab's top, at -28, each with a 16px margin past it.
 const ART = { height: 332, top: 44, width: 512 }
 
+/**
+ * The markup without its comments. It strips again until nothing changes, so a
+ * comment that a removal pieces together from the ones around it goes too.
+ */
+function withoutComments(markup: string) {
+  let previous: string
+  do {
+    previous = markup
+    markup = markup.replace(/<!--[\s\S]*?-->/g, '')
+  } while (markup !== previous)
+  return markup
+}
+
 // The home page: what Kanso is, in the brand book's own opening words, the
 // cover's art, a way into each section, the principles, and what is new.
 
@@ -33,12 +46,12 @@ export async function loader() {
   // The cover bleeds its band off the right and its slab off the top, which
   // its frame's edges hide. Here the art ends inside the column, so the box is
   // widened to take both in whole, with the cover's one-step margin all round.
-  const art = (/<svg[\s\S]*?<\/svg>/.exec(cover)?.[0] ?? '')
-    .replace(/<!--[\s\S]*?-->/g, '')
-    .replace(
-      /<svg [^>]*>/,
-      `<svg viewBox="0 ${-ART.top} ${ART.width} ${ART.height}" width="${ART.width}" height="${ART.height}">`,
-    )
+  const art = withoutComments(
+    /<svg[\s\S]*?<\/svg>/.exec(cover)?.[0] ?? '',
+  ).replace(
+    /<svg [^>]*>/,
+    `<svg viewBox="0 ${-ART.top} ${ART.width} ${ART.height}" width="${ART.width}" height="${ART.height}">`,
+  )
   const ai = {
     dark: stylesheet.daily.dark['kui-color-accent'] ?? '',
     light: stylesheet.daily.light['kui-color-accent'] ?? '',
