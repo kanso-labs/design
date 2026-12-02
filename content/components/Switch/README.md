@@ -1,10 +1,10 @@
 # Switch
 
-A switch turns a setting on or off the moment it is touched, with nothing to save, such as reminders to take doses.
+A switch turns a setting on or off the moment it is touched, with nothing to save, such as reminders for due tasks.
 
 ## When to use
 
-- Use it for a setting that takes effect at once: "Remind me to take doses".
+- Use it for a setting that takes effect at once: "Remind me about due tasks".
 - Don't use it for choices sent later with a form or an action: use Checkbox. For two named modes, like a list or a calendar, use SegmentedControl.
 
 ## Anatomy
@@ -24,7 +24,7 @@ A switch turns a setting on or off the moment it is touched, with nothing to sav
 - On: the track fills with `ink`, and the thumb grows to 22px of `on-ink` at the end. The state shows in shape (the thumb's size and place) and fill (an empty or a full track), not in hue, so it reads in greyscale and for people who can't tell colours apart. No green, no "On" text.
 - Hover: the pointer turns into a hand.
 - Focus: a 2px `focus-ring` ring 2px outside the track, following its pill.
-- Disabled: track border, thumb and label drop to `ink` at 38% (`state-disabled-content`), with the reason underneath (`k-switch__reason`): "Notifications for Daily are off in your phone’s settings".
+- Disabled: track border, thumb and label drop to `ink` at 38% (`state-disabled-content`), with the reason underneath (`k-switch__reason`): "Notifications for this app are off in your phone’s settings".
 
 ## Accessibility
 
@@ -39,7 +39,7 @@ A switch turns a setting on or off the moment it is touched, with nothing to sav
 ## Do and don't
 
 - Do apply the change at once.
-- Do word the label as what is on: "Remind me to take doses".
+- Do word the label as what is on: "Remind me about due tasks".
 - Do say why a switch is disabled, right under it.
 - Don't put a switch in a form with a Save button; use Checkbox.
 - Don't use a switch to start an action, like "Export now"; use Button.

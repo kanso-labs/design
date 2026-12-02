@@ -1,4 +1,4 @@
-<!-- @dsCard group="Navigation" height=249 subtitle="Group options on shadow-2" -->
+<!-- @dsCard group="Navigation" height=249 subtitle="Project options on shadow-2" -->
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>Menu · Kanso</title></head>
@@ -9,19 +9,19 @@
 </style>
 <div class="k-demo k-demo--top">
   <div class="k-stack">
-    <button class="k-iconbtn" type="button" id="group-options" aria-label="Group options" aria-haspopup="menu" aria-expanded="true" aria-controls="group-menu"><span class="k-icon" aria-hidden="true">more_horiz</span></button>
-    <ul class="k-menu" role="menu" id="group-menu" aria-labelledby="group-options">
-      <li role="none"><button class="k-menu__item" type="button" role="menuitem" tabindex="-1"><span class="k-icon" aria-hidden="true">edit</span>Edit group</button></li>
-      <li role="none"><button class="k-menu__item" type="button" role="menuitem" tabindex="-1" aria-keyshortcuts="Control+E"><span class="k-icon" aria-hidden="true">download</span>Export receipts<span class="k-menu__shortcut" aria-hidden="true">Ctrl+E</span></button></li>
+    <button class="k-iconbtn" type="button" id="project-options" aria-label="Project options" aria-haspopup="menu" aria-expanded="true" aria-controls="project-menu"><span class="k-icon" aria-hidden="true">more_horiz</span></button>
+    <ul class="k-menu" role="menu" id="project-menu" aria-labelledby="project-options">
+      <li role="none"><button class="k-menu__item" type="button" role="menuitem" tabindex="-1"><span class="k-icon" aria-hidden="true">edit</span>Edit project</button></li>
+      <li role="none"><button class="k-menu__item" type="button" role="menuitem" tabindex="-1" aria-keyshortcuts="Control+E"><span class="k-icon" aria-hidden="true">download</span>Export payments<span class="k-menu__shortcut" aria-hidden="true">Ctrl+E</span></button></li>
       <li class="k-menu__sep" role="separator"></li>
-      <li role="none"><button class="k-menu__item k-menu__item--critical" type="button" role="menuitem" tabindex="-1"><span class="k-icon" aria-hidden="true">logout</span>Leave group</button></li>
+      <li role="none"><button class="k-menu__item k-menu__item--critical" type="button" role="menuitem" tabindex="-1"><span class="k-icon" aria-hidden="true">logout</span>Leave project</button></li>
     </ul>
   </div>
 </div>
 <script>
   (function () {
-    var trigger = document.getElementById('group-options');
-    var menu = document.getElementById('group-menu');
+    var trigger = document.getElementById('project-options');
+    var menu = document.getElementById('project-menu');
     var items = [].slice.call(menu.querySelectorAll('[role="menuitem"]'));
     function show(open, index) {
       trigger.setAttribute('aria-expanded', open);

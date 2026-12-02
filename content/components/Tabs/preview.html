@@ -1,4 +1,4 @@
-<!-- @dsCard group="Navigation" height=281 subtitle="Receipts, members and settings" -->
+<!-- @dsCard group="Navigation" height=281 subtitle="Payments, members and settings" -->
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>Tabs · Kanso</title></head>
@@ -10,27 +10,27 @@
   .k-tabs { padding: var(--space-xs) var(--space-xs) 1px; margin: calc(-1 * var(--space-xs)) calc(-1 * var(--space-xs)) 0; border-bottom: 0; background: linear-gradient(var(--divider), var(--divider)) center bottom / calc(100% - 2 * var(--space-xs)) 1px no-repeat; }
 </style>
 <div class="k-demo k-demo--col" style="max-width: 520px">
-  <div class="k-tabs" role="tablist" aria-label="Home group">
-    <button class="k-tab" type="button" role="tab" id="tab-receipts" aria-selected="true" aria-controls="panel-receipts">Receipts</button>
+  <div class="k-tabs" role="tablist" aria-label="Studio project">
+    <button class="k-tab" type="button" role="tab" id="tab-payments" aria-selected="true" aria-controls="panel-payments">Payments</button>
     <button class="k-tab" type="button" role="tab" id="tab-members" aria-selected="false" aria-controls="panel-members" tabindex="-1">Members</button>
     <button class="k-tab" type="button" role="tab" id="tab-settings" aria-selected="false" aria-controls="panel-settings" tabindex="-1">Settings</button>
   </div>
-  <div class="k-card k-card--flush" role="tabpanel" id="panel-receipts" aria-labelledby="tab-receipts" tabindex="0">
+  <div class="k-card k-card--flush" role="tabpanel" id="panel-payments" aria-labelledby="tab-payments" tabindex="0">
     <ul class="k-list">
-      <li class="k-item"><span class="k-avatar k-avatar--ink" aria-hidden="true">R</span><span class="k-item__body"><span class="k-item__title">Groceries · Pão de Açúcar</span><span class="k-item__meta">30 Nov · you paid 212,40</span></span><span class="k-item__trail k-figure--positive">+106,20</span></li>
-      <li class="k-item"><span class="k-avatar" aria-hidden="true">M</span><span class="k-item__body"><span class="k-item__title">Bakery</span><span class="k-item__meta">30 Nov · Marina paid 23,90</span></span><span class="k-item__trail">−11,95</span></li>
-      <li class="k-item"><span class="k-avatar k-avatar--ink" aria-hidden="true">R</span><span class="k-item__body"><span class="k-item__title">Gas refill · Ultragaz</span><span class="k-item__meta">29 Nov · you paid 128,00</span></span><span class="k-item__trail k-figure--positive">+64,00</span></li>
+      <li class="k-item"><span class="k-avatar k-avatar--ink" aria-hidden="true">G</span><span class="k-item__body"><span class="k-item__title">Office supplies</span><span class="k-item__meta">30 Nov · you paid 212.40</span></span><span class="k-item__trail k-figure--positive">+106.20</span></li>
+      <li class="k-item"><span class="k-avatar" aria-hidden="true">A</span><span class="k-item__body"><span class="k-item__title">Coffee</span><span class="k-item__meta">30 Nov · Ada paid 23.90</span></span><span class="k-item__trail">−11.95</span></li>
+      <li class="k-item"><span class="k-avatar k-avatar--ink" aria-hidden="true">G</span><span class="k-item__body"><span class="k-item__title">Software licence</span><span class="k-item__meta">29 Nov · you paid 128.00</span></span><span class="k-item__trail k-figure--positive">+64.00</span></li>
     </ul>
   </div>
   <div class="k-card k-card--flush" role="tabpanel" id="panel-members" aria-labelledby="tab-members" tabindex="0" hidden>
     <ul class="k-list">
-      <li class="k-item"><span class="k-avatar k-avatar--ink" aria-hidden="true">R</span><span class="k-item__body"><span class="k-item__title">You</span><span class="k-item__meta">Paid 627,52 · fair share 385,66</span></span></li>
-      <li class="k-item"><span class="k-avatar" aria-hidden="true">M</span><span class="k-item__body"><span class="k-item__title">Marina</span><span class="k-item__meta">Paid 143,80 · owes you 241,86</span></span></li>
+      <li class="k-item"><span class="k-avatar k-avatar--ink" aria-hidden="true">G</span><span class="k-item__body"><span class="k-item__title">You</span><span class="k-item__meta">Paid 627.52 · target 385.66</span></span></li>
+      <li class="k-item"><span class="k-avatar" aria-hidden="true">A</span><span class="k-item__body"><span class="k-item__title">Ada</span><span class="k-item__meta">Paid 143.80 · target 385.66</span></span></li>
     </ul>
   </div>
   <div class="k-card k-card--flush" role="tabpanel" id="panel-settings" aria-labelledby="tab-settings" tabindex="0" hidden>
     <ul class="k-list">
-      <li class="k-item"><span class="k-item__body"><span class="k-item__title">Split</span><span class="k-item__meta">Equally, between you and Marina</span></span></li>
+      <li class="k-item"><span class="k-item__body"><span class="k-item__title">Members</span><span class="k-item__meta">You and Ada</span></span></li>
       <li class="k-item"><span class="k-item__body"><span class="k-item__title">Currency</span><span class="k-item__meta">Brazilian real, R$</span></span></li>
     </ul>
   </div>

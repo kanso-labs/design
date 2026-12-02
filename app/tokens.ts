@@ -301,7 +301,7 @@ export function typeStyles(sheet: Stylesheet, notes: Notes): TypeStyle[] {
         name: style,
         property: `${prefix}${style}`,
         properties,
-        sample: note?.sample ?? 'Mark as taken',
+        sample: note?.sample ?? 'Mark as done',
         usage: note?.usage ?? '',
       }
     })

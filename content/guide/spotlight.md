@@ -1,8 +1,8 @@
-# Pattern: the now
+# Pattern: spotlight
 
-The now answers the first question a person brings to a Kanso product: what needs me right now? It is one spotlight card at the top of the main screen, with a queue behind it. In Daily it is the late dose at the top of Today.
+The spotlight answers the first question a person brings to a Kanso product: what needs me right now? It is one spotlight card at the top of the main screen, with a queue behind it, in the product colour.
 
-SpotlightCard is coming. Until it ships, a product builds the now from `Card`, `Text`, `Badge` and `Button` on the spotlight colours, `kui-color-spotlight` and its `on-` tokens, which are in place in both themes and in every product's colour.
+SpotlightCard is coming. Until it ships, a product builds the spotlight from `Card`, `Text`, `Badge` and `Button` on the spotlight colours, `kui-color-spotlight` and its `on-` tokens, which are in place in both themes and in every product's colour.
 
 ## Structure
 
@@ -15,7 +15,7 @@ SpotlightCard is coming. Until it ships, a product builds the now from `Card`, `
 
 ## Behaviour
 
-- The queue is ordered by urgency: late first, then due soon, then everything due today. The spotlight shows the first; the rest follow in the day.
+- The queue is ordered by urgency: late first, then due soon, then everything due today. The spotlight shows the first; the rest follow in the timeline.
 - The main action completes the item and brings the next one in with a spring. A `Snackbar` confirms with "Undo".
 - Swiping the card away is a shortcut for the second action; the buttons always stay.
 - With nothing due, the spotlight disappears and the page title says so: "Nothing needs you". Never show an empty spotlight.
@@ -24,7 +24,7 @@ SpotlightCard is coming. Until it ships, a product builds the now from `Card`, `
 
 - Do keep one spotlight per screen, in the product colour.
 - Do write the main action as the outcome, not "Done" for everything.
-- Don't put more than three actions on it, or a form inside it: logging lives in a sheet.
+- Don't put more than three actions on it, or a form inside it: quick entry lives in a sheet.
 - Don't use the spotlight for promotions or news.
 
 ## Components

@@ -4,7 +4,7 @@ A snackbar is a brief message near the bottom of the screen that confirms what t
 
 ## When to use
 
-- Use it to confirm a finished action, above all when the result is out of view, and to offer Undo: "Omega 3 marked as taken".
+- Use it to confirm a finished action, above all when the result is out of view, and to offer Undo: "Weekly review marked as done".
 - Don't use it for an error that needs a decision: use Dialog, or an InlineAlert next to the cause. Don't use it for anything the person must find again later: put it on the page.
 
 ## Anatomy
@@ -37,7 +37,7 @@ A snackbar is a brief message near the bottom of the screen that confirms what t
 
 ## Do and don't
 
-- Do say what happened, in the past tense: "Omega 3 marked as taken".
+- Do say what happened, in the past tense: "Weekly review marked as done".
 - Do offer Undo for any change that can be reversed.
 - Don't add a second action or a second line.
 - Don't stack snackbars.

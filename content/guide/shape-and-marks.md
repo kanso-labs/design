@@ -32,7 +32,7 @@ A status mark is a small shape that leads a row, a table cell or a meter. It is 
 | Diamond | `kui-radius-kanso-xs`, turned 45° | Its third |
 | Square | `kui-radius-kanso-xs` | Its fourth |
 
-Daily maps them to a dose, a focus session, money and a task.
+A product might map them to an event, a session, a payment and a task.
 
 | State | Looks |
 | --- | --- |
@@ -41,7 +41,7 @@ Daily maps them to a dose, a focus session, money and a task.
 | Late | Filled `kui-color-caution` |
 | Now | Filled `kui-color-accent` |
 
-- Do pair each mark with its label ("Dose · late"), and hide the mark from screen readers.
+- Do pair each mark with its label ("Event · late"), and hide the mark from screen readers.
 - Do keep a product's mapping the same everywhere. Another product maps its own four kinds to the same four shapes.
 - Don't add new shapes for a fifth kind: use a word, or split the view.
 - Don't use the marks as bullets or decoration.

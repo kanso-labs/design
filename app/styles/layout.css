@@ -723,6 +723,13 @@ code {
   max-inline-size: 400px;
 }
 
+/* An amount in a list row, in the mono face with aligned figures, as Kanso
+ * sets every figure but the hero. */
+.example__amount {
+  font-family: var(--kui-typography-font-family-mono);
+  font-variant-numeric: tabular-nums;
+}
+
 .example__grid {
   display: grid;
   gap: var(--kui-spacing-kanso-lg);

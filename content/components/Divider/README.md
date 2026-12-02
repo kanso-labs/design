@@ -1,12 +1,12 @@
 # Divider
 
-A divider is the 1px hairline that separates content on paper, and its accented form, the now line, marks the current time inside the day's list.
+A divider is the 1px hairline that separates content on paper, and its accented form, the now line, marks the current time inside the timeline.
 
 ## When to use
 
 - Rows in a list draw their own hairline (`.k-item + .k-item`); don't add a divider between rows.
-- Use `k-divider` between two groups inside one block, such as the parts of a balance and its result.
-- Use the now line once, in the day's list, between the last entry before now and the first one after it.
+- Use `k-divider` between two groups inside one block, such as the parts of a total and its result.
+- Use the now line once, in the timeline, between the last entry before now and the first one after it.
 - Don't use a divider to draw a box (use Card) or in place of space between sections (use `space-xl` and a section title).
 
 ## Anatomy

@@ -8,6 +8,6 @@ The first version of Kanso, made from the Daily redesign.
 - Tokens in light and dark for colour, type, spacing, radius, shadow, sizing and state opacity, each colour with the contrast it was built for.
 - Daily's product colour, ai (藍).
 - 37 components with guidelines and live previews, in seven groups: Actions, Selection, Inputs, Content, Status, Feedback and Navigation.
-- Patterns for the now, the day, money and groups, logging, the app shell, and empty, loading and error states.
+- Patterns for the spotlight, the timeline, amounts and people, quick entry, the app shell, and empty, loading and error states.
 
 Next: move kanso-ui and react-native-kanso-ui to these tokens and components, then redesign every Daily screen with them.

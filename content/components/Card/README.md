@@ -1,12 +1,12 @@
 # Card
 
-A card lifts one object off the paper, such as today's focus, a group's receipts or a payment, so the person reads it as one thing.
+A card lifts one object off the paper, such as today's focus, a project's payments or a single payment, so the person reads it as one thing.
 
 ## When to use
 
-- Use a card for one object the person takes in at a glance: a meter, the receipts since the last payment, a payment.
-- Keep lists of rows flat on `paper`, with hairlines between them: the day, a full statement, search results. Use ListItem rows in a `k-list` for those, never a card per row.
-- Put a short list inside a flush card only when it belongs to one object, such as the 5 receipts since Marina's last payment.
+- Use a card for one object the person takes in at a glance: a meter, the payments since the last transfer, a single payment.
+- Keep lists of rows flat on `paper`, with hairlines between them: the timeline, a full statement, search results. Use ListItem rows in a `k-list` for those, never a card per row.
+- Put a short list inside a flush card only when it belongs to one object, such as the 5 payments since Ada's last transfer.
 - For the one thing that needs the person now, use SpotlightCard instead.
 
 ## Anatomy
@@ -30,7 +30,7 @@ A card is not a control. It has a rest state only and does not lift or change on
 ## Accessibility
 
 - Mark a card up as `<article>` or `<section>` with `aria-labelledby` on its title, and make the title a heading at the level the page needs.
-- Give a count its noun for screen readers: "5" plus a visually hidden " receipts" (`k-sr`).
+- Give a count its noun for screen readers: "5" plus a visually hidden " payments" (`k-sr`).
 - Keyboard: the card is not a tab stop; Tab moves through the links and buttons inside it in reading order.
 - Contrast from tokens.json: `ink` on `surface` 17.4:1 in light and 14.4:1 in dark; `ink-muted` on `surface` 6.7:1 and 8.1:1. The shadow and the flat card's `divider` border are decorative: a card is not a control, so its edge needs no 3:1, and the content carries the meaning.
 - Targets: controls inside a card keep 48px on phones (`size-control-lg`) and 32px on the web (`size-control-sm`).
@@ -39,7 +39,7 @@ A card is not a control. It has a rest state only and does not lift or change on
 ## Do and don't
 
 - Do put one object in a card and give it a title.
-- Do keep the day and statements flat on `paper`.
+- Do keep the timeline and statements flat on `paper`.
 - Do use the flush variant, with its header row, when a short list belongs to the card's object.
 - Don't nest a card inside a card.
 - Don't wrap each row of a list in its own card.
@@ -50,7 +50,7 @@ A card is not a control. It has a rest state only and does not lift or change on
 
 - The title and its heading level.
 - The content: a meter, a figure, a list of rows or text.
-- For a flush card, the header title ("Receipts since 20 Nov") and an optional count ("5").
+- For a flush card, the header title ("Payments since 20 Nov") and an optional count ("5").
 - The platform, which picks `k-card` or `k-card--web`.
 
 ## Tokens

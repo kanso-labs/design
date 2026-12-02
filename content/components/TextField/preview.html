@@ -9,22 +9,22 @@
     <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-xl) var(--space-2xl);max-width:640px">
       <div class="k-field">
         <label class="k-field__label" for="tf-desc">Description</label>
-        <input class="k-field__input" id="tf-desc" type="text" placeholder="Coffee with Marina" aria-describedby="tf-desc-help">
-        <span class="k-field__help" id="tf-desc-help">Shows on the receipt and in search</span>
+        <input class="k-field__input" id="tf-desc" type="text" placeholder="Coffee with Ada" aria-describedby="tf-desc-help">
+        <span class="k-field__help" id="tf-desc-help">Shows on the payment and in search</span>
       </div>
       <div class="k-field">
         <label class="k-field__label" for="tf-amount">Amount (R$)</label>
-        <input class="k-field__input k-field__input--mono" id="tf-amount" type="text" inputmode="decimal" placeholder="0,00" aria-describedby="tf-amount-help">
-        <span class="k-field__help" id="tf-amount-help">Split equally with Marina</span>
+        <input class="k-field__input k-field__input--mono" id="tf-amount" type="text" inputmode="decimal" placeholder="0.00" aria-describedby="tf-amount-help">
+        <span class="k-field__help" id="tf-amount-help">Shared with Ada</span>
       </div>
       <div class="k-field">
         <label class="k-field__label" for="tf-note">Note</label>
-        <textarea class="k-field__input" id="tf-note" rows="3">Paid at the counter. Marina covers the next coffee.</textarea>
+        <textarea class="k-field__input" id="tf-note" rows="3">Paid at the counter. Ada covers the next coffee.</textarea>
       </div>
       <div class="k-field k-field--error">
         <label class="k-field__label" for="tf-error">Amount (R$)</label>
-        <input class="k-field__input k-field__input--mono" id="tf-error" type="text" inputmode="decimal" placeholder="0,00" aria-invalid="true" aria-describedby="tf-error-msg">
-        <span class="k-field__help" id="tf-error-msg"><span class="k-icon k-icon--sm" aria-hidden="true">error</span>Enter an amount, like 12,50</span>
+        <input class="k-field__input k-field__input--mono" id="tf-error" type="text" inputmode="decimal" placeholder="0.00" aria-invalid="true" aria-describedby="tf-error-msg">
+        <span class="k-field__help" id="tf-error-msg"><span class="k-icon k-icon--sm" aria-hidden="true">error</span>Enter an amount, like 12.50</span>
       </div>
     </div>
   </div>
@@ -33,11 +33,11 @@
     <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2xl);max-width:640px">
       <div class="k-field k-field--compact">
         <label class="k-field__label" for="tf-c-desc">Description</label>
-        <input class="k-field__input" id="tf-c-desc" type="text" value="Lunch at Rancho">
+        <input class="k-field__input" id="tf-c-desc" type="text" value="Team lunch">
       </div>
       <div class="k-field k-field--compact">
         <label class="k-field__label" for="tf-c-amount">Amount (R$)</label>
-        <input class="k-field__input k-field__input--mono" id="tf-c-amount" type="text" inputmode="decimal" value="46,90">
+        <input class="k-field__input k-field__input--mono" id="tf-c-amount" type="text" inputmode="decimal" value="46.90">
       </div>
     </div>
   </div>

@@ -1,10 +1,10 @@
 # Dialog
 
-A dialog stops the person with one question that needs an answer before they go on, such as skipping a dose or deleting a receipt.
+A dialog stops the person with one question that needs an answer before they go on, such as skipping an item or deleting a file.
 
 ## When to use
 
-- Use it to confirm an action with weight: a health record, money shared with someone, anything that can't be undone.
+- Use it to confirm an action with weight: a record someone else relies on, money shared with someone, anything that can't be undone.
 - Don't use it when Undo would do: act at once, then offer Undo in a Snackbar. Don't use it for a short task with fields: use Sheet. Don't use it for a message: use InlineAlert or Snackbar.
 
 ## Anatomy
@@ -17,8 +17,8 @@ A dialog stops the person with one question that needs an answer before they go 
 
 ## Variants
 
-- Confirm: Cancel (`k-btn--text`) and the action in ink (`k-btn--ink`): "Skip dose".
-- Destructive: Cancel and the action in `k-btn--critical`: "Delete receipt".
+- Confirm: Cancel (`k-btn--text`) and the action in ink (`k-btn--ink`): "Skip item".
+- Destructive: Cancel and the action in `k-btn--critical`: "Delete".
 
 ## States
 
@@ -36,9 +36,9 @@ A dialog stops the person with one question that needs an answer before they go 
 
 ## Do and don't
 
-- Do write the title as the question, with its verb: "Skip today's dose?"
-- Do name the outcome on the button: "Skip dose", "Delete receipt", never "OK" or "Yes".
-- Do say who else it changes things for: "for you and Marina".
+- Do write the title as the question, with its verb: "Skip this item?"
+- Do name the outcome on the button: "Skip item", "Delete", never "OK" or "Yes".
+- Do say who else it changes things for: "for you and Ada".
 - Don't open a dialog from a dialog.
 - Don't put more than two actions in it.
 

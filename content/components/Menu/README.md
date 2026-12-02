@@ -1,6 +1,6 @@
 # Menu
 
-A menu is a short list of actions that floats over the page from a button, such as a group's options: Edit group, Export receipts, Leave group.
+A menu is a short list of actions that floats over the page from a button, such as a project's options: Edit project, Export payments, Leave project.
 
 ## When to use
 
@@ -29,12 +29,12 @@ A menu is a short list of actions that floats over the page from a button, such 
 - Hover: the item's content colour at 8% (`state-hover`) over it; pressed: 12% (`state-pressed`).
 - Focus: the 2px `focus-ring`, 2px outside the item.
 - Open and closed: the trigger's `aria-expanded` says which; the closed menu is `hidden`.
-- Critical: the verb ("Leave group"), its place after the separator and the `critical` colour say it together.
+- Critical: the verb ("Leave project"), its place after the separator and the `critical` colour say it together.
 - Disabled: none. Leave out an action that can't be taken.
 
 ## Accessibility
 
-- Roles: the trigger is a `<button>` with a name ("Group options"), `aria-haspopup="menu"`, `aria-expanded` and `aria-controls`. The list is `role="menu"`, named by the trigger with `aria-labelledby`; each item is a `<button role="menuitem">` in an `li role="none"`; the separator is `role="separator"`.
+- Roles: the trigger is a `<button>` with a name ("Project options"), `aria-haspopup="menu"`, `aria-expanded` and `aria-controls`. The list is `role="menu"`, named by the trigger with `aria-labelledby`; each item is a `<button role="menuitem">` in an `li role="none"`; the separator is `role="separator"`.
 - Keyboard: Enter, Space or Down arrow on the trigger opens the menu on the first item, Up arrow on the last. Down and Up move between items and wrap; Home and End jump to the ends; Enter or Space runs the action and closes the menu. Escape closes it and returns focus to the trigger; Tab closes it and moves on.
 - Shortcuts: show the keys in `k-menu__shortcut`, hidden from screen readers, and expose them with `aria-keyshortcuts`.
 - Targets: items are 44px tall across the full menu width, above the 32px web minimum (`size-control-sm`).
@@ -43,7 +43,7 @@ A menu is a short list of actions that floats over the page from a button, such 
 
 ## Do and don't
 
-- Do start every label with a verb that names the outcome: Edit group, Export receipts.
+- Do start every label with a verb that names the outcome: Edit project, Export payments.
 - Do put the destructive action last, after a separator, and confirm it in a Dialog.
 - Don't nest menus, and don't put more than seven items in one.
 - Don't open a second menu or a snackbar over an open menu.

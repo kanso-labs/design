@@ -1,6 +1,6 @@
 # Tabs
 
-Tabs switch between views of one thing without leaving the page, such as the receipts, members and settings of a group.
+Tabs switch between views of one thing without leaving the page, such as the payments, members and settings of a project.
 
 ## When to use
 
@@ -29,7 +29,7 @@ Tabs switch between views of one thing without leaving the page, such as the rec
 
 ## Accessibility
 
-- Roles: `role="tablist"` with a name (`aria-label="Home group"`); `role="tab"` on each button, with `aria-selected` and `aria-controls`; `role="tabpanel"` on each panel, with `aria-labelledby` and `tabindex="0"`. Hide the other panels with `hidden`.
+- Roles: `role="tablist"` with a name (`aria-label="Studio project"`); `role="tab"` on each button, with `aria-selected` and `aria-controls`; `role="tabpanel"` on each panel, with `aria-labelledby` and `tabindex="0"`. Hide the other panels with `hidden`.
 - Keyboard: Tab lands on the selected tab only (the others have `tabindex="-1"`). Left and Right arrows move to the previous or next tab and select it, wrapping at the ends; Home and End go to the first and the last. Tab again moves into the panel.
 - Targets: tabs are 48px tall (`size-control-lg`) and as wide as their label.
 - Contrast: rest labels, `ink-muted` on `paper`, 6.4:1 in light and 8.9:1 in dark; the selected label and the indicator, `ink` on `paper`, 16.7:1 and 15.9:1; the focus ring, 7.3:1 and 9.0:1.
@@ -37,15 +37,15 @@ Tabs switch between views of one thing without leaving the page, such as the rec
 
 ## Do and don't
 
-- Do write labels in sentence case, one or two words: Receipts, Members, Settings.
+- Do write labels in sentence case, one or two words: Payments, Members, Settings.
 - Do keep the selected tab when the person comes back to the page.
 - Do keep the indicator ink: selection is ink, never `accent`.
-- Don't put actions such as Add receipt in the tab list; put them in the panel.
+- Don't put actions such as Attach file in the tab list; put them in the panel.
 - Don't nest tabs inside a tab panel.
 
 ## What you provide
 
-- The tab list's name, such as "Home group".
+- The tab list's name, such as "Studio project".
 - For each tab: its label, its id, the panel it controls, and which tab is selected.
 - The content of each panel.
 

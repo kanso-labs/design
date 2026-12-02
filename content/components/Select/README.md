@@ -1,10 +1,10 @@
 # Select
 
-A select picks one value from a list that is long or keeps growing, such as the group an expense is split with, in the platform's own picker.
+A select picks one value from a list that is long or keeps growing, such as the project a payment belongs to, in the platform's own picker.
 
 ## When to use
 
-- Use it for one value from more than five options, or from the person's own data that grows, like their groups: "Just me", "Home", "Chapada trip".
+- Use it for one value from more than five options, or from the person's own data that grows, like their projects: "Just me", "Studio", "Offsite".
 - Don't use it for a short, fixed set that should stay in view, like the three reminder times: use RadioGroup. To switch a view, use SegmentedControl; for actions, Menu.
 
 ## Anatomy
@@ -19,7 +19,7 @@ A select picks one value from a list that is long or keeps growing, such as the 
 
 - Default: 48px (`size-control-lg`).
 - Compact (`k-field--compact`): 40px (`size-control-md`), for dense web forms and filter bars only.
-- Error (`k-field--error`): as in TextField, for a select with no safe default that the person skipped: "Choose who to split with".
+- Error (`k-field--error`): as in TextField, for a select with no safe default that the person skipped: "Choose a project".
 
 ## States
 
@@ -33,7 +33,7 @@ A select picks one value from a list that is long or keeps growing, such as the 
 ## Accessibility
 
 - Role and name: a native `<select>` is a combobox named by its `<label for>`; screen readers read the chosen option as its value.
-- Keyboard: Space or Alt+Down opens the list, the arrow keys move, typing jumps to an option ("C" for Chapada trip), Enter picks and Escape closes without a change. On Windows, the arrow keys also change the value with the list closed.
+- Keyboard: Space or Alt+Down opens the list, the arrow keys move, typing jumps to an option ("O" for Offsite), Enter picks and Escape closes without a change. On Windows, the arrow keys also change the value with the list closed.
 - Why native: on phones the system picker is large and familiar, and it works with screen readers and switch access, with no custom ARIA to get wrong.
 - Targets: 48px on phones; compact 40px on the web.
 - Contrast (light, dark): chosen option and icon `ink` on `surface` 17.4 and 14.4:1; label `ink-muted` on `paper` 6.4 and 8.9:1; border `outline` on `surface` 3.5 and 5.1:1; focus ring 7.3 and 9.0:1.
@@ -41,12 +41,12 @@ A select picks one value from a list that is long or keeps growing, such as the 
 
 ## Do and don't
 
-- Do put "Just me" first, then the groups in a stable order.
+- Do put "Just me" first, then the projects in a stable order.
 - Do preselect the likely value when it is safe.
 - Do keep options short, with different first letters, so typing finds them.
 - Don't use a select for two to five fixed options; RadioGroup shows them all.
 - Don't build a custom dropdown to restyle the list; the native picker is the accessible one.
-- Don't put actions such as "New group" among the options; place a button beside the field.
+- Don't put actions such as "New project" among the options; place a button beside the field.
 
 ## What you provide
 

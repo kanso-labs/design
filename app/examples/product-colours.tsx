@@ -24,12 +24,12 @@ function Sample({ title }: { title: React.ReactNode }) {
         <Meter label="Focus today" value={50} />
         <Text block variant="bodyMedium">
           <Link href="#daily-ai" tone="primary" underline="always">
-            See the split
+            See the payments
           </Link>
         </Text>
         <Stack direction="row" gap="sm" wrap>
-          <Button variant="filled">Settle up</Button>
-          <Button variant="tonal">Snooze 30 min</Button>
+          <Button variant="filled">Continue</Button>
+          <Button variant="tonal">Remind me later</Button>
         </Stack>
       </Stack>
     </Card>

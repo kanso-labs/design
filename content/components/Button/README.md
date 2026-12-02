@@ -1,15 +1,15 @@
 # Button
 
-A pill that runs one action when pressed, used for the commands of a screen such as "Mark as taken" or "Settle up".
+A pill that runs one action when pressed, used for the commands of a screen such as "Mark as done" or "Continue".
 
 ## When to use
 
 Use a button when a press does something. Two rules set its weight.
 
-- **One accent action per screen.** `k-btn--accent` is the single action the screen exists for: "Settle up" on a group. With a spotlight card on screen, its main action is the highlight and no button is accent.
-- **Ink is the strong action.** `k-btn--ink` is the main action everywhere else: "Mark as taken" in a dose sheet, "Save expense" in the log form, "Log" in the web app bar.
+- **One accent action per screen.** `k-btn--accent` is the single action the screen exists for: "Continue" on a project. With a spotlight card on screen, its main action is the highlight and no button is accent.
+- **Ink is the strong action.** `k-btn--ink` is the main action everywhere else: "Mark as done" in a confirmation sheet, "Save" in the form, "Add" in the web app bar.
 
-Use Link to go somewhere, IconButton when an icon alone is clear, Fab for the floating "Log" on phones, and SegmentedControl or Chip to choose or filter.
+Use Link to go somewhere, IconButton when an icon alone is clear, Fab for the floating "Add" on phones, and SegmentedControl or Chip to choose or filter.
 
 ## Anatomy
 
@@ -21,10 +21,10 @@ Use Link to go somewhere, IconButton when an icon alone is clear, Fab for the fl
 ## Variants
 
 - `k-btn--accent`: the highlight. `k-btn--ink`: the strong action.
-- `k-btn--tonal`: secondary, on `container`: "Snooze 30 min".
-- `k-btn--outline`: secondary, with a 1px `outline` edge: "Skip today".
+- `k-btn--tonal`: secondary, on `container`: "Remind me later".
+- `k-btn--outline`: secondary, with a 1px `outline` edge: "Skip".
 - `k-btn--text`: the quietest, an accent label with no fill: "Undo".
-- `k-btn--critical`: destructive actions only: "Delete receipt".
+- `k-btn--critical`: destructive actions only: "Delete".
 - Sizes: `k-btn--sm` (32px) and `k-btn--md` (40px) on the web, no modifier (48px) on phones, `k-btn--xl` (56px) for the spotlight's main action.
 - `k-btn--block`: full width, for the main action at the foot of a phone sheet.
 - Spotlight card only: `k-btn--on-spot`, `k-btn--on-spot-tonal`, `k-btn--on-spot-outline`.
@@ -33,7 +33,7 @@ Use Link to go somewhere, IconButton when an icon alone is clear, Fab for the fl
 
 - Hover and pressed: the state layer at `state-hover` (8%) and `state-pressed` (12%); pressed also shrinks the pill to 98%.
 - Focus: the 2px `focus-ring`, 2px outside; `on-spotlight` in the spotlight.
-- Disabled (`disabled` or `aria-disabled="true"`): `ink` at 12% behind a label at 38%. Say why beside it, "Add an amount to save", so the fade is never the only message.
+- Disabled (`disabled` or `aria-disabled="true"`): `ink` at 12% behind a label at 38%. Say why beside it, "Add a title to save", so the fade is never the only message.
 
 ## Accessibility
 
@@ -45,16 +45,16 @@ Use Link to go somewhere, IconButton when an icon alone is clear, Fab for the fl
 
 ## Do and don't
 
-- Do name the outcome in sentence case: "Mark as taken", "Snooze 30 min".
+- Do name the outcome in sentence case: "Mark as done", "Remind me later".
 - Do put the strongest action first, with one strong button per group.
 - Don't add a second accent button, or one beside a spotlight card.
-- Don't use critical for a debt or a late dose: it means destructive.
+- Don't use critical for money over budget or a late item: it means destructive.
 - Don't write "OK", "Submit" or Title Case.
 
 ## What you provide
 
 - Label in sentence case, variant and size.
-- Icon name, optional: `add`, `receipt_long`.
+- Icon name, optional: `add`, `attach_file`.
 - The press handler, or an `href` when it navigates; when disabled, the reason.
 
 ## Tokens

@@ -37,7 +37,7 @@ const kinds: Record<string, string> = {
   '/foundations/colour': 'guide',
   '/foundations/product-colours': 'product-colours',
   '/foundations/motion': 'motion',
-  '/patterns/the-now': 'pattern',
+  '/patterns/spotlight': 'pattern',
   '/resources/kanso-ui': 'library',
   '/privacy': 'privacy',
   '/tokens': 'tokens',

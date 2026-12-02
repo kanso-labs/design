@@ -15,10 +15,10 @@
         <h1 class="k-pagehead__title" id="page-title">3 things need you</h1>
       </div>
       <nav class="k-navbar" aria-label="Main">
-        <a class="k-navbar__item" href="#today" aria-current="page"><span class="k-navbar__pill"><span class="k-icon k-icon--fill" aria-hidden="true">today</span></span>Today</a>
-        <a class="k-navbar__item" href="#money"><span class="k-navbar__pill"><span class="k-icon" aria-hidden="true">payments</span></span>Money</a>
-        <a class="k-navbar__item" href="#focus"><span class="k-navbar__pill"><span class="k-icon" aria-hidden="true">timer</span></span>Focus</a>
-        <a class="k-navbar__item" href="#meds"><span class="k-navbar__pill"><span class="k-icon" aria-hidden="true">pill</span></span>Meds</a>
+        <a class="k-navbar__item" href="#home" aria-current="page"><span class="k-navbar__pill"><span class="k-icon k-icon--fill" aria-hidden="true">home</span></span>Home</a>
+        <a class="k-navbar__item" href="#payments"><span class="k-navbar__pill"><span class="k-icon" aria-hidden="true">payments</span></span>Payments</a>
+        <a class="k-navbar__item" href="#sessions"><span class="k-navbar__pill"><span class="k-icon" aria-hidden="true">timer</span></span>Sessions</a>
+        <a class="k-navbar__item" href="#events"><span class="k-navbar__pill"><span class="k-icon" aria-hidden="true">event</span></span>Events</a>
         <a class="k-navbar__item" href="#tasks"><span class="k-navbar__pill"><span class="k-icon" aria-hidden="true">checklist</span></span>Tasks</a>
       </nav>
     </div>
@@ -38,7 +38,7 @@
         if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
         a.querySelector('.k-icon').classList.toggle('k-icon--fill', on);
       });
-      title.textContent = link.hash === '#today' ? '3 things need you' : link.lastChild.textContent;
+      title.textContent = link.hash === '#home' ? '3 things need you' : link.lastChild.textContent;
     });
   })();
 </script>
