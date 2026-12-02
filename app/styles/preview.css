@@ -21,6 +21,7 @@ html .k-icon {
 
 /* A search field squeezed into a phone-width frame keeps an input wide
  * enough to hit (WCAG 2.5.8). */
-.k-search input {
+html .k-search input {
+  min-block-size: 24px;
   min-inline-size: 48px;
 }
