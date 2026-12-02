@@ -366,7 +366,22 @@ code {
   max-inline-size: 68ch;
 }
 
-/* Kanso sets page titles in the headline size on phones. */
+/* A page's title is set in the voice face, light, at the display size the
+ * home page's name steps down from, as the design system sites set theirs.
+ * Kanso sets it in the headline size on phones. */
+.page-header__title {
+  font-family: var(--kui-typography-font-family-voice);
+  font-weight: 300;
+}
+
+@media (min-width: 840px) {
+  .page-header__title {
+    font-size: var(--kui-typography-display-large-size);
+    letter-spacing: -0.01em;
+    line-height: var(--kui-typography-display-large-line-height);
+  }
+}
+
 @media (max-width: 599px) {
   .page-header__title {
     font-size: var(--kui-typography-headline-large-size);
