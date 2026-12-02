@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
-import { existsSync } from 'node:fs'
+import { existsSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
 
-import { pages, RESERVED, sections, sectionOf } from './site.ts'
+import { pages, sections, sectionOf } from './site.ts'
 
 // A section without a page of its own, such as Get started, links to its
 // first page, whose path it shares.
@@ -15,14 +15,20 @@ test('every path is unique', () => {
   assert.equal(new Set(paths).size, paths.length)
 })
 
-// /brand is kept for a brand section to come, so nothing may take it now.
-test('no page takes a reserved path', () => {
-  for (const page of pages) {
-    for (const reserved of RESERVED) {
-      assert.ok(
-        page.path !== reserved && !page.path.startsWith(`${reserved}/`),
-        page.path,
-      )
+// public/ is served as it is, kanso-labs/brand's files under public/brand/
+// among it. A page is published at <path>.html and <path>/index.html, so
+// neither may be a file there, and the page may not be a file itself: a
+// folder of the same name, such as brand/logo/ beside the Logo page, is
+// fine.
+test('no page takes the path of a file in public/', () => {
+  const pub = join(import.meta.dirname, '..', 'public')
+  for (const path of [
+    ...pages.map((p) => p.path),
+    ...sections.filter((s) => s.index).map((s) => s.path),
+  ]) {
+    for (const taken of [path, `${path}.html`, `${path}/index.html`]) {
+      const at = join(pub, taken)
+      assert.ok(!existsSync(at) || statSync(at).isDirectory(), taken)
     }
   }
 })

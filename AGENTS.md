@@ -8,6 +8,8 @@ The documentation site of Kanso, Kanso Labs' design language, at
 [design.kansolabs.org](https://design.kansolabs.org/): its principles,
 foundations, tokens, components and patterns, and the libraries that carry it
 into code, in the manner of Material Design's, Spectrum's and Fluent's sites.
+Its Brand section, at `/brand`, is the Kanso Labs brand, the company's mark and
+the rules for it, which was brand.kansolabs.org until 2026-12.
 
 It is a [React Router](https://reactrouter.com/) app with no server. Every page,
 the not-found page among them, is prerendered to HTML at build time, and the
@@ -27,6 +29,10 @@ as their base, so the site is drawn in the system it documents.
 | `app/routes/tokens-browser.tsx` | Every token, to search, filter and copy                                       |
 | `app/routes/tokens.tsx`         | A token family's page                                                         |
 | `app/routes/library.tsx`        | The pages on kanso-ui, react-native-kanso-ui and kanso-ui-core                |
+| `app/routes/brand.tsx`          | The Brand section: its overview and a page for each part of the brand         |
+| `app/brand.ts`                  | The brand's manifest and words, copied from kanso-labs/brand                  |
+| `app/brand.server.ts`           | The brand's palette and contrast pairs, read from its `palette.json`          |
+| `public/brand/`                 | kanso-labs/brand's files, unmodified, served at `/brand/<their path>`         |
 | `app/foundations.tsx`           | The Foundations pages' live demos                                             |
 | `app/examples/`                 | The live kanso-ui example of each component                                   |
 | `app/tokens.ts`                 | Reads kanso-ui's `tokens.css`; contrast as WCAG 2 measures it                 |
@@ -99,9 +105,10 @@ first, then every copy.
   `content/` and `kanso/`, which are copies and stay as their sources have them.
 - **Code, comments and copy are in English**, in sentence case, in the voice the
   Writing page sets out.
-- **`/brand` is reserved** for brand.kansolabs.org, which is to move here as a
-  section. `RESERVED` in `app/site.ts` holds it, and `site.test.ts` fails if a
-  page takes it.
+- **No page may take the path of a file in `public/`.** The Brand section's
+  files sit there under `brand/`, beside its pages, and `site.test.ts` fails if
+  a page's path, `<path>.html` or `<path>/index.html` is one of them. A folder
+  of the same name, such as `brand/logo/` beside the Logo page, is fine.
 
 ## Content
 
@@ -144,6 +151,67 @@ examples never show a larger size, and the props tables mark the larger ones
 kanso-ui still accepts as deprecated (`DEPRECATED` in
 `app/routes/component.tsx`).
 
+## The Brand section
+
+**The Brand section is brand.kansolabs.org, moved here** in 2026-12: the Kanso
+Labs brand, the company's mark, icons, palette, type and rules. Kanso is the
+design language; Kanso Labs is the company, and the brand is its. It comes last
+in the navigation, after Resources, because it is not part of the design
+language: Material and Fluent keep their company's brand off their design sites,
+and Spectrum, which keeps one, puts it among its foundations because Adobe's
+brand colour is part of its interfaces. Kanso Labs' logo has no hue, and a
+product brings its own colour, so the brand is a reference beside the system
+rather than one of its foundations.
+
+**Every file is kanso-labs/brand's, copied unmodified into `public/brand/`** at
+the path it has in that repository, and served at `/brand/<that path>`, so each
+address on brand.kansolabs.org maps to one here: `/logo/svg/kanso-mark.svg`
+there is `/brand/logo/svg/kanso-mark.svg` here. The copy holds `colors/`,
+`guidelines/`, `icons/`, `logo/`, `social/`, `typography/` and `LICENSE.md` as
+brand's `main` has them, the three icons brand published at its root, and
+`kanso-labs-brand.zip` as brand's build wrote it. `public/brand/` is exempt from
+oxfmt, as `content/` is.
+
+**Three of those files are a step ahead of brand's `main`**:
+`guidelines/README.md`, `typography/README.md` and `kanso-labs-brand.zip` are
+what brand's build writes with the move's patch applied to `3589e06`. The patch
+points the two READMEs here, and it takes Daily out of the guidelines: nothing
+of a product's own lives on this site, so the Products page speaks of a product
+with its own identity, never of one by name. Until that patch merges in
+kanso-labs/brand, a recopy from its `main` undoes this, so recopy those three
+from a build with the patch applied.
+
+**The words and the manifest are brand's too**, in `app/brand.ts`: the forms,
+versions and images of its `scripts/assets.mjs`, and the words of its page, its
+`app/routes/home.tsx` and `app/brand.ts`, at the commit `BRAND_COMMIT` names.
+They are adapted only where the page spoke of itself: "Every file on this page"
+is "Every file in the brand", "the code that builds this page" is "the code that
+builds the files", the LICENSE.md link is the copy here, and the privacy note is
+`/privacy`, which already says what it records. The Colour page's "The build
+fails if one falls short" holds here as it did there: `app/brand.ts` throws
+during the prerender on a pair below its threshold, and `brand.test.ts` checks
+the same.
+
+**To recopy**, take a clone of kanso-labs/brand at the commit to copy, then:
+
+```shell
+git -C <brand> archive HEAD colors guidelines icons logo social typography LICENSE.md | tar -x -C public/brand
+for icon in favicon.ico favicon.svg apple-touch-icon.png; do cp public/brand/icons/$icon public/brand/$icon; done
+(cd <brand> && npm ci && npm run build) && cp <brand>/_site/kanso-labs-brand.zip public/brand/
+```
+
+Then set `BRAND_COMMIT`, carry over any change to `scripts/assets.mjs` into
+`app/brand.ts`, and copy the root icons and the social card again, which
+`brand.test.ts` holds to the brand's: `favicon.ico`, `favicon.svg`,
+`apple-touch-icon.png`, the four `icon-*.png` and `og-card-1200x630.png` in
+`public/` are the brand's files under other paths. The site's leaf
+(`app/components/marks.tsx`) and the Brand pages' logos are drawn from the copy
+itself.
+
+**brand.kansolabs.org sends every address here.** The page's anchors, such as
+`/#colour`, reach `/brand#colour` and the overview sends each on to its page
+(`ANCHORS` in `app/brand.ts`); files keep their paths under `/brand`.
+
 ## Tokens and themes
 
 **Every token is read from the installed kanso-ui, never copied.** The Tokens
@@ -174,7 +242,10 @@ Renovate bumps through the custom manager in `.github/renovate.json`.
 v2**, through kansolabs.org's `analytics.js`, loaded by the `<script>` tag in
 `app/root.tsx` with `data-banner="none"`, since the site draws the banner itself
 in kanso-ui (`app/components/analytics.tsx`). The measurement ID,
-`G-0GR4GNHHLM`, is the kanso-ui property's, which the Storybooks use too.
+`G-0GR4GNHHLM`, is the kanso-ui property's, which the Storybooks use too. The
+Brand pages count in it as every other page does, so their visits and downloads
+are there from 2026-12; before, brand.kansolabs.org counted them in
+kansolabs.org's property, `G-G5J7LFENG0`.
 
 **Ads signals are denied for everyone. Analytics storage is denied in the EEA,
 the UK and Switzerland, and granted elsewhere.** Google applies that default by

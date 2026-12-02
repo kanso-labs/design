@@ -5,15 +5,13 @@ import { catalogue } from './catalogue.ts'
 // search index and the section index pages all read this one list, so a page
 // added here appears in each of them.
 //
-// A section owns the first segment of the paths under it. `/brand` is kept
-// free for brand.kansolabs.org, which is to move here as a section of its own;
-// `site.test.ts` holds that, and holds every path to a single owner.
+// A section owns the first segment of the paths under it; `site.test.ts`
+// holds every path to a single owner. Brand, brand.kansolabs.org's page moved
+// here, also serves kanso-labs/brand's files under /brand, from public/brand/,
+// so no page of it may take a path one of those files has.
 
 export const ORIGIN = 'https://design.kansolabs.org'
 export const NAME = 'Kanso'
-
-/** The first path segments no section may take. */
-export const RESERVED = ['brand']
 
 export type Page = {
   /** Where the page's Markdown is, under `content/`, for a guide page. */
@@ -161,12 +159,34 @@ export const sections: Section[] = [
     path: 'resources',
     title: 'Resources',
   },
+  // The Kanso Labs brand: the company's mark and the rules for it, which the
+  // products and this site sign with. It is not part of the design language,
+  // so it comes after everything Kanso is built from, as a section of its
+  // own, rather than among the Foundations.
+  {
+    description:
+      'The Kanso Labs mark, its lockups and icons, the palette and type, and the rules for using them.',
+    icon: 'brand_family',
+    index: true,
+    pages: [
+      { path: 'brand/logo', title: 'Logo' },
+      { path: 'brand/clear-space', title: 'Clear space' },
+      { path: 'brand/icons', title: 'Icons' },
+      { path: 'brand/colour', title: 'Colour' },
+      { path: 'brand/type', title: 'Type' },
+      { path: 'brand/usage', title: 'Usage' },
+      { path: 'brand/products', title: 'Products' },
+      { path: 'brand/downloads', title: 'Downloads' },
+    ],
+    path: 'brand',
+    title: 'Brand',
+  },
 ]
 
 export const GITHUB = 'https://github.com/kanso-labs'
 export const REPOSITORY = `${GITHUB}/design`
 export const STORYBOOK = 'https://kanso-ui.kansolabs.org'
-export const BRAND = 'https://brand.kansolabs.org'
+export const BRAND = '/brand'
 export const HOME = 'https://kansolabs.org'
 export const PRIVACY = '/privacy'
 

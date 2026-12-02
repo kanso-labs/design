@@ -27,7 +27,8 @@ export function pageMeta({
     { content: description, property: 'og:description' },
     { content: url, property: 'og:url' },
     { content: path ? 'article' : 'website', property: 'og:type' },
-    // The social card, from kanso-labs/brand.
+    // The social card: a copy of the Brand section's
+    // /brand/social/og-card-1200x630.png, held to it by app/brand.test.ts.
     { content: `${ORIGIN}/og-card-1200x630.png`, property: 'og:image' },
     { content: '1200', property: 'og:image:width' },
     { content: '630', property: 'og:image:height' },

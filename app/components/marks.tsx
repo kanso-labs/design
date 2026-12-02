@@ -1,7 +1,7 @@
-import leaf from '../assets/kanso-mark.svg?raw'
+import leaf from '../../public/brand/logo/svg/kanso-mark.svg?raw'
 
-// The Kanso Labs leaf, copied unmodified from kanso-labs/brand's logo/svg/ and
-// drawn inline in currentColor, so it takes the text colour around it in
+// The Kanso Labs leaf, the Brand section's own copy of kanso-labs/brand's
+// logo/svg/kanso-mark.svg, drawn inline in currentColor, so it takes the text colour around it in
 // either scheme, as kansolabs.org draws it.
 function inline(svg: string) {
   return svg
