@@ -891,7 +891,7 @@ code {
 /* Breadcrumbs and the page's neighbours ----------------------------------- */
 
 .crumbs {
-  margin-block-end: calc(-1 * var(--kui-spacing-kanso-xl));
+  margin-block-end: var(--kui-spacing-kanso-md);
 }
 
 .neighbours {
