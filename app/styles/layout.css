@@ -665,6 +665,13 @@ code {
   padding: var(--kui-spacing-kanso-lg);
 }
 
+/* Inline code breaks where it must, so a long name or line never widens the
+ * page on a phone. */
+.article :not(pre) > code {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
 /* Examples ---------------------------------------------------------------- */
 
 .examples {

@@ -241,6 +241,12 @@ const components: Components = {
     ) : (
       <Code>{children}</Code>
     ),
+  // A code block scrolls in its own box, so a long line never widens the page.
+  pre: ({ children }) => (
+    <pre aria-label="Code" className="snippet" role="region" tabIndex={0}>
+      {children}
+    </pre>
+  ),
   h2: ({ children, id }) => (
     <Text id={id} render={<h2 />} variant="headlineSmall">
       {children}
