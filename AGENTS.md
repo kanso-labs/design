@@ -234,6 +234,13 @@ subject, so that title is the one line that reaches `main`. It is a Conventional
 Commit, and `Lint` runs it through commitlint. Dependabot raises security
 updates only, with the `deps` prefix; Renovate owns version updates.
 
+**Every pull request carries screenshots.** A visible change shows before and
+after, in light and dark, and in Daily where it applies. A change that is not
+visual shows its result where a picture helps, such as a test or CI run. They
+live on a branch of their own, `pr-assets/<pull request number>`, never on the
+pull request's branch, and the body links them. `npm run test:pages` writes a
+full-page screenshot of each kind of page into `test-results/pages/`.
+
 ## Traps
 
 **A fresh worktree has no `node_modules`**, so the first `npm run lint` fails in
