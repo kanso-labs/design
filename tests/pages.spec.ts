@@ -61,8 +61,24 @@ for (const path of paths) {
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze()
+    // A Material Symbols glyph is a ligature, so axe measures it as text, at
+    // 4.5:1. It is an icon, every one beside the words it stands for, so it
+    // is held to the 3:1 of a graphic instead (WCAG 1.4.11). Nothing else is
+    // let off.
+    const icon = /^<span[^>]*class="[^"]*\b(k-icon|icon)\b/
+    const failures = results.violations
+      .map((violation) => ({
+        ...violation,
+        nodes: violation.nodes.filter(
+          (node) =>
+            violation.id !== 'color-contrast' ||
+            !icon.test(node.html) ||
+            Number(node.any[0]?.data?.contrastRatio ?? 0) < 3,
+        ),
+      }))
+      .filter((violation) => violation.nodes.length)
     expect(
-      results.violations.map(
+      failures.map(
         (violation) =>
           `${violation.id}: ${violation.nodes.map((node) => node.target.join(' ')).join(', ')}`,
       ),
