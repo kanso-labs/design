@@ -1,0 +1,40 @@
+<!-- @dsCard group="Inputs" height=158 subtitle="Native select with a trail icon" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Select · Kanso</title></head>
+<body class="k-canvas">
+<div class="k-demo k-demo--col">
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2xl);max-width:640px">
+    <div class="k-stack" style="gap:var(--space-sm)">
+      <div class="k-caption">Default, 48px · the platform’s own list</div>
+      <div class="k-field">
+        <label class="k-field__label" for="sel-split">Split with</label>
+        <div class="k-field__control">
+          <select class="k-field__input" id="sel-split" aria-describedby="sel-split-help">
+            <option>Just me</option>
+            <option selected>Home</option>
+            <option>Chapada trip</option>
+          </select>
+          <span class="k-icon k-icon--md k-field__trail" aria-hidden="true">expand_more</span>
+        </div>
+        <span class="k-field__help" id="sel-split-help">Groups split each receipt equally</span>
+      </div>
+    </div>
+    <div class="k-stack" style="gap:var(--space-sm)">
+      <div class="k-caption">Compact, 40px, for dense web forms</div>
+      <div class="k-field k-field--compact">
+        <label class="k-field__label" for="sel-split-web">Split with</label>
+        <div class="k-field__control">
+          <select class="k-field__input" id="sel-split-web">
+            <option>Just me</option>
+            <option>Home</option>
+            <option selected>Chapada trip</option>
+          </select>
+          <span class="k-icon k-icon--md k-field__trail" aria-hidden="true">expand_more</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

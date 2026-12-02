@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "arrowParens": "always",
+  "ignorePatterns": [
+    ".claude/worktrees",
+    ".react-router",
+    "LICENSE.md",
+    "build",
+    // Copies, kept byte for byte as their sources have them, so a recopy
+    // shows only what changed there: the design system's pages and previews
+    // in content/, and its stylesheet in kanso/ (see AGENTS.md, Content).
+    "content",
+    "kanso",
+    "playwright-report",
+    "test-results"
+  ],
+  "printWidth": 80,
+  "proseWrap": "always",
+  "semi": false,
+  "singleQuote": true,
+  "sortPackageJson": false,
+  "trailingComma": "all"
+}

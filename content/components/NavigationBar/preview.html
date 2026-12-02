@@ -1,0 +1,46 @@
+<!-- @dsCard group="Navigation" height=282 subtitle="Phone bar, five destinations" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>NavigationBar · Kanso</title></head>
+<body class="k-canvas">
+<style>
+  /* Preview frame: a phone screen 390px wide (a preview helper, not in bundle.css). */
+  .k-frame { box-sizing: border-box; width: 390px; max-width: 100%; background: var(--paper); border: 1px solid var(--divider); border-radius: var(--radius-2xl); overflow: hidden; }
+</style>
+<div class="k-demo k-demo--center">
+  <div class="k-stack">
+    <div class="k-frame">
+      <div class="k-pagehead" style="padding: var(--space-2xl) var(--space-lg) var(--space-5xl)">
+        <span class="k-pagehead__date">Tuesday, 1 December · 14:32</span>
+        <h1 class="k-pagehead__title" id="page-title">3 things need you</h1>
+      </div>
+      <nav class="k-navbar" aria-label="Main">
+        <a class="k-navbar__item" href="#today" aria-current="page"><span class="k-navbar__pill"><span class="k-icon k-icon--fill" aria-hidden="true">today</span></span>Today</a>
+        <a class="k-navbar__item" href="#money"><span class="k-navbar__pill"><span class="k-icon" aria-hidden="true">payments</span></span>Money</a>
+        <a class="k-navbar__item" href="#focus"><span class="k-navbar__pill"><span class="k-icon" aria-hidden="true">timer</span></span>Focus</a>
+        <a class="k-navbar__item" href="#meds"><span class="k-navbar__pill"><span class="k-icon" aria-hidden="true">pill</span></span>Meds</a>
+        <a class="k-navbar__item" href="#tasks"><span class="k-navbar__pill"><span class="k-icon" aria-hidden="true">checklist</span></span>Tasks</a>
+      </nav>
+    </div>
+    <div class="k-caption">Choose a destination to make it the current one.</div>
+  </div>
+</div>
+<script>
+  (function () {
+    var nav = document.querySelector('.k-navbar');
+    var title = document.getElementById('page-title');
+    nav.addEventListener('click', function (e) {
+      var link = e.target.closest('a');
+      if (!link) return;
+      e.preventDefault();
+      nav.querySelectorAll('a').forEach(function (a) {
+        var on = a === link;
+        if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+        a.querySelector('.k-icon').classList.toggle('k-icon--fill', on);
+      });
+      title.textContent = link.hash === '#today' ? '3 things need you' : link.lastChild.textContent;
+    });
+  })();
+</script>
+</body>
+</html>

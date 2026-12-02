@@ -1,0 +1,33 @@
+<!-- @dsCard group="Selection" height=140 subtitle="Focus length, value always in text" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Slider · Kanso</title></head>
+<body class="k-canvas">
+<div class="k-demo k-demo--col" style="max-width:440px">
+  <div class="k-stack" style="gap:var(--space-sm)">
+    <div class="k-caption">Value always shown in text, in mono · arrow keys step 5 min</div>
+    <div class="k-slider">
+      <div class="k-slider__head">
+        <label for="sl-length">Focus session length</label>
+        <span class="k-slider__value" id="sl-value">25 min</span>
+      </div>
+      <input type="range" id="sl-length" min="5" max="60" step="5" value="25" aria-valuetext="25 minutes" style="--k-fill:36.36%">
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var slider = document.getElementById('sl-length');
+  var value = document.getElementById('sl-value');
+  function sync() {
+    var share = (slider.value - slider.min) / (slider.max - slider.min) * 100;
+    slider.style.setProperty('--k-fill', share + '%');
+    value.textContent = slider.value + ' min';
+    slider.setAttribute('aria-valuetext', slider.value + ' minutes');
+  }
+  slider.addEventListener('input', sync);
+  sync();
+})();
+</script>
+</body>
+</html>

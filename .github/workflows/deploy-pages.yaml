@@ -1,0 +1,64 @@
+name: Deploy pages
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+# Pages publishes one deployment at a time. Queue rather than cancel, so the
+# last push to main is the one that ends up published.
+concurrency:
+  cancel-in-progress: false
+  group: pages
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Node
+        uses: kanso-labs/actions/setup-node@v4.8.1
+
+      # The build reads kanso-ui-core's usage notes from GitHub and
+      # react-native-kanso-ui's declarations from npm. The token keeps the
+      # GitHub reads out of the anonymous rate limit. `npm run build` also
+      # writes the search index and publishes each page at <path>.html beside
+      # <path>/index.html, 404.html among them (see scripts/site.ts).
+      - name: Build the site
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: npm run build
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: build/client
+
+  # Pull requests build but do not publish, so a change that no longer builds
+  # is caught while it is still someone's branch rather than on main.
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      id-token: write
+      pages: write
+    steps:
+      - name: Deploy to Pages
+        id: deployment
+        uses: actions/deploy-pages@v5.0.1

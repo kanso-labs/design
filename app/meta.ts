@@ -1,0 +1,37 @@
+import { NAME, ORIGIN } from './site'
+
+// The metadata every page carries. A route's own meta replaces its parent's
+// entirely, the canonical address and the social card included, so each route
+// builds its whole list here.
+export function pageMeta({
+  description,
+  path,
+  title,
+}: {
+  description: string
+  /** The page's path, without the leading slash; '' for the home page. */
+  path: string
+  title?: string
+}) {
+  const full = title
+    ? `${title} · ${NAME}`
+    : `${NAME} · Kanso Labs' design language`
+  const url = `${ORIGIN}/${path}`
+
+  return [
+    { title: full },
+    { content: description, name: 'description' },
+    { href: url, rel: 'canonical', tagName: 'link' },
+    { content: NAME, property: 'og:site_name' },
+    { content: full, property: 'og:title' },
+    { content: description, property: 'og:description' },
+    { content: url, property: 'og:url' },
+    { content: path ? 'article' : 'website', property: 'og:type' },
+    // The social card, from kanso-labs/brand.
+    { content: `${ORIGIN}/og-card-1200x630.png`, property: 'og:image' },
+    { content: '1200', property: 'og:image:width' },
+    { content: '630', property: 'og:image:height' },
+    { content: 'Kanso Labs', property: 'og:image:alt' },
+    { content: 'summary_large_image', name: 'twitter:card' },
+  ]
+}

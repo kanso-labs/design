@@ -1,0 +1,160 @@
+// Kanso's components, in the seven groups the design system files them under,
+// and what each one is in kanso-ui today.
+//
+// The group and the one-line subtitle are the design system's own, from the
+// `@dsCard` comment that opens each `content/components/<Name>/preview.html`;
+// `catalogue.test.ts` holds this list to those files, so a component added to
+// the content, or regrouped there, fails the test until it is listed here.
+
+export const groups = [
+  'Actions',
+  'Selection',
+  'Inputs',
+  'Content',
+  'Status',
+  'Feedback',
+  'Navigation',
+] as const
+
+export type Group = (typeof groups)[number]
+
+export type Component = {
+  group: Group
+  /**
+   * The kanso-ui component that implements it, or null where kanso-ui has
+   * none yet: that page shows the design's own preview instead, marked
+   * "Designed, coming to kanso-ui".
+   */
+  kansoUi: string | null
+  /** The folder under content/components, and the component's Kanso name. */
+  name: string
+  slug: string
+  subtitle: string
+  title: string
+}
+
+const entry = (
+  name: string,
+  group: Group,
+  subtitle: string,
+  kansoUi: string | null,
+  // The page's title in sentence case, as Kanso writes every title, unless
+  // the name is an initialism.
+  title = sentence(name),
+): Component => ({
+  group,
+  kansoUi,
+  name,
+  slug: name.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase(),
+  subtitle,
+  title,
+})
+
+function sentence(name: string) {
+  const words = name.replace(/([a-z])([A-Z])/g, '$1 $2')
+  return words.charAt(0) + words.slice(1).toLowerCase()
+}
+
+export const catalogue: Component[] = [
+  entry('Button', 'Actions', 'Six variants, four sizes', 'Button'),
+  entry(
+    'ButtonGroup',
+    'Actions',
+    'A row of pills and the two-up',
+    'ButtonGroup',
+  ),
+  entry('Fab', 'Actions', 'Log on phones, ink on the web', 'Fab', 'FAB'),
+  entry(
+    'IconButton',
+    'Actions',
+    'Plain, tonal, ink, outline, toggle',
+    'IconButton',
+  ),
+  entry('Link', 'Actions', 'Underlined, inline or quiet', 'Link'),
+  entry(
+    'Checkbox',
+    'Selection',
+    'Checked, mixed and disabled, in a group',
+    'Checkbox',
+  ),
+  entry('Chip', 'Selection', 'Filter, assist and input', 'Chip'),
+  entry(
+    'RadioGroup',
+    'Selection',
+    'One choice, with a disabled option',
+    'RadioGroup',
+  ),
+  entry(
+    'SegmentedControl',
+    'Selection',
+    'One choice, outlined when selected',
+    'SegmentedButton',
+  ),
+  entry('Slider', 'Selection', 'Focus length, value always in text', 'Slider'),
+  entry('Switch', 'Selection', 'On, off and disabled', 'Switch'),
+  entry(
+    'SearchField',
+    'Inputs',
+    'Pill search named by aria-label',
+    'SearchField',
+  ),
+  entry('Select', 'Inputs', 'Native select with a trail icon', 'Select'),
+  entry(
+    'TextField',
+    'Inputs',
+    'Label above, helper, error, amount, multiline',
+    'TextField',
+  ),
+  entry('Avatar', 'Content', 'Sizes, styles, stack and persona', 'Avatar'),
+  entry('Badge', 'Content', 'Status in words, colour second', 'Badge'),
+  entry('Card', 'Content', 'Default, web, flush and flat', 'Card'),
+  entry('Divider', 'Content', 'Hairline and the now line', 'Separator'),
+  entry('Figure', 'Content', 'Hero, display and signed figures', 'Currency'),
+  entry('ListItem', 'Content', 'Statement, day and web rows', 'ListItem'),
+  entry('SpotlightCard', 'Content', 'The one thing that needs you now', null),
+  entry('Table', 'Content', 'The day as a compact table', 'Table'),
+  entry('InlineAlert', 'Status', 'Icon, bold lead, short text', null),
+  entry('Meter', 'Status', 'A value against a known total', 'Meter'),
+  entry(
+    'ProgressIndicator',
+    'Status',
+    'Bars and spinners while work runs',
+    'ProgressIndicator',
+  ),
+  entry('StatusMark', 'Status', 'Shape is the type, fill is the state', null),
+  entry('Dialog', 'Feedback', 'One question before going on', 'Dialog'),
+  entry(
+    'EmptyState',
+    'Feedback',
+    'No receipts yet, one next step',
+    'EmptyState',
+  ),
+  entry('Sheet', 'Feedback', 'A short task over the page', 'Sheet'),
+  entry('Snackbar', 'Feedback', 'A brief confirmation with Undo', 'Snackbar'),
+  entry(
+    'Tooltip',
+    'Feedback',
+    'Names an icon button on hover or focus',
+    'Tooltip',
+  ),
+  entry('AppBar', 'Navigation', 'Web app bar and phone top bars', 'AppBar'),
+  entry('Breadcrumbs', 'Navigation', 'Money › Groups › Home', 'Breadcrumbs'),
+  entry('Menu', 'Navigation', 'Group options on shadow-2', 'Menu'),
+  entry(
+    'NavigationBar',
+    'Navigation',
+    'Phone bar, five destinations',
+    'NavigationBar',
+  ),
+  entry(
+    'NavigationPane',
+    'Navigation',
+    'Web side pane with groups',
+    'NavigationRail',
+  ),
+  entry('Tabs', 'Navigation', 'Receipts, members and settings', 'Tabs'),
+]
+
+export function componentBySlug(slug: string) {
+  return catalogue.find((component) => component.slug === slug)
+}

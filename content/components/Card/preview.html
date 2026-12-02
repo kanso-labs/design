@@ -1,0 +1,55 @@
+<!-- @dsCard group="Content" height=650 subtitle="Default, web, flush and flat" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Card · Kanso</title></head>
+<body class="k-canvas">
+<style>
+/* Not in bundle.css yet: k-card__head aligns to the baseline inside a 48px row, which pins the title to the card's top edge. */
+.k-card .k-card__head { align-items: center; }
+</style>
+<div class="k-demo k-demo--col" style="max-width:440px">
+  <div class="k-row-wrap">
+    <div class="k-stack" style="flex:1 1 180px">
+      <span class="k-caption">Default · phones, 24px corners</span>
+      <article class="k-card" aria-labelledby="c1">
+        <div class="k-meter" role="progressbar" aria-labelledby="c1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 of 100 minutes">
+          <div class="k-meter__head"><span id="c1">Focus</span><span class="k-meter__value">50/100 <span class="k-figure__unit">min</span></span></div>
+          <div class="k-meter__track"><span class="k-meter__fill" style="width:50%"></span></div>
+          <span class="k-meter__caption">Q4 budget review</span>
+        </div>
+      </article>
+    </div>
+    <div class="k-stack" style="flex:1 1 180px">
+      <span class="k-caption">Web · 20px corners</span>
+      <article class="k-card k-card--web" aria-labelledby="c2">
+        <div class="k-meter k-meter--segmented" role="progressbar" aria-labelledby="c2" aria-valuemin="0" aria-valuemax="4" aria-valuenow="1" aria-valuetext="1 of 4 done">
+          <div class="k-meter__head"><span id="c2">Tasks</span><span class="k-meter__value">1/4 <span class="k-figure__unit">done</span></span></div>
+          <div class="k-meter__track"><span class="k-meter__fill" style="flex:1"></span><span class="k-meter__fill k-meter__fill--empty" style="flex:1"></span><span class="k-meter__fill k-meter__fill--empty" style="flex:1"></span><span class="k-meter__fill k-meter__fill--empty" style="flex:1"></span></div>
+          <span class="k-meter__caption">Next at 15:00</span>
+        </div>
+      </article>
+    </div>
+  </div>
+  <div class="k-stack">
+    <span class="k-caption">Flush · a header row and a list</span>
+    <article class="k-card k-card--flush" aria-labelledby="c3">
+      <div class="k-card__head"><h2 class="k-card__title" id="c3">Receipts since 20 Nov</h2><span class="k-card__count">5<span class="k-sr"> receipts</span></span></div>
+      <ul class="k-list">
+        <li class="k-item"><span class="k-avatar k-avatar--ink" aria-hidden="true">R</span><span class="k-item__body"><span class="k-item__title">Groceries · Pão de Açúcar</span><span class="k-item__meta">30 Nov · You paid 212,40</span></span><span class="k-item__trail k-figure--positive">+106,20</span></li>
+        <li class="k-item"><span class="k-avatar" aria-hidden="true">M</span><span class="k-item__body"><span class="k-item__title">Bakery</span><span class="k-item__meta">30 Nov · Marina paid 23,90</span></span><span class="k-item__trail">−11,95</span></li>
+        <li class="k-item"><span class="k-avatar k-avatar--ink" aria-hidden="true">R</span><span class="k-item__body"><span class="k-item__title">Gas refill · Ultragaz</span><span class="k-item__meta">29 Nov · You paid 128,00</span></span><span class="k-item__trail k-figure--positive">+64,00</span></li>
+        <li class="k-item"><span class="k-avatar" aria-hidden="true">M</span><span class="k-item__body"><span class="k-item__title">Internet · Vivo Fibra</span><span class="k-item__meta">28 Nov · Marina paid 119,90</span></span><span class="k-item__trail">−59,95</span></li>
+        <li class="k-item"><span class="k-avatar k-avatar--ink" aria-hidden="true">R</span><span class="k-item__body"><span class="k-item__title">Electricity · Enel</span><span class="k-item__meta">25 Nov · You paid 287,12</span></span><span class="k-item__trail k-figure--positive">+143,56</span></li>
+      </ul>
+    </article>
+  </div>
+  <div class="k-stack">
+    <span class="k-caption">Flat · a hairline instead of a shadow</span>
+    <article class="k-card k-card--flat" aria-labelledby="c4">
+      <h2 class="k-card__title" id="c4">Marina paid you R$&nbsp;250,00</h2>
+      <div class="k-caption">20 Nov · Home</div>
+    </article>
+  </div>
+</div>
+</body>
+</html>

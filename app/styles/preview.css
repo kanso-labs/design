@@ -1,0 +1,38 @@
+/* What a component's preview frame loads beside the design system's own
+ * bundle.css: the faces, self-hosted as the site's are, and the icon face
+ * under the name Fontsource gives it. The Kanso names the bundle reads, such
+ * as --paper and --space-lg, are declared in the frame from kanso-ui's tokens
+ * by components/preview.tsx, so the preview follows the base too. */
+@import '@fontsource-variable/roboto-flex/opsz.css';
+@import '@fontsource-variable/roboto-serif/opsz.css';
+@import '@fontsource-variable/roboto-mono/index.css';
+@import '@fontsource-variable/material-symbols-rounded/wght.css';
+
+:root {
+  color-scheme: light dark;
+}
+
+/* bundle.css, which the frame loads after this file, names the face
+ * 'Material Symbols Rounded', which only Google Fonts serves; `html` puts
+ * this rule ahead of it. */
+html .k-icon {
+  font-family: 'Material Symbols Rounded Variable', 'Material Symbols Rounded';
+}
+
+/* A search field squeezed into a phone-width frame keeps an input wide
+ * enough to hit (WCAG 2.5.8). */
+html .k-search input {
+  min-block-size: 24px;
+  min-inline-size: 48px;
+}
+
+/* The web app bar is drawn for windows 840px and wider. In a phone-width
+ * frame it keeps a width it was drawn for and scrolls sideways, rather than
+ * squeezing its search field and buttons into one another. */
+html .k-frame--web {
+  overflow-x: auto;
+}
+
+html .k-frame--web > .k-appbar {
+  min-inline-size: 600px;
+}

@@ -1,0 +1,25 @@
+<!-- @dsCard group="Selection" height=238 subtitle="One choice, with a disabled option" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>RadioGroup · Kanso</title></head>
+<body class="k-canvas">
+<style>
+  /* Missing from bundle.css. A disabled option dims its whole label, time included. */
+  .k-canvas .k-radio:has(input:disabled), .k-canvas .k-radio:has(input:disabled) .k-muted { color: color-mix(in srgb, var(--ink) 38%, transparent); cursor: not-allowed; }
+  /* The reason sits right under the disabled label: the 20px radio plus its 12px gap. */
+  .k-radio__reason { margin: calc(var(--space-sm) * -1) 0 0 var(--space-3xl); }
+</style>
+<div class="k-demo k-demo--col">
+  <div class="k-stack" style="gap:var(--space-sm)">
+    <div class="k-caption">Chosen: ink ring and dot · disabled, with the reason</div>
+    <fieldset class="k-group">
+      <legend class="k-group__legend">Remind me</legend>
+      <label class="k-radio"><input type="radio" name="remind" value="0"> At the time <span class="k-mono k-muted">15:00</span></label>
+      <label class="k-radio"><input type="radio" name="remind" value="15" checked> 15 min before <span class="k-mono k-muted">14:45</span></label>
+      <label class="k-radio"><input type="radio" name="remind" value="60" disabled aria-describedby="rg-why"> 1 hour before <span class="k-mono k-muted">14:00</span></label>
+      <div class="k-caption k-radio__reason" id="rg-why">It’s already 14:32, so 1 hour before has passed.</div>
+    </fieldset>
+  </div>
+</div>
+</body>
+</html>

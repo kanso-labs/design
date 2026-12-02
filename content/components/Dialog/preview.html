@@ -1,0 +1,52 @@
+<!-- @dsCard group="Feedback" height=600 subtitle="One question before going on" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Dialog · Kanso</title></head>
+<body class="k-canvas">
+<style>
+.dlg-stage { position: relative; min-height: 270px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--divider); border-radius: var(--radius-xl); overflow: hidden; }
+.dlg-layer { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: var(--space-lg); }
+.dlg-layer[hidden] { display: none; }
+</style>
+<div class="k-demo k-demo--col">
+  <div class="dlg-stage">
+    <div class="dlg-page" inert><button class="k-btn k-btn--tonal" type="button">Skip today</button></div>
+    <div class="dlg-layer k-scrim">
+      <div class="k-dialog" role="alertdialog" aria-labelledby="d1-title" aria-describedby="d1-body">
+        <h2 class="k-dialog__title" id="d1-title">Skip today’s dose?</h2>
+        <p class="k-dialog__body" id="d1-body">Omega 3 will show as skipped. You can still log it later.</p>
+        <div class="k-dialog__actions"><button class="k-btn k-btn--text" type="button">Cancel</button><button class="k-btn k-btn--ink" type="button">Skip dose</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="dlg-stage">
+    <div class="dlg-page" inert><button class="k-btn k-btn--outline" type="button">Delete receipt</button></div>
+    <div class="dlg-layer k-scrim">
+      <div class="k-dialog" role="alertdialog" aria-labelledby="d2-title" aria-describedby="d2-body">
+        <h2 class="k-dialog__title" id="d2-title">Delete this receipt?</h2>
+        <p class="k-dialog__body" id="d2-body">Groceries · Pão de Açúcar, R$ 212,40, will be removed for you and Marina. You can’t undo this.</p>
+        <div class="k-dialog__actions"><button class="k-btn k-btn--text" type="button">Cancel</button><button class="k-btn k-btn--critical" type="button">Delete receipt</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+document.querySelectorAll('.dlg-stage').forEach(stage => {
+  const page = stage.querySelector('.dlg-page'), trigger = page.querySelector('button');
+  const layer = stage.querySelector('.dlg-layer'), buttons = layer.querySelectorAll('button');
+  const first = buttons[0], last = buttons[buttons.length - 1];
+  const open = () => { layer.hidden = false; page.inert = true; first.focus(); };
+  const close = () => { layer.hidden = true; page.inert = false; trigger.focus(); };
+  trigger.addEventListener('click', open);
+  buttons.forEach(b => b.addEventListener('click', close));
+  layer.addEventListener('click', e => { if (e.target === layer) close(); });
+  layer.addEventListener('keydown', e => {
+    if (e.key === 'Escape') close();
+    if (e.key !== 'Tab') return;
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+});
+</script>
+</body>
+</html>

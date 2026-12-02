@@ -1,0 +1,26 @@
+<!-- @dsCard group="Selection" height=216 subtitle="On, off and disabled" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Switch · Kanso</title></head>
+<body class="k-canvas">
+<style>
+  /* Missing from bundle.css: the disabled switch. Track, thumb and label drop to ink at 38%. */
+  .k-canvas .k-switch:has(input:disabled) { color: color-mix(in srgb, var(--ink) 38%, transparent); cursor: not-allowed; }
+  .k-canvas .k-switch input:disabled { border-color: color-mix(in srgb, var(--ink) 38%, transparent); background: transparent; cursor: not-allowed; }
+  .k-canvas .k-switch input:disabled::after { background: color-mix(in srgb, var(--ink) 38%, transparent); }
+  /* The reason sits right under the disabled label: the 52px track plus its 12px gap. */
+  .k-switch__reason { margin: calc(var(--space-sm) * -1) 0 0 calc(var(--space-3xl) * 2); }
+</style>
+<div class="k-demo k-demo--col">
+  <div class="k-stack" style="gap:var(--space-sm)">
+    <div class="k-caption">On: ink track, bigger thumb · off · disabled, with the reason</div>
+    <div class="k-group">
+      <label class="k-switch"><input type="checkbox" role="switch" checked> Remind me to take doses</label>
+      <label class="k-switch"><input type="checkbox" role="switch"> Remind me to take doses</label>
+      <label class="k-switch"><input type="checkbox" role="switch" disabled aria-describedby="sw-why"> Remind me to take doses</label>
+      <div class="k-caption k-switch__reason" id="sw-why">Notifications for Daily are off in your phone’s settings.</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

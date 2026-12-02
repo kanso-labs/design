@@ -1,0 +1,61 @@
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Node
+        uses: kanso-labs/actions/setup-node@v4.8.1
+        with:
+          ignore-scripts: true
+
+      - name: Run the unit tests
+        run: npm test
+
+  # Every page, at 400px and 1280px, in light and dark, with axe: see
+  # tests/pages.spec.ts.
+  pages:
+    name: Pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Node
+        uses: kanso-labs/actions/setup-node@v4.8.1
+
+      - name: Build the site
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: npm run build
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Check every page
+        run: npm run test:pages
+
+      - name: Keep the screenshots and the report
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: pages
+          path: |
+            playwright-report
+            test-results
+          retention-days: 14

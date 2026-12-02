@@ -1,0 +1,51 @@
+<!-- @dsCard group="Navigation" height=249 subtitle="Group options on shadow-2" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Menu · Kanso</title></head>
+<body class="k-canvas">
+<style>
+  /* Missing from bundle.css: k-menu__item does not reset a <button> (border, background, width). */
+  button.k-menu__item { width: 100%; border: 0; background: none; text-align: start; }
+</style>
+<div class="k-demo k-demo--top">
+  <div class="k-stack">
+    <button class="k-iconbtn" type="button" id="group-options" aria-label="Group options" aria-haspopup="menu" aria-expanded="true" aria-controls="group-menu"><span class="k-icon" aria-hidden="true">more_horiz</span></button>
+    <ul class="k-menu" role="menu" id="group-menu" aria-labelledby="group-options">
+      <li role="none"><button class="k-menu__item" type="button" role="menuitem" tabindex="-1"><span class="k-icon" aria-hidden="true">edit</span>Edit group</button></li>
+      <li role="none"><button class="k-menu__item" type="button" role="menuitem" tabindex="-1" aria-keyshortcuts="Control+E"><span class="k-icon" aria-hidden="true">download</span>Export receipts<span class="k-menu__shortcut" aria-hidden="true">Ctrl+E</span></button></li>
+      <li class="k-menu__sep" role="separator"></li>
+      <li role="none"><button class="k-menu__item k-menu__item--critical" type="button" role="menuitem" tabindex="-1"><span class="k-icon" aria-hidden="true">logout</span>Leave group</button></li>
+    </ul>
+  </div>
+</div>
+<script>
+  (function () {
+    var trigger = document.getElementById('group-options');
+    var menu = document.getElementById('group-menu');
+    var items = [].slice.call(menu.querySelectorAll('[role="menuitem"]'));
+    function show(open, index) {
+      trigger.setAttribute('aria-expanded', open);
+      menu.hidden = !open;
+      (open ? items[index] : trigger).focus();
+    }
+    trigger.addEventListener('click', function () { show(menu.hidden, 0); });
+    trigger.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault();
+      show(true, e.key === 'ArrowUp' ? items.length - 1 : 0);
+    });
+    menu.addEventListener('keydown', function (e) {
+      var i = items.indexOf(document.activeElement);
+      var next = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: items.length - 1 }[e.key];
+      if (e.key === 'Escape' || e.key === 'Tab') { show(false); return; }
+      if (next === undefined) return;
+      e.preventDefault();
+      items[(next + items.length) % items.length].focus();
+    });
+    menu.addEventListener('click', function (e) {
+      if (e.target.closest('[role="menuitem"]')) show(false);
+    });
+  })();
+</script>
+</body>
+</html>

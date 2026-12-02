@@ -1,0 +1,44 @@
+<!-- @dsCard group="Inputs" height=196 subtitle="Pill search named by aria-label" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>SearchField · Kanso</title></head>
+<body class="k-canvas">
+<style>
+  /* Missing from bundle.css. The input fills the pill's height, so the whole row takes a tap. */
+  .k-search input { align-self: stretch; -webkit-appearance: none; appearance: none; }
+  /* The pill draws the ring (k-search:focus-within); .k-canvas :focus-visible outranks the bundle's outline: none. */
+  .k-search input:focus-visible { outline: none; }
+  /* Kanso's clear button replaces the browser's, and shows only while there is text. */
+  .k-search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+  .k-search input:placeholder-shown + .k-iconbtn { display: none; }
+</style>
+<div class="k-demo k-demo--col" style="gap:var(--space-xl);max-width:440px">
+  <div class="k-stack" style="gap:var(--space-sm)">
+    <div class="k-caption">Empty · no visible label, so aria-label names it</div>
+    <div class="k-search">
+      <span class="k-icon k-icon--md" aria-hidden="true">search</span>
+      <input type="search" enterkeyhint="search" placeholder="Search expenses, tasks, doses" aria-label="Search expenses, tasks, doses">
+      <button class="k-iconbtn k-iconbtn--sm" type="button" aria-label="Clear search"><span class="k-icon" aria-hidden="true">close</span></button>
+    </div>
+  </div>
+  <div class="k-stack" style="gap:var(--space-sm)">
+    <div class="k-caption">Filled, with Clear search · focus rings the whole pill</div>
+    <div class="k-search">
+      <span class="k-icon k-icon--md" aria-hidden="true">search</span>
+      <input type="search" enterkeyhint="search" placeholder="Search expenses, tasks, doses" aria-label="Search expenses, tasks, doses" value="Uber">
+      <button class="k-iconbtn k-iconbtn--sm" type="button" aria-label="Clear search"><span class="k-icon" aria-hidden="true">close</span></button>
+    </div>
+  </div>
+</div>
+<script>
+document.querySelectorAll('.k-search').forEach(function (pill) {
+  var field = pill.querySelector('input');
+  function clear() { field.value = ''; field.focus(); }
+  pill.querySelector('button').addEventListener('click', clear);
+  field.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && field.value) { e.preventDefault(); clear(); }
+  });
+});
+</script>
+</body>
+</html>
