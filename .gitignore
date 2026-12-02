@@ -5,6 +5,13 @@ node_modules/
 build/
 .react-router/
 
+# What the build writes from kanso-ui's tokens (see app/schemes.ts)
+app/styles/generated/
+
+# Playwright
+playwright-report/
+test-results/
+
 # Logs
 *.log
 
