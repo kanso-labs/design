@@ -4,8 +4,7 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 
 import { contrast } from './brand.server.ts'
-import { ANCHORS, forms, imageFiles, images, logoMasters } from './brand.ts'
-import { pages } from './site.ts'
+import { forms, imageFiles, images, logoMasters } from './brand.ts'
 
 const pub = join(import.meta.dirname, '..', 'public')
 
@@ -28,15 +27,6 @@ test('every file the Brand pages offer is in public/brand/', () => {
 test('every contrast pair the brand lists passes its threshold', () => {
   for (const pair of contrast) {
     assert.ok(pair.ratio >= pair.needs, `${pair.fg} on ${pair.bg}`)
-  }
-})
-
-test('every old anchor leads to a page of the site', () => {
-  for (const to of Object.values(ANCHORS)) {
-    assert.ok(
-      to === '/privacy' || pages.some((page) => `/${page.path}` === to),
-      to,
-    )
   }
 })
 

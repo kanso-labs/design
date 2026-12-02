@@ -7,10 +7,9 @@ import {
   Tag,
   Text,
 } from '@kanso-labs/kanso-ui'
-import { useEffect, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 
 import {
-  ANCHORS,
   BRAND_REPOSITORY,
   description,
   file,
@@ -809,18 +808,7 @@ const contents: Record<string, Heading[]> = {
   logo: forms.map((form) => ({ id: form.file, level: 2, text: form.name })),
 }
 
-// brand.kansolabs.org was one page, its sections anchors on it. A link to
-// one, such as /#colour, reaches here as /brand#colour, by the redirect from
-// the old address, and goes on to the page that section became.
-function useAnchorForwarding() {
-  useEffect(() => {
-    const to = ANCHORS[window.location.hash.slice(1)]
-    if (to) window.location.replace(to)
-  }, [])
-}
-
 function Overview() {
-  useAnchorForwarding()
   const section = sectionOf('brand')!
   return (
     <>

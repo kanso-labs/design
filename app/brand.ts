@@ -22,21 +22,6 @@ export const file = (path: string) => `${FILES}/${path}`
 export const description =
   'The Kanso Labs mark, its lockups and icons, the palette and type, and the rules for using them.'
 
-// The anchors of brand.kansolabs.org's one page, and the page each section
-// became. A fragment never reaches a server, so a redirect to /brand keeps
-// it, and the overview sends it on from there.
-export const ANCHORS: Record<string, string> = {
-  'clear-space': '/brand/clear-space',
-  colour: '/brand/colour',
-  downloads: '/brand/downloads',
-  icons: '/brand/icons',
-  logo: '/brand/logo',
-  privacy: '/privacy',
-  products: '/brand/products',
-  type: '/brand/type',
-  usage: '/brand/usage',
-}
-
 // The mark has no hue: the full-colour logo is the brand's ink.
 export const ink = '#1a1a1a'
 export const paper = '#fafafa'
