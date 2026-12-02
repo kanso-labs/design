@@ -138,7 +138,11 @@ into the copy, and **a recopy undoes it, so it has to be made again**:
 | `content/guide/product-colours.md` | The example's `const { … }` line is an import                                                                                                                                                             | Edited in the copy                               |
 | `kanso/bundle.css`                 | Its `@import` of Material Symbols from Google Fonts is left out, since the frame loads the self-hosted face                                                                                               | Edited in the copy                               |
 
-Every other file under `content/` is its source's, byte for byte.
+Every other file under `content/` is its source's, byte for byte, but for two
+that are a step ahead of their artifacts since kanso-ui 0.54.0: "Where it
+stands" in `content/guide/implementation.md`, at kanso-ui-core 0.6.1 and
+kanso-ui 0.54.0, and the 0.1.1 entry of `content/guide/changelog.md`. Until the
+artifacts take them, a recopy undoes them, so carry them over.
 
 **A component page is split by its own headings.** Every Kanso component page
 has the same sections; Overview takes "When to use", Usage "Variants", "States",
@@ -232,15 +236,25 @@ kanso-ui-core's usage notes, which are not published to npm and are read from
 `.design-sync/artifact/notes.json` on GitHub at the kanso-ui-core version
 kanso-ui was built with. A Renovate bump of kanso-ui moves them all.
 
+**Nothing of any one product is on the site.** Kanso and Kanso UI are open
+products anyone can build on, so a product's colour is shown with
+kanso-ui-core's sample, `demoProductThemes.violet`, which belongs to no product:
+in the product switch, the Tokens pages, the Product colours demo and the home
+page's cover. kanso-ui does not re-export it, so kanso-ui-core is a dependency
+of the site's own, at the version kanso-ui is built with, which `tokens.test.ts`
+checks and Renovate's `kanso-ui` group keeps.
+
 **The site does not load `tokens.css`.** Its declarations on `:root` under
 `prefers-color-scheme` win over kanso-ui's scheme pin, so a page that loads it
 cannot have a theme switch. The Vite plugin in `vite.config.ts` writes
 `app/styles/generated/tokens.css` from it instead, in a form the switch can pin:
-colours as `light-dark()`, the rest under `data-scheme`, and Daily's under
-`data-product="daily"` (`app/schemes.ts`). The values are `tokens.css`'s own.
-`app/appearance.ts` sets the reader's choice on `<html>`, with kanso-ui's own
-`colorScheme` and `productTheme` classes beside the attributes, and an inline
-script sets it before the page paints.
+colours as `light-dark()`, the rest under `data-scheme`, and the sample's under
+`data-product="violet"` (`app/schemes.ts`). The values are `tokens.css`'s own,
+and the sample's are its theme's `changes`, written as `productThemeStyle`
+writes them. `app/appearance.ts` sets the reader's choice on `<html>`, with
+kanso-ui's own `colorScheme` classes beside the attributes, and an inline script
+sets it before the page paints. A product colour a reader chose before the
+switch offered the sample opens in the sample.
 
 **Props come from each library's declarations.** kanso-ui's are in
 `node_modules`. react-native-kanso-ui is not installed, since it would bring
@@ -270,14 +284,14 @@ once, with a notice that offers to opt out, and `/privacy` keeps the switch
 within reach from the footer.
 
 **The visitor answers once for every Kanso Labs site.** The choice is the
-`kl_consent` cookie on `.kansolabs.org`, kept 13 months, which Daily's web app
-reads and writes too: `granted` or `denied` is an answer everywhere, and
-`notice` means the visitor closed the notice outside the consent regions, which
-leaves analytics on there and counts as no answer where the site asks. On any
-other host the cookie is the host's own. A choice an older copy kept in the
-site's local storage under `kanso-labs:analytics` is moved into the cookie the
-first time, and the old key removed. Every site keeps that contract, so change
-it in all of them together.
+`kl_consent` cookie on `.kansolabs.org`, kept 13 months, which the other Kanso
+Labs sites and apps read and write too: `granted` or `denied` is an answer
+everywhere, and `notice` means the visitor closed the notice outside the consent
+regions, which leaves analytics on there and counts as no answer where the site
+asks. On any other host the cookie is the host's own. A choice an older copy
+kept in the site's local storage under `kanso-labs:analytics` is moved into the
+cookie the first time, and the old key removed. Every site keeps that contract,
+so change it in all of them together.
 
 **GA's cookies stay on the site's own host** (`cookie_domain: 'none'`), so each
 site keeps its own client IDs, and **nothing is sent from a host outside
@@ -323,11 +337,12 @@ Commit, and `Lint` runs it through commitlint. Dependabot raises security
 updates only, with the `deps` prefix; Renovate owns version updates.
 
 **Every pull request carries screenshots.** A visible change shows before and
-after, in light and dark, and in Daily where it applies. A change that is not
-visual shows its result where a picture helps, such as a test or CI run. They
-live on a branch of their own, `pr-assets/<pull request number>`, never on the
-pull request's branch, and the body links them. `npm run test:pages` writes a
-full-page screenshot of each kind of page into `test-results/pages/`.
+after, in light and dark, and in the sample product colour where it applies. A
+change that is not visual shows its result where a picture helps, such as a test
+or CI run. They live on a branch of their own,
+`pr-assets/<pull request number>`, never on the pull request's branch, and the
+body links them. `npm run test:pages` writes a full-page screenshot of each kind
+of page into `test-results/pages/`.
 
 ## Traps
 

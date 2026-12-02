@@ -536,8 +536,14 @@ code {
   max-inline-size: 58ch;
 }
 
+.hero__figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kui-spacing-kanso-sm);
+  margin: 0;
+}
+
 .hero__art {
-  --hero-ai: var(--kui-color-accent);
   inline-size: 100%;
 }
 
@@ -547,8 +553,17 @@ code {
   inline-size: 100%;
 }
 
-.hero__art .ai {
-  fill: var(--hero-ai);
+/* The one product colour, the sample's, which the page sets from the library. */
+.hero__art .product {
+  fill: var(--hero-product);
+}
+
+.hero__caption {
+  color: var(--kui-color-ink-muted);
+  font-family: var(--kui-typography-font-family-plain);
+  font-size: 14px;
+  line-height: 20px;
+  text-align: end;
 }
 
 .hero__art .ink {
@@ -1546,7 +1561,7 @@ code {
   white-space: nowrap;
 }
 
-/* The props table's fourth column is its description; here it is Daily. */
+/* The props table's fourth column is its description; here it is the sample's. */
 .token-table td:nth-child(4) {
   min-inline-size: 0;
 }

@@ -16,12 +16,19 @@ import { PageHeader, Shell } from '../components/page'
 import { pageMeta } from '../meta'
 import { href, sectionOf } from '../site'
 import { colours, resolve } from '../tokens'
-import { loadNotes, NOTES_URL, stylesheet, versions } from '../tokens.server'
+import {
+  loadNotes,
+  NOTES_URL,
+  sample,
+  sampleColours,
+  stylesheet,
+  versions,
+} from '../tokens.server'
 import type { Route } from './+types/tokens-browser'
 
 // Every token kanso-ui ships, in one list to search: its value in light and
-// dark, Daily's where Daily sets it, its usage note, and a button that copies
-// it. Read from kanso-ui's tokens.css and kanso-ui-core's notes as the site
+// dark, the sample product colour's where a product sets it, its usage note,
+// and a button that copies it. Read from kanso-ui's tokens.css and kanso-ui-core's notes as the site
 // builds, as the family pages are.
 
 const FAMILIES = [
@@ -35,13 +42,13 @@ const FAMILIES = [
 ] as const
 
 type Token = {
-  daily: { dark: string; light: string } | null
   dark: string
   family: string
   kanso: boolean
   light: string
   name: string
   note: string
+  product: { dark: string; light: string } | null
 }
 
 export async function loader() {
@@ -62,10 +69,10 @@ export async function loader() {
       sheet.root.dark[name] ?? sheet.root.light[name]!,
       sheet.root.dark,
     )
-    const daily = sheet.daily.light[name]
+    const product = sampleColours.light[name]
       ? {
-          dark: sheet.daily.dark[name] ?? sheet.daily.light[name]!,
-          light: sheet.daily.light[name]!,
+          dark: sampleColours.dark[name] ?? sampleColours.light[name]!,
+          light: sampleColours.light[name]!,
         }
       : null
     const kanso =
@@ -76,17 +83,17 @@ export async function loader() {
           name.startsWith('kui-typography-font-family-')
     return [
       {
-        daily,
         dark,
         family: family.id,
         kanso,
         light,
         name,
         note: notes.tokens[name] ?? '',
+        product,
       },
     ]
   })
-  return { notesUrl: NOTES_URL, tokens, versions }
+  return { notesUrl: NOTES_URL, sample: sample.label, tokens, versions }
 }
 
 export const meta: Route.MetaFunction = () =>
@@ -139,7 +146,7 @@ function Copy({
 }
 
 export default function TokensBrowser({ loaderData }: Route.ComponentProps) {
-  const { notesUrl, tokens, versions } = loaderData
+  const { notesUrl, sample, tokens, versions } = loaderData
   const [query, setQuery] = useState('')
   const [family, setFamily] = useState<string>('all')
   const [origin, setOrigin] = useState<string>('kanso')
@@ -181,7 +188,10 @@ export default function TokensBrowser({ loaderData }: Route.ComponentProps) {
                 </Link>
               </span>
             ))}
-            .
+            . The sample column is each colour a product moves, in the sample
+            product colour, {sample.toLowerCase()}, which belongs to no product:
+            each product supplies its own through{' '}
+            <Code>defineProductTheme</Code>.
           </Text>
         </PageHeader>
         <Card className="token-filters" variant="filled">
@@ -240,7 +250,7 @@ export default function TokensBrowser({ loaderData }: Route.ComponentProps) {
                   <th scope="col">Token</th>
                   <th scope="col">Light</th>
                   <th scope="col">Dark</th>
-                  <th scope="col">Daily</th>
+                  <th scope="col">Sample: {sample.toLowerCase()}</th>
                   <th scope="col">Usage</th>
                 </tr>
               </thead>
@@ -264,11 +274,11 @@ export default function TokensBrowser({ loaderData }: Route.ComponentProps) {
                       )}
                     </td>
                     <td>
-                      {token.daily ? (
+                      {token.product ? (
                         <Stack gap="xxs">
-                          <Value value={token.daily.light} />
-                          {token.daily.dark !== token.daily.light ? (
-                            <Value value={token.daily.dark} />
+                          <Value value={token.product.light} />
+                          {token.product.dark !== token.product.light ? (
+                            <Value value={token.product.dark} />
                           ) : null}
                         </Stack>
                       ) : (

@@ -102,14 +102,14 @@ Every animation honours `prefers-reduced-motion`: slides and springs turn into f
 
 ## Product colours and theming
 
-Kanso Labs' brand has no colour of its own, so the base draws in ink on paper and its accent is ink. Each product brings one colour, and only one: it fills the product roles (`accent`, `on-accent`, `accent-soft`, `on-accent-soft`, `accent-on-ink` and the spotlight's) and nothing else changes. Daily's is ai (藍), an indigo: `#2e46c0` in light and `#9fb0ff` in dark. In this system its values are the `daily-*` tokens.
+Kanso Labs' brand has no colour of its own, so the base draws in ink on paper and its accent is ink. Each product brings one colour, and only one: it fills the product roles (`accent`, `on-accent`, `accent-soft`, `on-accent-soft`, `accent-on-ink` and the spotlight's) and nothing else changes. A product defines its colours as a palette of those roles in light and dark, and kanso-ui-core's `defineProductTheme` checks it against Kanso's contrast targets. The sample product colour is violet: `#6b3fa0` in light and `#cdb0f5` in dark.
 
-- `productTheme.daily`, as a class on `<html>`, draws everything in Daily's colours in whichever scheme is in force, and `<ThemeScope product="daily">` does the same for part of the page. A product names no scheme, so it composes with a scheme pin around it or inside it.
+- `<ThemeScope productTheme={theme}>` draws everything inside it in the product's colours in whichever scheme is in force, and `productThemeStyle(theme)` does the same on `<html>` for the whole page. A product names no scheme, so it composes with a scheme pin around it or inside it.
 - `colorScheme.light` and `colorScheme.dark`, as classes on `<html>`, pin a scheme over the reader's OS setting, and a `ThemeScope`'s `scheme` does the same for its part of the page. Each class is several names separated by spaces: add it with `className` or `classList.add(...colorScheme.dark.split(' '))`.
 - Every token is a `--kui-*` custom property. Redeclare one on `:root` to retheme every component, or hand a `ThemeScope` a `theme` map to theme part of a page: `theme={{ '--kui-color-accent': '…', '--kui-color-on-accent': '…' }}` reaches every component inside the scope and nothing outside it. The map is typed `KuiTheme` and holds one value per property, so a theme with a light and a dark value is two maps, the scope handed the one for the scheme in use.
 - `tokens.css` from kanso-ui-core is the list of those properties, a reference rather than a runtime dependency. A page that loads it declares every colour on `:root` under `prefers-color-scheme`, and those declarations win over a pin, so an app that pins a scheme or a product does not load it.
 
-The Product colours section has Daily's values and ratios, and the steps for choosing a colour for another product.
+The Product colours section has the sample's values and ratios, how a product defines its colours, and the steps for choosing a colour for another product.
 
 ## Building with the components
 

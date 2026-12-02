@@ -8,7 +8,7 @@ import { Prose, withJapanese } from '../components/page'
 import { loadMarkdown } from '../content.server'
 import { catalogue } from '../catalogue'
 import { href, sections } from '../site'
-import { stylesheet } from '../tokens.server'
+import { sample } from '../tokens.server'
 import type { Route } from './+types/home'
 
 // The cover's 480 by 288 box, grown to its band's right edge, at 496, and its
@@ -38,7 +38,8 @@ export async function loader() {
     /## Principles\n+[\s\S]*?\n\n(1\.[\s\S]*?)\n## /.exec(body)?.[1] ?? ''
 
   // The cover's art: Kanso's blocks and its status marks, drawn in the
-  // tokens, with Daily's ai as the one product colour.
+  // tokens, with the sample product colour, violet, as the one product colour.
+  // It is the library's own sample, so the cover never holds a product's.
   const cover = await readFile(
     join(process.cwd(), 'content', 'components', 'Cover', 'preview.html'),
     'utf8',
@@ -52,9 +53,10 @@ export async function loader() {
     /<svg [^>]*>/,
     `<svg viewBox="0 ${-ART.top} ${ART.width} ${ART.height}" width="${ART.width}" height="${ART.height}">`,
   )
-  const ai = {
-    dark: stylesheet.daily.dark['kui-color-accent'] ?? '',
-    light: stylesheet.daily.light['kui-color-accent'] ?? '',
+  const product = {
+    dark: sample.productTheme.palette.dark.accent,
+    label: sample.label,
+    light: sample.productTheme.palette.light.accent,
   }
 
   // What is new: the changelog's latest entry, its heading and its points.
@@ -74,11 +76,11 @@ export async function loader() {
       }
     : null
 
-  return { ai, art, intro: intro!, news, principles: principles.trim() }
+  return { art, intro: intro!, news, principles: principles.trim(), product }
 }
 
 export default function Home({ loaderData }: Route.ComponentProps) {
-  const { ai, art, intro, news, principles } = loaderData
+  const { art, intro, news, principles, product } = loaderData
   const built = catalogue.filter((component) => component.kansoUi).length
 
   return (
@@ -114,16 +116,22 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             </Button>
           </Stack>
         </div>
-        {/* The cover's art, a picture of the system's own parts. */}
-        <div
-          aria-hidden="true"
-          className="hero__art"
-          dangerouslySetInnerHTML={{ __html: art }}
-          style={{
-            ['--hero-ai' as string]: `light-dark(${ai.light}, ${ai.dark})`,
-            aspectRatio: `${ART.width} / ${ART.height}`,
-          }}
-        />
+        {/* The cover's art, a picture of the system's own parts, and what
+            its one colour is. */}
+        <figure className="hero__figure">
+          <div
+            aria-hidden="true"
+            className="hero__art"
+            dangerouslySetInnerHTML={{ __html: art }}
+            style={{
+              ['--hero-product' as string]: `light-dark(${product.light}, ${product.dark})`,
+              aspectRatio: `${ART.width} / ${ART.height}`,
+            }}
+          />
+          <figcaption className="hero__caption">
+            In {product.label.toLowerCase()}, a sample product colour
+          </figcaption>
+        </figure>
       </section>
 
       <section aria-labelledby="home-sections" className="home__band">

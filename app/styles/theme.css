@@ -15,19 +15,19 @@
 @import '@fontsource-variable/roboto-mono/index.css';
 @import '@fontsource-variable/material-symbols-rounded/fill.css';
 
-/* Kanso's name and Daily's colour are written in Japanese, 簡素 and 藍, and
- * no face above has those glyphs, so a reader without a Japanese face of
- * their own would see empty boxes. Kanso Han is Noto Sans JP cut down to just
- * those three characters, 2KB, from google/fonts at 295d98a, under the SIL
- * Open Font License (kanso-han-OFL.txt beside it). Its unicode-range keeps a
- * page without them from downloading it. */
+/* Kanso's name is written in Japanese, 簡素, and no face above has those
+ * glyphs, so a reader without a Japanese face of their own would see empty
+ * boxes. Kanso Han is Noto Sans JP cut down to just those two characters,
+ * from google/fonts at 295d98a, under the SIL Open Font License
+ * (kanso-han-OFL.txt beside it). Its unicode-range keeps a page without them
+ * from downloading it. */
 @font-face {
   font-display: swap;
   font-family: 'Kanso Han';
   font-style: normal;
   font-weight: 100 900;
   src: url('../assets/fonts/kanso-han.woff2') format('woff2');
-  unicode-range: U+7C21, U+7D20, U+85CD;
+  unicode-range: U+7C21, U+7D20;
 }
 
 :root {

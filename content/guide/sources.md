@@ -38,7 +38,7 @@ Kanso was made by taking what each of four public design systems does best and f
 ## Kanso Labs' own
 
 - **Ink and paper** from the brand, and no colour of the company's own.
-- **One colour per product;** Daily's is ai (藍).
+- **One colour per product,** and the base's accent is ink.
 - **Roboto Serif, Flex and Mono,** the brand's three faces, with the serif as the voice.
 - **Material Symbols Rounded** for every icon.
 

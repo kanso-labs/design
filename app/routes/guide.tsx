@@ -17,8 +17,8 @@ import {
 } from '../foundations'
 import { pageMeta } from '../meta'
 import { pageOf, sectionOf } from '../site'
-import { colours, family, typeStyles } from '../tokens'
-import { loadNotes, stylesheet } from '../tokens.server'
+import { baseOf, colours, family, typeStyles } from '../tokens'
+import { loadNotes, sampleColours, stylesheet } from '../tokens.server'
 import type { Route } from './+types/guide'
 
 // One of the design system's guide pages, drawn from its Markdown in
@@ -72,6 +72,8 @@ async function liveData(path: string) {
       }
     case 'foundations/icons':
       return { icons: await iconNames() }
+    case 'foundations/product-colours':
+      return { base: baseOf(sheet, sampleColours) }
     default:
       return {}
   }
@@ -153,7 +155,12 @@ function live(
           }
         : null
     case 'foundations/product-colours':
-      return { body: <ProductColours />, title: 'The base and Daily, live' }
+      return 'base' in data && data.base
+        ? {
+            body: <ProductColours base={data.base} />,
+            title: 'The base and a sample, live',
+          }
+        : null
     default:
       return null
   }

@@ -60,4 +60,4 @@ Money coming to the person is positive with a `+`; money going out is negative w
 
 ## Product colours
 
-Each product replaces the product roles with its own, built to the same targets. Daily's accent is ai (藍), `#2e46c0` in light and `#9fb0ff` in dark. See Product colours.
+Each product replaces the product roles with its own, built to the same targets. The sample product colour is violet, `#6b3fa0` in light and `#cdb0f5` in dark. See Product colours.

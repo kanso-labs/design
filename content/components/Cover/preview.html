@@ -12,7 +12,9 @@
   .cover { position: relative; width: 960px; height: 288px; overflow: hidden; background: var(--kui-color-paper); }
   .art { position: absolute; top: 0; left: 480px; width: 480px; height: 288px; overflow: hidden; }
   .art svg { display: block; width: 480px; height: 288px; }
-  .ai { fill: var(--daily-accent); }
+  /* The sample product colour, violet (demoProductThemes.violet's accent): no token holds a product's colour. */
+  .cover { --sample-product-accent: light-dark(#6b3fa0, #cdb0f5); }
+  .product { fill: var(--sample-product-accent); }
   .quiet { fill: var(--kui-color-ink-muted); }
   .ink { fill: var(--kui-color-ink); }
   .late { fill: var(--kui-color-caution); }
@@ -31,12 +33,12 @@
 <div class="art" aria-hidden="true">
 <svg viewBox="0 0 480 288" width="480" height="288">
 <!--
-  blocks      daily-accent 176×300 slab bled off the top (ai, the first product colour, as the spotlight) · kui-color-ink 288×120 band bled off the right (the base: ink on paper) · kui-color-ink-muted 64×120 capsule (the quieter ink, for relief; daily-accent-soft vanished on light paper at about 1.2:1) · kui-color-caution only inside the pattern, as the late state — about 32% of 960×288, on kui-color-paper
+  blocks      sample-product-accent 176×300 slab bled off the top (violet, the sample product colour, as the spotlight) · kui-color-ink 288×120 band bled off the right (the base: ink on paper) · kui-color-ink-muted 64×120 capsule (the quieter ink, for relief; an accent-soft vanishes on light paper, violet's at about 1.2:1) · kui-color-caution only inside the pattern, as the late state — about 32% of 960×288, on kui-color-paper
   arrangement one tall accent slab on the left and an ink band across the top right, the tint and the pattern side by side under the band; flush gutters of one step, all bottoms on one line a step above the edge
-  pattern     a literal motif, the status marks, from "shape is the type, fill is the state": twelve marks, the four shapes (circle, pill, diamond, square) in columns and three rows read as a day, done in filled ink, then late in caution and now in ai beside done and next, then next as ink outlines
+  pattern     a literal motif, the status marks, from "shape is the type, fill is the state": twelve marks, the four shapes (circle, pill, diamond, square) in columns and three rows read as a day, done in filled ink, then late in caution and now in the product colour beside done and next, then next as ink outlines
   scales      gutters and margins kui-spacing-kanso-lg (16); mark pitch kui-spacing-kanso-4xl (40); slab and band corners kui-radius-kanso-3xl (28); capsule rx kui-spacing-kanso-3xl (32, half its 64 side); mark pill rx kui-spacing-kanso-sm (8, half its 16 side); diamond and square corners kui-radius-kanso-xs (4)
 -->
-<rect class="ai card" x="16" y="-28" width="176" height="300" rx="28"/>
+<rect class="product card" x="16" y="-28" width="176" height="300" rx="28"/>
 <rect class="ink card" x="208" y="16" width="288" height="120" rx="28"/>
 <rect class="quiet capsule" x="208" y="152" width="64" height="120" rx="32"/>
 
@@ -46,7 +48,7 @@
 <rect class="ink m-corner" x="428" y="164" width="16" height="16" rx="4"/>
 
 <circle class="late" cx="316" cy="212" r="8"/>
-<rect class="ai m-pill" x="342" y="204" width="28" height="16" rx="8"/>
+<rect class="product m-pill" x="342" y="204" width="28" height="16" rx="8"/>
 <rect class="ink m-corner" x="388" y="204" width="16" height="16" rx="4" transform="rotate(45 396 212)"/>
 <rect class="next m-corner" x="428.75" y="204.75" width="14.5" height="14.5" rx="4"/>
 

@@ -237,9 +237,9 @@ export function SectionHeading({
   )
 }
 
-// Kanso's name and Daily's colour are written in Japanese, 簡素 and 藍. Each
-// run of Japanese is marked as such, so a reader's browser picks the
-// Japanese forms, from the Kanso Han face in styles/theme.css.
+// Kanso's name is written in Japanese, 簡素. Each run of Japanese is marked
+// as such, so a reader's browser picks the Japanese forms, from the Kanso Han
+// face in styles/theme.css.
 const JAPANESE = /([\u3040-\u30ff\u3400-\u9fff]+)/
 
 /** The text, each run of Japanese in it in a `lang="ja"` span. */

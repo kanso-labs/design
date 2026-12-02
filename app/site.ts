@@ -128,7 +128,7 @@ export const sections: Section[] = [
   },
   {
     description:
-      'Every token in light and dark, and in Daily, with its usage note, read from the tokens kanso-ui ships.',
+      'Every token in light and dark, and in a sample product colour, with its usage note, read from the tokens kanso-ui ships.',
     icon: 'tune',
     index: true,
     pages: [
