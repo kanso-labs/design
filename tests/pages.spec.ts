@@ -29,8 +29,11 @@ const kinds: Record<string, string> = {
   '/foundations': 'section',
   '/foundations/colour': 'guide',
   '/foundations/product-colours': 'product-colours',
-  '/implementation/kanso-ui': 'library',
+  '/foundations/motion': 'motion',
+  '/patterns/the-now': 'pattern',
+  '/resources/kanso-ui': 'library',
   '/privacy': 'privacy',
+  '/tokens': 'tokens',
   '/tokens/colour': 'tokens-colour',
   '/tokens/typography': 'tokens-typography',
 }
@@ -115,6 +118,23 @@ for (const path of paths) {
           'test-results',
           'pages',
           `${kinds[path]}-${info.project.name}.png`,
+        ),
+      })
+
+      // The same page in Daily's colours, as the product switch sets them.
+      await page.evaluate(() =>
+        localStorage.setItem(
+          'kanso-appearance',
+          JSON.stringify({ product: 'daily', scheme: 'system' }),
+        ),
+      )
+      await page.reload()
+      await page.screenshot({
+        fullPage: true,
+        path: join(
+          'test-results',
+          'pages',
+          `${kinds[path]}-${info.project.name}-daily.png`,
         ),
       })
     }
