@@ -208,9 +208,9 @@ Then set `BRAND_COMMIT`, carry over any change to `scripts/assets.mjs` into
 (`app/components/marks.tsx`) and the Brand pages' logos are drawn from the copy
 itself.
 
-**brand.kansolabs.org sends every address here.** The page's anchors, such as
-`/#colour`, reach `/brand#colour` and the overview sends each on to its page
-(`ANCHORS` in `app/brand.ts`); files keep their paths under `/brand`.
+**brand.kansolabs.org was removed, not redirected.** Its old addresses no longer
+answer, so nothing here forwards them: no link in the kanso-labs repositories
+points there any more.
 
 ## Tokens and themes
 
