@@ -171,6 +171,10 @@ export default function Guide({ loaderData }: Route.ComponentProps) {
       ? [paragraphs[0], paragraphs.slice(1).join('\n\n')]
       : [undefined, body]
   const demo = live(path, loaderData.live)
+  // The demo follows what the page says it is about, before its first
+  // section.
+  const first = rest!.search(/^## /m)
+  const [intro, sections] = first > 0 ? [rest!.slice(0, first), rest!.slice(first)] : ['', rest!]
 
   return (
     <Shell
@@ -184,13 +188,14 @@ export default function Guide({ loaderData }: Route.ComponentProps) {
     >
       <article className="article">
         <PageHeader eyebrow={section?.title} lede={lede} title={page.title} />
+        {intro.trim() ? <Prose>{intro}</Prose> : null}
         {demo ? (
           <section aria-labelledby="live" className="group live">
             <SectionHeading id="live">{demo.title}</SectionHeading>
             {demo.body}
           </section>
         ) : null}
-        <Prose>{rest!}</Prose>
+        <Prose>{sections}</Prose>
       </article>
     </Shell>
   )
