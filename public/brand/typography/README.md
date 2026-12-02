@@ -14,8 +14,9 @@ In text, the large serif roles are set lighter than the wordmark's 400, as
 kansolabs.org does, so a page's headlines never compete with the logo.
 
 **The wordmark is Roboto Serif 400**, at optical size 144, normal width and
-grade 0, with its letters spaced 1.55 cap heights apart by their centres and
-outlined in the logo files. Use those files rather than setting KANSO again: the
+grade 0, with KANSO's letters spaced 1.55 cap heights apart by their centres,
+and LABS under it at half the cap height, spaced to KANSO's width, both outlined
+in the logo files. Use those files rather than setting the name again: the
 spacing is part of the logo, and a live font would draw it differently.
 
 ## The files

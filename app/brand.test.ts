@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readFileSync, existsSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
 
@@ -62,4 +62,24 @@ test('the root icons are the brand’s own files', () => {
       root,
     )
   }
+})
+
+// The logo's files were named kanso-* until it took Labs in 2026-12. Each old
+// address still answers with the kanso-labs-* file that replaced it.
+test('every old logo name is a copy of the file that replaced it', () => {
+  let count = 0
+  for (const folder of ['png', 'svg']) {
+    const dir = join(pub, 'brand', 'logo', folder)
+    for (const name of readdirSync(dir)) {
+      if (!name.startsWith('kanso-labs-')) continue
+      const old = name.replace(/^kanso-labs-/, 'kanso-')
+      assert.deepEqual(
+        readFileSync(join(dir, old)),
+        readFileSync(join(dir, name)),
+        `${folder}/${old}`,
+      )
+      count++
+    }
+  }
+  assert.equal(count, 78)
 })

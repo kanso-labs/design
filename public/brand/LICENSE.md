@@ -6,7 +6,7 @@ This repository holds three kinds of material, each under its own terms.
 
 ## The brand assets
 
-The Kanso Labs name, the leaf mark, the KANSO wordmark, every lockup, icon and
+The Kanso Labs name, the leaf mark, the KANSO LABS wordmark, every lockup, icon and
 image made from them, and the guidelines (everything under `logo/`, `icons/`,
 `social/`, `guidelines/` and `source/`, and the brand page) are Kanso Labs' own.
 They are not open source, and no licence to them is granted except this one:

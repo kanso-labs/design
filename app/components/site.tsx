@@ -182,8 +182,20 @@ export function SiteHeader({
           className="site-header__home"
           href="/"
         >
+          {/* The site's signature: the leaf, "Kanso" in words and "Design
+              system by Kanso Labs" under it. The descriptor is part of it,
+              since the leaf beside "Kanso" alone would read as the Kanso Labs
+              logo with Labs taken off; phones may drop it, as "Kanso" stays
+              in words. kanso-labs/brand's guidelines, under Names, set this
+              out, and it is used nowhere else. */}
           <Leaf />
-          <span className="site-header__name">Kanso</span>
+          <span className="site-header__signature">
+            <span className="site-header__name">Kanso</span>
+            <span className="site-header__descriptor">
+              <span className="visually-hidden">, </span>
+              Design system by Kanso Labs
+            </span>
+          </span>
           <span className="visually-hidden">, home</span>
         </a>
         <nav aria-label="Sections" className="site-nav">
@@ -259,7 +271,7 @@ export function SiteFooter() {
           <Stack gap="xxs">
             <Text variant="titleMedium">Kanso</Text>
             <Text tone="muted" variant="bodyMedium">
-              Kanso Labs&rsquo; design language
+              Design system by Kanso Labs
             </Text>
           </Stack>
         </Stack>

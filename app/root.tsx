@@ -32,7 +32,7 @@ export const links: Route.LinksFunction = () => [
 export const meta: Route.MetaFunction = () =>
   pageMeta({
     description:
-      "Kanso is Kanso Labs' design language: ink on paper, one colour per product, and nothing on a screen that does not carry meaning.",
+      "Kanso is Kanso Labs' design system: ink on paper, one colour per product, and nothing on a screen that does not carry meaning.",
     path: '',
   })
 

@@ -91,7 +91,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             tone="muted"
             variant="labelLarge"
           >
-            Kanso Labs&rsquo; design language
+            Design system by Kanso Labs
           </Text>
           <h1 className="hero__title" id="home-title">
             Kanso
