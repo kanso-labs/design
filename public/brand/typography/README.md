@@ -20,10 +20,11 @@ spacing is part of the logo, and a live font would draw it differently.
 
 ## The files
 
-`fonts/` holds each face's Latin variable WOFF2, the files brand.kansolabs.org
-loads, copied unmodified from Fontsource 5.3.0 (`@fontsource-variable/*`), with
-each face's `OFL.txt`. For desktop use, install the full families from Google
-Fonts: [Roboto Serif](https://fonts.google.com/specimen/Roboto+Serif),
+`fonts/` holds each face's Latin variable WOFF2, the files
+design.kansolabs.org/brand loads for its specimens, copied unmodified from
+Fontsource 5.3.0 (`@fontsource-variable/*`), with each face's `OFL.txt`. For
+desktop use, install the full families from Google Fonts:
+[Roboto Serif](https://fonts.google.com/specimen/Roboto+Serif),
 [Roboto Flex](https://fonts.google.com/specimen/Roboto+Flex),
 [Roboto Mono](https://fonts.google.com/specimen/Roboto+Mono).
 

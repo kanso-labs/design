@@ -23,7 +23,7 @@ import {
 } from '../brand'
 import { contrast, type Swatch, swatches } from '../brand.server'
 import type { Route } from './+types/brand'
-import { DailyMark, Logo } from '../components/brand'
+import { Logo } from '../components/brand'
 import { PageHeader, Shell } from '../components/page'
 import type { Heading } from '../markdown'
 import { pageMeta } from '../meta'
@@ -709,16 +709,13 @@ function ProductsPage() {
     <div className="brand-grid brand-grid--two">
       <Card variant="outlined">
         <Stack gap="lg">
-          <Stack align="center" direction="row" gap="md">
-            <DailyMark />
-            <Text id="daily" render={<h2 />} variant="headlineSmall">
-              Daily
-            </Text>
-          </Stack>
+          <Text id="own-identity" render={<h2 />} variant="headlineSmall">
+            A product with its own identity
+          </Text>
           <Text block tone="muted" variant="bodyLarge">
-            Daily has an identity of its own: a solid d on an iris squircle and
-            its iris palette, shipped from kanso-labs/daily. It never takes the
-            leaf, and the leaf never takes its iris.
+            Its mark, palette and app icon are set and shipped from the
+            product’s own repository. It never takes the leaf, and the leaf
+            never takes its colours.
           </Text>
           <Text block tone="muted" variant="bodyLarge">
             Kanso Labs signs it as the developer: the store developer name and

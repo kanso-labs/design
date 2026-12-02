@@ -1,8 +1,8 @@
 # Guidelines
 
-How to use the Kanso Labs logo. The brand page,
-[brand.kansolabs.org](https://brand.kansolabs.org/), shows every rule here with
-the files beside it.
+How to use the Kanso Labs logo. The brand pages,
+[design.kansolabs.org/brand](https://design.kansolabs.org/brand), show every
+rule here with the files beside it.
 
 ## The logo
 
@@ -64,12 +64,11 @@ Kanso Labs is the maker. A product keeps its own name, and its own mark and
 colours if it has them; the Kanso Labs logo appears beside a product only to
 sign it, never inside its mark.
 
-**Daily** has an identity of its own: a solid d on an iris squircle, the iris
-palette and its own app icon, set in Daily's design canvas and shipped from
-[kanso-labs/daily](https://github.com/kanso-labs/daily). It never takes the
-leaf, and the leaf never takes the iris. Kanso Labs signs it as its developer:
-the Google Play and App Store developer name and icon, and "by Kanso Labs" in an
-About screen or a site footer, in Roboto Flex, in ink or muted grey.
+**A product with an identity of its own** keeps it: its mark, palette and app
+icon are set and shipped from the product's own repository. It never takes the
+leaf, and the leaf never takes its colours. Kanso Labs signs it as its
+developer: the Google Play and App Store developer name and icon, and "by Kanso
+Labs" in an About screen or a site footer, in Roboto Flex, in ink or muted grey.
 
 **Kanso UI**, react-native-kanso-ui and the organization's other libraries and
 tools are part of Kanso Labs rather than products with marks of their own. They
@@ -77,5 +76,5 @@ are named in words, "Kanso UI", beside the Kanso Labs mark or logo on their
 Storybooks, docs and package pages. Their default theme is kanso-ui's own
 palette; a library's demo colours are not Kanso Labs colours.
 
-A new product that needs a mark of its own gets one drawn for it, like Daily's,
-not a variation of the leaf.
+A new product that needs a mark of its own gets one drawn for it, not a
+variation of the leaf.

@@ -172,6 +172,15 @@ brand's `main` has them, the three icons brand published at its root, and
 `kanso-labs-brand.zip` as brand's build wrote it. `public/brand/` is exempt from
 oxfmt, as `content/` is.
 
+**Three of those files are a step ahead of brand's `main`**:
+`guidelines/README.md`, `typography/README.md` and `kanso-labs-brand.zip` are
+what brand's build writes with the move's patch applied to `3589e06`. The patch
+points the two READMEs here, and it takes Daily out of the guidelines: nothing
+of a product's own lives on this site, so the Products page speaks of a product
+with its own identity, never of one by name. Until that patch merges in
+kanso-labs/brand, a recopy from its `main` undoes this, so recopy those three
+from a build with the patch applied.
+
 **The words and the manifest are brand's too**, in `app/brand.ts`: the forms,
 versions and images of its `scripts/assets.mjs`, and the words of its page, its
 `app/routes/home.tsx` and `app/brand.ts`, at the commit `BRAND_COMMIT` names.
