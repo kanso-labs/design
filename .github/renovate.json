@@ -1,0 +1,53 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "local>kanso-labs/.github:renovate-config is the organization's shared preset, listed last because a later preset wins a conflict with an earlier one. config:best-practices is not extended, because its helpers:pinGitHubActionDigests contradicts the convention that actions are pinned to exact release tags, and neither is security:minimumReleaseAgeNpm, because no kanso-labs repository waits out a release age.",
+  "customManagers": [
+    {
+      "customType": "regex",
+      "datasourceTemplate": "npm",
+      "depNameTemplate": "@kanso-labs/react-native-kanso-ui",
+      "description": "The site reads react-native-kanso-ui's declarations from its npm tarball at this version rather than installing it, which would install React Native and its Expo peers (see app/declarations.server.ts).",
+      "managerFilePatterns": ["/^app/declarations\\.server\\.ts$/"],
+      "matchStrings": [
+        "export const REACT_NATIVE_KANSO_UI = '(?<currentValue>[^']+)'"
+      ]
+    }
+  ],
+  "extends": ["config:recommended", "local>kanso-labs/.github:renovate-config"],
+  "lockFileMaintenance": {
+    "enabled": true
+  },
+  "packageRules": [
+    {
+      "groupName": "commitlint",
+      "matchPackageNames": ["@commitlint/**"]
+    },
+    {
+      "groupName": "fontsource",
+      "matchPackageNames": ["@fontsource-variable/**"]
+    },
+    {
+      "description": "kanso-ui and react-native-kanso-ui release together from the same kanso-ui-core, and the site documents them side by side.",
+      "groupName": "kanso-ui",
+      "matchPackageNames": [
+        "@kanso-labs/kanso-ui",
+        "@kanso-labs/react-native-kanso-ui"
+      ]
+    },
+    {
+      "description": "react and react-dom release together and must match, and their types follow them.",
+      "groupName": "react",
+      "matchPackageNames": [
+        "@types/react",
+        "@types/react-dom",
+        "react",
+        "react-dom"
+      ]
+    },
+    {
+      "description": "react-router and its build tooling release together at one version, and a mismatched pair fails the build.",
+      "groupName": "react-router",
+      "matchPackageNames": ["@react-router/**", "react-router"]
+    }
+  ]
+}
