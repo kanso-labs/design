@@ -64,7 +64,9 @@ export function Preview({
   const fit = useCallback(() => {
     const document = frame.current?.contentDocument
     if (document?.body) {
-      frame.current!.style.blockSize = `${document.documentElement.scrollHeight}px`
+      // The body's, not the document's: the document is never shorter than
+      // the frame, so a frame measured by it could grow but never shrink.
+      frame.current!.style.blockSize = `${Math.ceil(document.body.scrollHeight)}px`
     }
   }, [])
 

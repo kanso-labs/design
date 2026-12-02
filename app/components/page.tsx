@@ -74,7 +74,14 @@ function Crumbs({
           },
         ]
       : []),
-    ...(component ? [{ href: undefined, title: component.group }] : []),
+    ...(component
+      ? [
+          {
+            href: `${href('components')}#${component.group.toLowerCase()}`,
+            title: component.group,
+          },
+        ]
+      : []),
     ...(page
       ? [
           {
@@ -93,8 +100,12 @@ function Crumbs({
     <div className="crumbs" data-pagefind-ignore>
       <Breadcrumbs aria-label="Breadcrumbs">
         {steps.map((step, index) => (
+          // React Aria builds the trail as a collection, keyed by id: an
+          // item without one is drawn again over the first when the page
+          // hydrates.
           <Breadcrumbs.Item
             href={index === steps.length - 1 ? undefined : step.href}
+            id={`${index}-${step.title}`}
             key={`${index}-${step.title}`}
           >
             {step.title}

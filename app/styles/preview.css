@@ -12,7 +12,10 @@
   color-scheme: light dark;
 }
 
-.k-icon {
+/* bundle.css, which the frame loads after this file, names the face
+ * 'Material Symbols Rounded', which only Google Fonts serves; `html` puts
+ * this rule ahead of it. */
+html .k-icon {
   font-family: 'Material Symbols Rounded Variable', 'Material Symbols Rounded';
 }
 
