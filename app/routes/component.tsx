@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
 import { Card, Code, Stack, Tabs, Text } from '@kanso-labs/kanso-ui'
+import { useEffect, useRef } from 'react'
 
 import { componentBySlug } from '../catalogue'
 import bundleCss from '../../kanso/bundle.css?raw'
@@ -170,8 +171,27 @@ export const meta: Route.MetaFunction = ({ loaderData }) => {
 type Data = Route.ComponentProps['loaderData']
 
 function TabBar({ current, slug }: { current: string; slug: string }) {
+  const bar = useRef<HTMLElement>(null)
+
+  // On a phone the row scrolls, and a tab at its end would open out of
+  // sight. The row alone is scrolled, so the page stays where it is.
+  useEffect(() => {
+    const row = bar.current
+    const link = row?.querySelector<HTMLElement>('[aria-current]')
+    if (!row || !link) return
+    const box = row.getBoundingClientRect()
+    const tab = link.getBoundingClientRect()
+    if (tab.right > box.right) row.scrollLeft += tab.right - box.right
+    else if (tab.left < box.left) row.scrollLeft -= box.left - tab.left
+  }, [current])
+
   return (
-    <nav aria-label="Component pages" className="tab-bar" data-pagefind-ignore>
+    <nav
+      aria-label="Component pages"
+      className="tab-bar"
+      data-pagefind-ignore
+      ref={bar}
+    >
       <ul>
         {TABS.map((tab) => (
           <li key={tab.path}>
@@ -328,7 +348,7 @@ function Specs({ data }: { data: NonNullable<Data['specs']> }) {
             kanso-ui gives it in light.
           </Text>
           <div
-            aria-label="Measurements"
+            aria-label="Measurements, table"
             className="prose__table"
             role="region"
             tabIndex={0}
@@ -366,7 +386,7 @@ function Specs({ data }: { data: NonNullable<Data['specs']> }) {
       ) : null}
       <Group id="tokens" title="Tokens used">
         <div
-          aria-label="Tokens used"
+          aria-label="Tokens used, table"
           className="prose__table"
           role="region"
           tabIndex={0}
@@ -443,6 +463,9 @@ function Inline({ children }: { children: string }) {
 // still accepts the larger sizes, so the tables say so.
 const DEPRECATED: Record<string, Record<string, string>> = {
   Button: {
+    size: 'Kanso stops at `lg`, 56px: `xl` (96px) and `xxl` (136px) are deprecated in Kanso, though kanso-ui still accepts them.',
+  },
+  ButtonGroup: {
     size: 'Kanso stops at `lg`, 56px: `xl` (96px) and `xxl` (136px) are deprecated in Kanso, though kanso-ui still accepts them.',
   },
   Fab: {
@@ -623,7 +646,12 @@ function CodeTab({
       ) : (
         <Group id="platforms" title="Web and native">
           <Text block variant="bodyLarge">
-            Neither kanso-ui nor react-native-kanso-ui has this component yet.
+            Neither kanso-ui nor react-native-kanso-ui has this component yet.{' '}
+            {component.meanwhile ? (
+              <>
+                <Inline>{component.meanwhile}</Inline>{' '}
+              </>
+            ) : null}
             The design&rsquo;s classes below are how its preview is drawn.
           </Text>
         </Group>

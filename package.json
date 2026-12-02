@@ -10,7 +10,7 @@
     "url": "git+https://github.com/kanso-labs/design.git"
   },
   "scripts": {
-    "build": "react-router build && pagefind --site build/client --glob '**/index.html' && node scripts/site.ts",
+    "build": "react-router build && pagefind --site build/client --glob '**/index.html' && node scripts/site.ts && node scripts/symbols.ts",
     "dev": "react-router dev",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
@@ -44,9 +44,11 @@
     "@types/node": "26.6.11",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "harfbuzzjs": "1.6.4",
     "oxfmt": "0.81.0",
     "pagefind": "1.6.0",
     "typescript": "7.0.2",
-    "vite": "8.4.1"
+    "vite": "8.4.1",
+    "wawoff2": "2.0.1"
   }
 }

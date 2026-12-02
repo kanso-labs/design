@@ -1,12 +1,14 @@
 /* What a component's preview frame loads beside the design system's own
  * bundle.css: the faces, self-hosted as the site's are, and the icon face
- * under the name Fontsource gives it. The Kanso names the bundle reads, such
+ * under the name Fontsource gives it. The icon face has the fill axis beside
+ * the weight, since bundle.css draws a selected icon filled (k-icon--fill);
+ * it is the site's own file, cut down at build time (scripts/symbols.ts). The Kanso names the bundle reads, such
  * as --paper and --space-lg, are declared in the frame from kanso-ui's tokens
  * by components/preview.tsx, so the preview follows the base too. */
 @import '@fontsource-variable/roboto-flex/opsz.css';
 @import '@fontsource-variable/roboto-serif/opsz.css';
 @import '@fontsource-variable/roboto-mono/index.css';
-@import '@fontsource-variable/material-symbols-rounded/wght.css';
+@import '@fontsource-variable/material-symbols-rounded/fill.css';
 
 :root {
   color-scheme: light dark;

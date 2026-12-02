@@ -11,9 +11,14 @@
  * 1200px the page's contents beside it. The sections join the header from
  * 1024px, where they fit. */
 
+/* The sticky header is 64px and its 1px rule: an anchor, or a link the
+ * keyboard reaches, lands clear of it (WCAG 2.4.11). */
 html {
+  --site-header-block-size: 65px;
   scroll-behavior: smooth;
-  scroll-padding-block-start: var(--kui-spacing-kanso-xl);
+  scroll-padding-block-start: calc(
+    var(--site-header-block-size) + var(--kui-spacing-kanso-xl)
+  );
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -120,7 +125,7 @@ code {
   gap: var(--kui-spacing-kanso-sm);
   margin-inline: auto;
   max-inline-size: 1440px;
-  min-block-size: 64px;
+  min-block-size: calc(var(--site-header-block-size) - 1px);
   padding-inline: var(--kui-spacing-kanso-lg);
 }
 
@@ -199,6 +204,18 @@ code {
   display: flex;
   gap: var(--kui-spacing-kanso-2xs);
   margin-inline-start: auto;
+}
+
+.site-header__github {
+  display: contents;
+}
+
+/* At 320px, WCAG's reflow width, the menu, the name and three tools are
+ * wider than the window; the GitHub link goes, and stays in the footer. */
+@media (max-width: 359px) {
+  .site-header__github {
+    display: none;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -494,7 +511,6 @@ code {
 
 .hero__art {
   --hero-ai: var(--kui-color-accent);
-  aspect-ratio: 480 / 288;
   inline-size: 100%;
 }
 
@@ -733,11 +749,6 @@ code {
   max-inline-size: 420px;
 }
 
-.example__rail {
-  block-size: 420px;
-  display: flex;
-}
-
 .example__panel {
   padding-block: var(--kui-spacing-kanso-lg);
 }
@@ -954,11 +965,20 @@ code {
   font-weight: 600;
 }
 
-/* A component's tabs, each a page of its own. */
+/* A component's tabs, each a page of its own. On a phone the row is wider
+ * than the window: it scrolls sideways without a scrollbar, the next tab cut
+ * at the edge to show there is more, and the current one is scrolled into
+ * view (TabBar in routes/component.tsx). Each tab is a link, so the keyboard
+ * reaches every one, and the browser scrolls it into view on focus. */
 .tab-bar {
   border-block-end: 1px solid var(--kui-color-divider);
   margin-block-end: calc(-1 * var(--kui-spacing-kanso-lg));
   overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tab-bar::-webkit-scrollbar {
+  display: none;
 }
 
 .tab-bar ul {
@@ -999,6 +1019,16 @@ code {
   inset-block-end: 0;
   inset-inline: var(--kui-spacing-kanso-lg);
   position: absolute;
+}
+
+@media (max-width: 599px) {
+  .tab-bar__link {
+    padding-inline: var(--kui-spacing-kanso-md);
+  }
+
+  .tab-bar__link[aria-current]::after {
+    inset-inline: var(--kui-spacing-kanso-md);
+  }
 }
 
 /* Do and don't ------------------------------------------------------------ */
@@ -1456,12 +1486,37 @@ code {
 }
 
 .token-table__name {
-  align-items: center;
-  display: inline-flex;
+  align-items: start;
+  display: flex;
   gap: var(--kui-spacing-kanso-2xs);
+  min-inline-size: 15rem;
+}
+
+/* The prose lets inline code break anywhere, which in a table also lets the
+ * layout squeeze a column to a few characters. Here a token's name breaks
+ * only after a hyphen, in a column wide enough that most take one line, and
+ * a value only at a space, so a hex is never split. A table too wide for the
+ * window scrolls in its own box. */
+.article .token-table th code,
+.article .token-table td code,
+.article .token-table .spec-value,
+.article .role-table code {
+  overflow-wrap: normal;
+}
+
+.article .token-table__name code {
+  white-space: normal;
+}
+
+.article .role-table tbody th code {
   white-space: nowrap;
 }
 
+/* The props table's fourth column is its description; here it is Daily. */
+.token-table td:nth-child(4) {
+  min-inline-size: 0;
+}
+
 .token-table td:last-child {
-  min-inline-size: 260px;
+  min-inline-size: 220px;
 }

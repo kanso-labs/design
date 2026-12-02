@@ -214,7 +214,7 @@ export function PageHeader({
           tone="muted"
           variant="bodyLarge"
         >
-          {lede}
+          {typeof lede === 'string' ? withJapanese(lede) : lede}
         </Text>
       ) : null}
       {children}
@@ -237,6 +237,108 @@ export function SectionHeading({
   )
 }
 
+// Kanso's name and Daily's colour are written in Japanese, 簡素 and 藍. Each
+// run of Japanese is marked as such, so a reader's browser picks the
+// Japanese forms, from the Kanso Han face in styles/theme.css.
+const JAPANESE = /([\u3040-\u30ff\u3400-\u9fff]+)/
+
+/** The text, each run of Japanese in it in a `lang="ja"` span. */
+export function withJapanese(text: string): ReactNode {
+  const parts = text.split(JAPANESE)
+  return parts.length === 1
+    ? text
+    : parts.map((part, index) =>
+        index % 2 ? (
+          <span key={index} lang="ja">
+            {part}
+          </span>
+        ) : (
+          part
+        ),
+      )
+}
+
+type Node = {
+  children?: Node[]
+  properties?: Record<string, unknown>
+  tagName?: string
+  type: string
+  value?: string
+}
+
+const textOf = (node: Node): string =>
+  node.type === 'text'
+    ? (node.value ?? '')
+    : (node.children ?? []).map(textOf).join('')
+
+/** The same, in Markdown's tree, for the words copied from the design system. */
+function rehypeJapanese() {
+  return (tree: Node) => {
+    const walk = (node: Node) => {
+      if (!node.children || node.tagName === 'code' || node.tagName === 'pre') {
+        return
+      }
+      node.children = node.children.flatMap((child): Node[] => {
+        if (child.type !== 'text' || !JAPANESE.test(child.value ?? '')) {
+          walk(child)
+          return [child]
+        }
+        return child
+          .value!.split(JAPANESE)
+          .filter(Boolean)
+          .map((part) =>
+            JAPANESE.test(part)
+              ? {
+                  children: [{ type: 'text', value: part }],
+                  properties: { lang: 'ja' },
+                  tagName: 'span',
+                  type: 'element',
+                }
+              : { type: 'text', value: part },
+          )
+      })
+    }
+    walk(tree)
+  }
+}
+
+/**
+ * Names each table and code block after the heading it sits under, so the
+ * regions they scroll in are told apart: "Spacing, table", not "Table" three
+ * times over. A second one under the same heading is numbered.
+ */
+function rehypeRegionNames() {
+  return (tree: Node) => {
+    let heading = ''
+    const seen = new Map<string, number>()
+    const walk = (node: Node) => {
+      if (node.tagName && /^h[1-6]$/.test(node.tagName)) {
+        heading = textOf(node).trim()
+      } else if (node.tagName === 'table' || node.tagName === 'pre') {
+        const kind = node.tagName === 'table' ? 'table' : 'code'
+        const base = heading
+          ? `${heading}, ${kind}`
+          : kind === 'table'
+            ? 'Table'
+            : 'Code'
+        const count = (seen.get(base) ?? 0) + 1
+        seen.set(base, count)
+        node.properties = {
+          ...node.properties,
+          dataRegion: count > 1 ? `${base} ${count}` : base,
+        }
+        return
+      }
+      node.children?.forEach(walk)
+    }
+    walk(tree)
+  }
+}
+
+type Named = { node?: { properties?: Record<string, unknown> } }
+const regionOf = (props: Named, fallback: string) =>
+  String(props.node?.properties?.dataRegion ?? fallback)
+
 // Each Markdown element drawn as the kanso-ui component that plays its part, as
 // kansolabs.org draws its guidelines, so the design system's words read in its
 // own type and colour.
@@ -253,8 +355,13 @@ const components: Components = {
       <Code>{children}</Code>
     ),
   // A code block scrolls in its own box, so a long line never widens the page.
-  pre: ({ children }) => (
-    <pre aria-label="Code" className="snippet" role="region" tabIndex={0}>
+  pre: ({ children, ...props }) => (
+    <pre
+      aria-label={regionOf(props, 'Code')}
+      className="snippet"
+      role="region"
+      tabIndex={0}
+    >
       {children}
     </pre>
   ),
@@ -275,8 +382,13 @@ const components: Components = {
     </Text>
   ),
   // A wide table scrolls in its own box, which the keyboard can reach.
-  table: ({ children }) => (
-    <div aria-label="Table" className="prose__table" role="region" tabIndex={0}>
+  table: ({ children, ...props }) => (
+    <div
+      aria-label={regionOf(props, 'Table')}
+      className="prose__table"
+      role="region"
+      tabIndex={0}
+    >
       <table>{children}</table>
     </div>
   ),
@@ -287,7 +399,7 @@ export function Prose({ children }: { children: string }) {
     <div className="prose">
       <Markdown
         components={components}
-        rehypePlugins={[rehypeSlug]}
+        rehypePlugins={[rehypeSlug, rehypeRegionNames, rehypeJapanese]}
         remarkPlugins={[remarkGfm]}
       >
         {children}

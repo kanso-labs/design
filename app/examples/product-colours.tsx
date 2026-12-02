@@ -14,7 +14,7 @@ import {
 // kanso-ui-core's `.kui-theme-daily` class from that stylesheet, on a
 // ThemeScope so its overrides reach the components inside. Both follow the
 // reader's scheme, as the class does.
-function Sample({ title }: { title: string }) {
+function Sample({ title }: { title: React.ReactNode }) {
   return (
     <Card className="product-sample" variant="outlined">
       <Stack gap="md">
@@ -38,11 +38,18 @@ function Sample({ title }: { title: string }) {
 
 export function ProductColours() {
   return (
-    <section aria-label="The base and Daily, live" className="product-colours">
+    // Its Foundations group is a section of that name already.
+    <div className="product-colours">
       <Sample title="The base: ink" />
       <ThemeScope className="kui-theme-daily">
-        <Sample title="Daily: ai (藍)" />
+        <Sample
+          title={
+            <>
+              Daily: ai (<span lang="ja">藍</span>)
+            </>
+          }
+        />
       </ThemeScope>
-    </section>
+    </div>
   )
 }

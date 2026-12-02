@@ -6,9 +6,10 @@
     ".react-router",
     "LICENSE.md",
     "build",
-    // Copies, kept byte for byte as their sources have them, so a recopy
-    // shows only what changed there: the design system's pages and previews
-    // in content/, and its stylesheet in kanso/ (see AGENTS.md, Content).
+    // Copies, kept as their sources have them but for the few adaptations
+    // AGENTS.md lists under Content, so a recopy shows only what changed
+    // there: the design system's pages and previews in content/, and its
+    // stylesheet in kanso/.
     "content",
     "kanso",
     "playwright-report",
