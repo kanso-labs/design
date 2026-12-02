@@ -15,8 +15,8 @@ test('every path is unique', () => {
   assert.equal(new Set(paths).size, paths.length)
 })
 
-// public/ is served as it is, kanso-labs/brand's files under public/brand/
-// among it. A page is published at <path>.html and <path>/index.html, so
+// public/ is served as it is, the brand's files under public/brand/ among
+// it. A page is published at <path>.html and <path>/index.html, so
 // neither may be a file there, and the page may not be a file itself: a
 // folder of the same name, such as brand/logo/ beside the Logo page, is
 // fine.

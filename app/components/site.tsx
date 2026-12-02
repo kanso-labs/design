@@ -186,7 +186,7 @@ export function SiteHeader({
               system by Kanso Labs" under it. The descriptor is part of it,
               since the leaf beside "Kanso" alone would read as the Kanso Labs
               logo with Labs taken off; phones may drop it, as "Kanso" stays
-              in words. kanso-labs/brand's guidelines, under Names, set this
+              in words. The brand's guidelines, under Names, set this
               out, and it is used nowhere else. */}
           <Leaf />
           <span className="site-header__signature">

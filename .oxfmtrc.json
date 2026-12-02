@@ -12,7 +12,8 @@
     // stylesheet in kanso/.
     "content",
     "kanso",
-    // kanso-labs/brand's files, copied unmodified: see app/brand.ts.
+    // The brand's files: the built ones are written by brand/scripts/, the
+    // rest are kept as they are, as the Downloads page offers them.
     "public/brand",
     "playwright-report",
     "test-results"

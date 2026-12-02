@@ -10,7 +10,7 @@ import {
 import type { ReactNode } from 'react'
 
 import {
-  BRAND_REPOSITORY,
+  BRAND_SOURCES,
   description,
   file,
   forms,
@@ -30,10 +30,9 @@ import { href, sectionOf } from '../site'
 
 import '../styles/brand.css'
 
-// The Brand section: the Kanso Labs brand, as kanso-labs/brand states it, one
-// page for each section of brand.kansolabs.org's one page. The words are the
-// brand's, copied from its page; see app/brand.ts. Every file is served from
-// public/brand/, at the path it had there.
+// The Brand section: the Kanso Labs brand, one page for each section of the
+// page brand.kansolabs.org was until 2026-12, in its words. Every file is
+// served from public/brand/, at /brand/<its path>; see app/brand.ts.
 
 /** Each page's heading and the lede under it, the brand's own. */
 const pages: Record<string, { lede: ReactNode; title: string }> = {
@@ -828,7 +827,7 @@ function Overview() {
             <DownloadButton href={ZIP} variant="filled">
               Download everything
             </DownloadButton>
-            <Button href={BRAND_REPOSITORY} variant="outlined">
+            <Button href={BRAND_SOURCES} variant="outlined">
               View on GitHub
             </Button>
           </Stack>

@@ -10,6 +10,10 @@
     "url": "git+https://github.com/kanso-labs/design.git"
   },
   "scripts": {
+    "brand": "npm run brand:compose && npm run brand:render && npm run brand:build",
+    "brand:build": "node brand/scripts/build.mjs",
+    "brand:compose": "node brand/scripts/compose.mjs",
+    "brand:render": "node brand/scripts/render.mjs",
     "build": "react-router build && pagefind --site build/client --glob '**/index.html' && node scripts/site.ts && node scripts/symbols.ts",
     "dev": "react-router dev",
     "format": "oxfmt",
@@ -41,9 +45,11 @@
     "@commitlint/config-conventional": "21.3.0",
     "@playwright/test": "1.65.2",
     "@react-router/dev": "8.5.3",
+    "@resvg/resvg-js": "2.6.2",
     "@types/node": "26.6.11",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "fflate": "0.8.3",
     "harfbuzzjs": "1.6.4",
     "oxfmt": "0.81.0",
     "pagefind": "1.6.0",

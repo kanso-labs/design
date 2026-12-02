@@ -5,7 +5,7 @@ import stacked from '../../public/brand/logo/svg/kanso-labs-stacked.svg?raw'
 // The logo drawn inline from its SVG master, in currentColor, so it takes the
 // text colour of wherever it sits: ink on paper, light on night, in either
 // scheme. The downloads are the files themselves; this is only the page's own
-// use of them. As kanso-labs/brand's app/components/logo.tsx draws it.
+// use of them, as brand.kansolabs.org's page drew it.
 const masters = { horizontal, mark, stacked }
 
 export function inline(svg: string) {
