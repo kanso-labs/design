@@ -1,0 +1,250 @@
+# AGENTS.md
+
+Guidance for coding agents working in this repository.
+
+## What this is
+
+The documentation site of Kanso, Kanso Labs' design language, at
+[design.kansolabs.org](https://design.kansolabs.org/): its principles,
+foundations, tokens, components and patterns, and the libraries that carry it
+into code, in the manner of Material Design's, Spectrum's and Fluent's sites.
+
+It is a [React Router](https://reactrouter.com/) app with no server. Every page,
+the not-found page among them, is prerendered to HTML at build time, and the
+script only hydrates it. Its components are
+[kanso-ui](https://github.com/kanso-labs/kanso-ui)'s, which ship Kanso's tokens
+as their base, so the site is drawn in the system it documents.
+
+| Path                            | What it is                                                                    |
+| ------------------------------- | ----------------------------------------------------------------------------- |
+| `app/site.ts`                   | The site map: every section and page, in navigation order                     |
+| `app/catalogue.ts`              | The components, their groups and the kanso-ui component each maps to          |
+| `app/routes.ts`                 | The routes, generated from the site map                                       |
+| `app/routes/home.tsx`           | The landing page                                                              |
+| `app/routes/guide.tsx`          | A guide page from `content/guide`, with its Foundations demo                  |
+| `app/routes/component.tsx`      | A component's five tabs: Overview, Usage, Specs, Accessibility and Code       |
+| `app/routes/components.tsx`     | The components index, a card per component with its thumbnail                 |
+| `app/routes/tokens-browser.tsx` | Every token, to search, filter and copy                                       |
+| `app/routes/tokens.tsx`         | A token family's page                                                         |
+| `app/routes/library.tsx`        | The pages on kanso-ui, react-native-kanso-ui and kanso-ui-core                |
+| `app/foundations.tsx`           | The Foundations pages' live demos                                             |
+| `app/examples/`                 | The live kanso-ui example of each component                                   |
+| `app/tokens.ts`                 | Reads kanso-ui's `tokens.css`; contrast as WCAG 2 measures it                 |
+| `app/schemes.ts`                | Rewrites those tokens so the theme switch can pin them                        |
+| `app/appearance.ts`             | The reader's scheme and product, on `<html>` and in localStorage              |
+| `app/declarations.ts`           | Reads a component's props out of a library's `.d.ts`                          |
+| `app/component-docs.ts`         | Splits a component's page into tabs; its measurements from `kanso/bundle.css` |
+| `content/`                      | The design system's words, copied from its sources (see below)                |
+| `kanso/bundle.css`              | The Kanso design system's `k-` classes, which draw the design previews        |
+| `scripts/site.ts`               | After the build: `<path>.html` copies, `sitemap.xml` and `robots.txt`         |
+| `tests/pages.spec.ts`           | Every page at 400px and 1280px, light and dark, with axe                      |
+
+## Commands
+
+Install with the Node version in `.tool-versions`. If `node --version` disagrees
+with it, prefix the command:
+
+```shell
+mise exec node@"$(awk '/^nodejs/{print $2}' .tool-versions)" -- npm install
+```
+
+| Task        | Command              | Notes                                                                  |
+| ----------- | -------------------- | ---------------------------------------------------------------------- |
+| Dev server  | `npm run dev`        | http://localhost:5173; search has titles only, without Pagefind        |
+| Build       | `npm run build`      | Prerenders every page, writes the search index, then `scripts/site.ts` |
+| Preview     | `npm run preview`    | Serves `build/client`, as Pages will                                   |
+| Unit tests  | `npm test`           | `node --test`, which runs the `.ts` files as they are                  |
+| Page checks | `npm run test:pages` | Playwright and axe over the built site; build first                    |
+| Typecheck   | `npm run typecheck`  | Generates React Router's route types, then runs `tsc`                  |
+| Format      | `npm run format`     | oxfmt; `npm run format:check` is the check                             |
+| Lint        | `npm run lint`       | The formatting check and the typecheck, which is what CI runs          |
+
+## Conventions
+
+### Shared with the other kanso-labs repositories
+
+The canonical text is
+[`CONVENTIONS.md`](https://github.com/kanso-labs/.github/blob/main/CONVENTIONS.md)
+in `kanso-labs/.github`; this is a copy, kept in step by hand. Change that file
+first, then every copy.
+
+- **Keys in JSON and YAML are ordered by name.** Files whose order carries
+  meaning are exempt: workflows, where step order is execution order;
+  changelogs, which are chronological; and `package.json`, where the npm
+  ecosystem expects `name` and `version` first.
+- **A workflow's filename is the kebab-case of its `name:` field.** Reusable
+  workflows, meaning those triggered only by `workflow_call`, take a leading
+  underscore.
+- **Job names and step names are imperative verb phrases.** Job ids, step ids,
+  and matrix keys are exempt.
+- **Actions are pinned to exact release tags**, `actions/checkout@v7.0.1`, never
+  `@main` and never a tag the publisher moves — `@v7` and `@v7.0` both move.
+  Renovate opens the bump pull requests, and it has nothing to open when the pin
+  never changes: `frenck/action-app-linter@v2.21` sat still through a repository
+  rename and a release that fixed something a consumer was working around,
+  because the tag it named was moved onto both.
+- **Dependency versions are pinned exactly.** Every `dependencies`,
+  `devDependencies`, and `optionalDependencies` entry is a bare version,
+  `1.2.3`, never `^1.2.3`, `~1.2.3`, `>=1.2.3`, `*`, `1.x`, or an `||` union.
+  Renovate opens those bumps too. `peerDependencies` are the deliberate
+  exception: they state what the consumer's own installed copy must satisfy, so
+  ranges are correct there and stay.
+- **`.tool-versions` pins a fully-specified version on every line**,
+  `nodejs <major>.<minor>.<patch>`, never `nodejs 24` or `nodejs lts`.
+
+### Specific to this repository
+
+- **oxfmt formats this repository**, so the command is `npm run format`.
+  `LICENSE.md` is exempt, as in every kanso-labs repository, and so are
+  `content/` and `kanso/`, which are copies and stay as their sources have them.
+- **Code, comments and copy are in English**, in sentence case, in the voice the
+  Writing page sets out.
+- **`/brand` is reserved** for brand.kansolabs.org, which is to move here as a
+  section. `RESERVED` in `app/site.ts` holds it, and `site.test.ts` fails if a
+  page takes it.
+
+## Content
+
+**The words are the design system's, copied, never rewritten here.** Each source
+is a Claude design system artifact; the files under `content/` are copies of
+what it serves, and a change belongs in the artifact first, then a fresh copy
+here.
+
+| Files                                       | Source                                                                                                  |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `content/overview.md`, `content/guide/*.md` | The Kanso UI design system's brand book and guides, the source of truth for Kanso                       |
+| `content/components/<Name>/`                | The Kanso design system's page and preview for each component, the design source of each component page |
+| `content/kanso-ui/<Name>.md`                | The Kanso UI design system's page for each kanso-ui component, for the Code tab                         |
+| `kanso/bundle.css`                          | The Kanso design system's stylesheet                                                                    |
+| `content/guide/changelog.md`                | The Kanso design system's changelog; the brand book has none                                            |
+
+The copies are adapted where the artifact speaks of itself, and only there: a
+`const { … } = window.KansoLabsKansoUi` line becomes an import from
+`@kanso-labs/kanso-ui`, "Every component is on `window.KansoLabsKansoUi`"
+becomes the package, the brand book's "Where this system lives", which is about
+editing the artifact, is left out, `get-started.md` points at the Resources
+pages, and `bundle.css` loses its `@import` of Material Symbols from Google
+Fonts, since the frame loads the self-hosted face. Recopying means applying the
+same edits again.
+
+**A component page is split by its own headings.** Every Kanso component page
+has the same sections; Overview takes "When to use", Usage "Variants", "States",
+"Do and don't" and "What you provide", Specs "Anatomy" and "Tokens",
+Accessibility its own, and Code "In code" beside the Kanso UI page. A Do or a
+Don't is only ever a line the page itself writes so.
+
+**Kanso keeps Material 3 Expressive's form, short of its oversized sizes.**
+Buttons and icon buttons go up to 56px and the FAB is Kanso's 56px one; the
+examples never show a larger size, and the props tables mark the larger ones
+kanso-ui still accepts as deprecated (`DEPRECATED` in
+`app/routes/component.tsx`).
+
+## Tokens and themes
+
+**Every token is read from the installed kanso-ui, never copied.** The Tokens
+pages, the specs tables and the demos read `@kanso-labs/kanso-ui/tokens.css` and
+kanso-ui-core's usage notes, which are not published to npm and are read from
+`.design-sync/artifact/notes.json` on GitHub at the kanso-ui-core version
+kanso-ui was built with. A Renovate bump of kanso-ui moves them all.
+
+**The site does not load `tokens.css`.** Its declarations on `:root` under
+`prefers-color-scheme` win over kanso-ui's scheme pin, so a page that loads it
+cannot have a theme switch. The Vite plugin in `vite.config.ts` writes
+`app/styles/generated/tokens.css` from it instead, in a form the switch can pin:
+colours as `light-dark()`, the rest under `data-scheme`, and Daily's under
+`data-product="daily"` (`app/schemes.ts`). The values are `tokens.css`'s own.
+`app/appearance.ts` sets the reader's choice on `<html>`, with kanso-ui's own
+`colorScheme` and `productTheme` classes beside the attributes, and an inline
+script sets it before the page paints.
+
+**Props come from each library's declarations.** kanso-ui's are in
+`node_modules`. react-native-kanso-ui is not installed, since it would bring
+React Native and its Expo peers: the build reads the `.d.ts` files out of its
+npm tarball at `REACT_NATIVE_KANSO_UI` in `app/declarations.server.ts`, which
+Renovate bumps through the custom manager in `.github/renovate.json`.
+
+## Analytics
+
+**The site counts visits with Google Analytics 4 behind Google Consent Mode
+v2**, through kansolabs.org's `analytics.js`, loaded by the `<script>` tag in
+`app/root.tsx` with `data-banner="none"`, since the site draws the banner itself
+in kanso-ui (`app/components/analytics.tsx`). The measurement ID,
+`G-0GR4GNHHLM`, is the kanso-ui property's, which the Storybooks use too.
+
+**Ads signals are denied for everyone. Analytics storage is denied in the EEA,
+the UK and Switzerland, and granted elsewhere.** Google applies that default by
+the visitor's IP. Whether to show the banner that asks is decided from the
+browser's time zone, since Pages gives a static site no geo header: every
+`Europe/` zone, the EU's zones elsewhere in the tz database, and a zone that
+says nothing, such as `UTC`, ask. Where it asks, gtag.js is not loaded until the
+visitor allows it, so nothing reaches Google before then. Elsewhere it loads at
+once, with a notice that offers to opt out, and `/privacy` keeps the switch
+within reach from the footer.
+
+**The visitor answers once for every Kanso Labs site.** The choice is the
+`kl_consent` cookie on `.kansolabs.org`, kept 13 months, which Daily's web app
+reads and writes too: `granted` or `denied` is an answer everywhere, and
+`notice` means the visitor closed the notice outside the consent regions, which
+leaves analytics on there and counts as no answer where the site asks. On any
+other host the cookie is the host's own. A choice an older copy kept in the
+site's local storage under `kanso-labs:analytics` is moved into the cookie the
+first time, and the old key removed. Every site keeps that contract, so change
+it in all of them together.
+
+**GA's cookies stay on the site's own host** (`cookie_domain: 'none'`), so each
+site keeps its own client IDs, and **nothing is sent from a host outside
+kansolabs.org**, so `npm run dev` and `npm run preview` draw the banner but
+never count in the live property.
+
+**Which events are collected is set in GA, not here.** Enhanced measurement on
+the web stream records page views, scrolls, outbound clicks and file downloads,
+which is what `/privacy` lists; switch on another of its events and the note has
+to say so too.
+
+**The banner is fixed to the foot of the viewport**, so it moves nothing on the
+page when it appears after hydration. The prerendered page cannot know a
+visitor's choice, which is why nothing about it is drawn on the server.
+
+## Search
+
+**Pagefind indexes the built pages**, between the prerender and
+`scripts/site.ts`, so it sees each page once, at `<path>/index.html`. Only what
+is inside a page's `data-pagefind-body` is indexed: its `<main>`, without the
+breadcrumbs and the page's neighbours. The search dialog
+(`app/components/search.tsx`) matches page titles itself and loads
+`/pagefind/pagefind.js` the first time it opens.
+
+## Deploys
+
+`Deploy pages` builds every pull request and publishes every push to `main`.
+`scripts/site.ts` copies each page from `<path>/index.html` to `<path>.html`,
+which Pages serves at `<path>` directly, and one of the copies is `404.html`.
+**The not-found route matches every path and draws the same thing at each**, so
+`404.html` hydrates under whatever address it is served for; the layout works
+out the current page only for paths the site map knows.
+
+**The custom domain is a repository setting, not a file.** design.kansolabs.org
+is set under Settings › Pages. Its DNS is a CNAME to `kanso-labs.github.io` on
+Cloudflare, DNS only, so GitHub issues the certificate itself.
+
+## Commits and pull requests
+
+Pull requests are squash-merged, with the pull request title as the commit
+subject, so that title is the one line that reaches `main`. It is a Conventional
+Commit, and `Lint` runs it through commitlint. Dependabot raises security
+updates only, with the `deps` prefix; Renovate owns version updates.
+
+## Traps
+
+**A fresh worktree has no `node_modules`**, so the first `npm run lint` fails in
+a way that looks like a broken branch. Run `npm ci` first.
+
+**The build reads from the network**: kanso-ui-core's notes from GitHub and
+react-native-kanso-ui's tarball from npm. Offline, it fails.
+
+**`app/styles/generated/` is the build's.** It is ignored by git and rewritten
+every time Vite starts; edit `app/schemes.ts`, not the file.
+
+**Material Symbols is loaded with its weight axis alone**, about 1MB. The fill,
+grade and optical-size axes would add megabytes, so `k-icon--fill` draws
+outlined in the previews.
