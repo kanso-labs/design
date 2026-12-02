@@ -4,7 +4,7 @@ Guidance for coding agents working in this repository.
 
 ## What this is
 
-The documentation site of Kanso, Kanso Labs' design language, at
+The documentation site of Kanso, the design system by Kanso Labs, at
 [design.kansolabs.org](https://design.kansolabs.org/): its principles,
 foundations, tokens, components and patterns, and the libraries that carry it
 into code, in the manner of Material Design's, Spectrum's and Fluent's sites.
@@ -41,7 +41,7 @@ as their base, so the site is drawn in the system it documents.
 | `app/declarations.ts`           | Reads a component's props out of a library's `.d.ts`                          |
 | `app/component-docs.ts`         | Splits a component's page into tabs; its measurements from `kanso/bundle.css` |
 | `content/`                      | The design system's words, copied from its sources (see below)                |
-| `kanso/bundle.css`              | The Kanso design system's `k-` classes, which draw the design previews        |
+| `kanso/bundle.css`              | The Kanso artifact's `k-` classes, which draw the design previews             |
 | `scripts/site.ts`               | After the build: `<path>.html` copies, `sitemap.xml` and `robots.txt`         |
 | `tests/pages.spec.ts`           | Every page at 400px and 1280px, light and dark, with axe                      |
 
@@ -117,13 +117,13 @@ is a Claude design system artifact; the files under `content/` are copies of
 what it serves, and a change belongs in the artifact first, then a fresh copy
 here.
 
-| Files                                       | Source                                                                                                  |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `content/overview.md`, `content/guide/*.md` | The Kanso UI design system's brand book and guides, the source of truth for Kanso                       |
-| `content/components/<Name>/`                | The Kanso design system's page and preview for each component, the design source of each component page |
-| `content/kanso-ui/<Name>.md`                | The Kanso UI design system's page for each kanso-ui component, for the Code tab                         |
-| `kanso/bundle.css`                          | The Kanso design system's stylesheet                                                                    |
-| `content/guide/changelog.md`                | The Kanso design system's changelog; the brand book has none                                            |
+| Files                                       | Source                                                                                             |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `content/overview.md`, `content/guide/*.md` | The Kanso UI artifact's brand book and guides, the source of truth for Kanso                       |
+| `content/components/<Name>/`                | The Kanso artifact's page and preview for each component, the design source of each component page |
+| `content/kanso-ui/<Name>.md`                | The Kanso UI artifact's page for each kanso-ui component, for the Code tab                         |
+| `kanso/bundle.css`                          | The Kanso artifact's stylesheet                                                                    |
+| `content/guide/changelog.md`                | The Kanso artifact's changelog; the brand book has none                                            |
 
 The copies are adapted where the artifact speaks of itself, and only there. Some
 of that is done as the page is drawn, and survives a recopy; the rest is edited
@@ -165,8 +165,8 @@ rather than one of its foundations.
 
 **Every file is kanso-labs/brand's, copied unmodified into `public/brand/`** at
 the path it has in that repository, and served at `/brand/<that path>`, so each
-address on brand.kansolabs.org maps to one here: `/logo/svg/kanso-mark.svg`
-there is `/brand/logo/svg/kanso-mark.svg` here. The copy holds `colors/`,
+address on brand.kansolabs.org maps to one here: `/logo/svg/kanso-labs-mark.svg`
+there is `/brand/logo/svg/kanso-labs-mark.svg` here. The copy holds `colors/`,
 `guidelines/`, `icons/`, `logo/`, `social/`, `typography/` and `LICENSE.md` as
 brand's `main` has them, the three icons brand published at its root, and
 `kanso-labs-brand.zip` as brand's build wrote it. `public/brand/` is exempt from
@@ -180,6 +180,36 @@ of a product's own lives on this site, so the Products page speaks of a product
 with its own identity, never of one by name. Until that patch merges in
 kanso-labs/brand, a recopy from its `main` undoes this, so recopy those three
 from a build with the patch applied.
+
+**The logo says Labs since 2026-12**: KANSO with LABS under it, at half its cap
+height and spaced to its width, and every form named `kanso-labs-*`. Until
+kanso-labs/brand takes the patch that draws it, `logo/`, `social/`,
+`guidelines/`, `typography/README.md`, `LICENSE.md` and the archive here are a
+step ahead of its `main` too: they are what brand's build writes with that patch
+applied after the move's, so recopy them from such a build, never from `main`.
+
+**The logo's old names keep answering.** Each `kanso-*` file the logo had before
+it took Labs, all 78 under `public/brand/logo/`, is a copy of the `kanso-labs-*`
+file that replaced it, so a link to an old address lands on today's logo. They
+are the only files under `public/brand/` that are not at a path of brand's own;
+brand's `scripts/site.mjs` lists the same pairs in `aliases()`, and a recopy
+makes them again:
+
+```shell
+for p in public/brand/logo/*/kanso-labs-*; do cp "$p" "${p/\/kanso-labs-//kanso-}"; done
+```
+
+The site's own pages draw only the new names, and the archive holds only them.
+
+**The header signs the site with the leaf, "Kanso" in words and "Design system
+by Kanso Labs" under it** (`SiteHeader` in `app/components/site.tsx`), the one
+place the leaf goes beside a name other than Kanso Labs. The descriptor is what
+keeps the leaf beside "Kanso" from reading as the logo with Labs taken off, so
+it is never left out except on a phone, under 600px, where "Kanso" stays in
+words; and no name here is ever set in the logo's spaced capitals. Every page
+title ends in "Kanso", the home page's is "Kanso · Design system by Kanso Labs",
+and the Brand pages, the company's, end in "Kanso Labs" (`site` in
+`app/meta.ts`). The favicon stays the leaf.
 
 **The words and the manifest are brand's too**, in `app/brand.ts`: the forms,
 versions and images of its `scripts/assets.mjs`, and the words of its page, its

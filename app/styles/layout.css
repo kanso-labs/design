@@ -140,7 +140,13 @@ code {
 }
 
 .site-header__home .logo {
-  block-size: 22px;
+  block-size: 30px;
+}
+
+.site-header__signature {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
 }
 
 .site-header__name {
@@ -148,6 +154,27 @@ code {
   font-size: 24px;
   font-weight: 300;
   line-height: 1;
+}
+
+/* "Design system by Kanso Labs", in words, in the page's own type: never in
+ * the logo's spaced capitals. */
+.site-header__descriptor {
+  color: var(--kui-color-ink-muted);
+  font-family: var(--kui-typography-font-family-plain);
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* On a phone the row has no room for it. "Kanso" stays, in words. */
+@media (max-width: 599px) {
+  .site-header__descriptor {
+    display: none;
+  }
+
+  .site-header__home .logo {
+    block-size: 22px;
+  }
 }
 
 .site-nav {

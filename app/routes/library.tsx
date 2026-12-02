@@ -204,11 +204,11 @@ import '@fontsource-variable/roboto-mono/index.css'`}
         {
           body: (
             <Paragraph>
-              The Kanso UI design system artifact is the tokens&rsquo; source of
-              truth. A token edited there comes back to kanso-ui-core through a
-              pull request opened by a daily sync, then reaches both libraries
-              with their next release and the Renovate bump that follows it.
-              This site follows kanso-ui, so its Tokens pages move with the same
+              The Kanso UI artifact is the tokens&rsquo; source of truth. A
+              token edited there comes back to kanso-ui-core through a pull
+              request opened by a daily sync, then reaches both libraries with
+              their next release and the Renovate bump that follows it. This
+              site follows kanso-ui, so its Tokens pages move with the same
               bump.
             </Paragraph>
           ),

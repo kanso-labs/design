@@ -367,16 +367,10 @@
   );
 }
 
-/* The don't of retyping: KANSO set live, too heavy and too tight, on the
- * rule's white ground. */
+/* The don't of retyping: KANSO LABS set live, on one line, too heavy and too
+ * tight, on the rule's white ground. */
 .brand-rule__retyped {
   color: #1a1a1a;
   font: 700 30px/1 var(--kui-typography-font-family-brand);
   letter-spacing: 0.04em;
-}
-
-/* Products -------------------------------------------------------------------- */
-
-.brand-product__mark {
-  block-size: 30px;
 }

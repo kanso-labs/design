@@ -63,31 +63,31 @@ export type Form = {
 // the drawn line would turn grey.
 export const forms: Form[] = [
   {
-    file: 'kanso-mark',
+    file: 'kanso-labs-mark',
     name: 'Mark',
     sizes: [64, 128, 256, 512, 1024],
     use: 'The leaf alone, where the name is already said or there is no room for it.',
   },
   {
-    file: 'kanso-mark-small',
+    file: 'kanso-labs-mark-small',
     name: 'Mark, small sizes',
     sizes: [16, 24, 32, 48],
     use: 'The leaf with its line a little heavier, for 48 px and smaller: favicons, tabs, list icons.',
   },
   {
-    file: 'kanso-wordmark',
+    file: 'kanso-labs-wordmark',
     name: 'Wordmark',
     sizes: [256, 512, 1024, 2048],
     use: 'The name alone, where the leaf is shown nearby or the space is very wide and short.',
   },
   {
-    file: 'kanso-horizontal',
+    file: 'kanso-labs-horizontal',
     name: 'Horizontal lockup',
     sizes: [256, 512, 1024, 2048],
     use: 'Leaf and name side by side. The default for headers, documents and wide spaces.',
   },
   {
-    file: 'kanso-stacked',
+    file: 'kanso-labs-stacked',
     name: 'Stacked lockup',
     sizes: [256, 512, 1024, 2048],
     use: 'Leaf over name, as on the avatar. For square and tall spaces.',

@@ -1,6 +1,6 @@
-import horizontal from '../../public/brand/logo/svg/kanso-horizontal.svg?raw'
-import mark from '../../public/brand/logo/svg/kanso-mark.svg?raw'
-import stacked from '../../public/brand/logo/svg/kanso-stacked.svg?raw'
+import horizontal from '../../public/brand/logo/svg/kanso-labs-horizontal.svg?raw'
+import mark from '../../public/brand/logo/svg/kanso-labs-mark.svg?raw'
+import stacked from '../../public/brand/logo/svg/kanso-labs-stacked.svg?raw'
 
 // The logo drawn inline from its SVG master, in currentColor, so it takes the
 // text colour of wherever it sits: ink on paper, light on night, in either

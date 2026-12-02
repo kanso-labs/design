@@ -119,9 +119,15 @@ export const meta: Route.MetaFunction = ({ loaderData }) => {
     ? pageMeta({
         description: descriptionOf(page),
         path: `brand/${page}`,
+        site: 'Kanso Labs',
         title: `${pages[page]!.title} · Brand`,
       })
-    : pageMeta({ description, path: 'brand', title: 'Brand' })
+    : pageMeta({
+        description,
+        path: 'brand',
+        site: 'Kanso Labs',
+        title: 'Brand',
+      })
 }
 
 // kanso-ui's Button has no `download` prop, so the attribute is set on the
@@ -208,7 +214,7 @@ function LogoPage() {
                   variant="outlined"
                 >
                   <div
-                    className={`brand-asset__preview${form.file.startsWith('kanso-mark') ? ' brand-asset__preview--mark' : ''}`}
+                    className={`brand-asset__preview${form.file.startsWith('kanso-labs-mark') ? ' brand-asset__preview--mark' : ''}`}
                     style={{ background: version.ground }}
                   >
                     <img
@@ -247,9 +253,9 @@ function LogoPage() {
 
 function ClearSpacePage() {
   const sizes = [
-    ['Horizontal lockup', '120 px wide', '30 mm wide'],
-    ['Stacked lockup', '80 px wide', '20 mm wide'],
-    ['Wordmark', '80 px wide', '20 mm wide'],
+    ['Horizontal lockup', '128 px wide', '32 mm wide'],
+    ['Stacked lockup', '96 px wide', '24 mm wide'],
+    ['Wordmark', '96 px wide', '24 mm wide'],
     ['Mark', '49 px wide and up', '12 mm wide'],
     ['Mark, small sizes', '16 to 48 px', 'Not for print'],
   ]
@@ -260,7 +266,7 @@ function ClearSpacePage() {
           <span className="brand-clear__label">x</span>
           <img
             alt="The horizontal lockup inside its clear space"
-            src={file('logo/svg/kanso-horizontal.svg')}
+            src={file('logo/svg/kanso-labs-horizontal.svg')}
           />
         </div>
       </div>
@@ -295,8 +301,8 @@ function ClearSpacePage() {
           </table>
         </div>
         <Text block tone="muted" variant="bodyMedium">
-          Below these sizes the wordmark’s hairlines and the leaf’s line fall
-          under a pixel. Scale every lockup whole.
+          Below these sizes the cap of LABS falls under 6 px, and the wordmark’s
+          hairlines and the leaf’s line under a pixel. Scale every lockup whole.
         </Text>
       </Stack>
     </>
@@ -610,60 +616,60 @@ const rules: {
   {
     do: true,
     ground: 'white',
-    image: 'logo/svg/kanso-horizontal.svg',
+    image: 'logo/svg/kanso-labs-horizontal.svg',
     text: 'Use full colour on paper or white, with its clear space.',
   },
   {
     do: true,
     ground: 'night',
-    image: 'logo/svg/kanso-horizontal-reversed.svg',
+    image: 'logo/svg/kanso-labs-horizontal-reversed.svg',
     text: 'Use the reversed logo on night or any dark, quiet ground.',
   },
   {
     do: true,
     ground: 'white',
-    image: 'logo/svg/kanso-mark.svg',
+    image: 'logo/svg/kanso-labs-mark.svg',
     text: 'Use the mark alone where the name is already said nearby.',
   },
   {
     do: false,
     ground: 'white',
-    image: 'logo/svg/kanso-horizontal.svg',
+    image: 'logo/svg/kanso-labs-horizontal.svg',
     style: 'stretch',
     text: 'Stretch, squash or skew it.',
   },
   {
     do: false,
     ground: 'white',
-    image: 'logo/svg/kanso-horizontal.svg',
+    image: 'logo/svg/kanso-labs-horizontal.svg',
     style: 'recolour',
     text: 'Recolour it, a product’s colour included. The logo has no hue.',
   },
   {
     do: false,
     ground: 'white',
-    image: 'logo/svg/kanso-horizontal.svg',
+    image: 'logo/svg/kanso-labs-horizontal.svg',
     style: 'shadow',
     text: 'Add shadows, glows, outlines or gradients.',
   },
   {
     do: false,
     ground: 'white',
-    image: 'logo/svg/kanso-horizontal.svg',
+    image: 'logo/svg/kanso-labs-horizontal.svg',
     style: 'rotate',
     text: 'Rotate it or set it at an angle.',
   },
   {
     do: false,
     ground: 'white',
-    image: 'logo/svg/kanso-horizontal.svg',
+    image: 'logo/svg/kanso-labs-horizontal.svg',
     style: 'busy',
     text: 'Place it on a busy photograph or pattern.',
   },
   {
     do: false,
     ground: 'white',
-    image: 'logo/svg/kanso-wordmark.svg',
+    image: 'logo/svg/kanso-labs-wordmark.svg',
     style: 'retype',
     text: 'Retype the wordmark, or set it in another weight or spacing. Use the files.',
   },
@@ -680,7 +686,7 @@ function UsagePage() {
             >
               {rule.style === 'retype' ? (
                 <span aria-hidden="true" className="brand-rule__retyped">
-                  KANSO
+                  KANSO LABS
                 </span>
               ) : (
                 <img alt="" src={file(rule.image)} />
@@ -725,17 +731,20 @@ function ProductsPage() {
       </Card>
       <Card variant="outlined">
         <Stack gap="lg">
-          <Stack align="center" direction="row" gap="md">
-            <Logo className="brand-product__mark" form="mark" label="" />
+          <Stack gap="xxs">
             <Text id="kanso-ui" render={<h2 />} variant="headlineSmall">
-              Kanso UI
+              Kanso and Kanso UI
+            </Text>
+            <Text tone="muted" variant="bodyMedium">
+              by Kanso Labs
             </Text>
           </Stack>
           <Text block tone="muted" variant="bodyLarge">
-            Kanso UI, react-native-kanso-ui and the other libraries are part of
-            Kanso Labs, with no mark of their own. They are named in words
-            beside the Kanso Labs mark or logo, on their Storybooks, docs and
-            package pages.
+            Kanso, the design system, and Kanso UI, the libraries that implement
+            it, are part of Kanso Labs, with no mark of their own. They are
+            written in words, never in the logo’s spaced capitals, and the leaf
+            goes beside no name but Kanso Labs. This site alone signs itself
+            with the leaf, “Kanso” and “Design system by Kanso Labs” under it.
           </Text>
           <Text block tone="muted" variant="bodyLarge">
             Their default theme is kanso-ui’s own palette; a library’s demo
@@ -827,7 +836,7 @@ function Overview() {
         <div className="brand-hero__mark">
           <Logo
             form="stacked"
-            label="The Kanso Labs logo: a tea leaf over the name KANSO"
+            label="The Kanso Labs logo: a tea leaf over the name KANSO, with LABS under it"
           />
         </div>
       </div>
