@@ -1,0 +1,48 @@
+import {
+  Button,
+  Card,
+  Link,
+  Meter,
+  Stack,
+  Text,
+  ThemeScope,
+} from '@kanso-labs/kanso-ui'
+
+// The same few kanso-ui components twice: in the base, whose accent is ink,
+// and in Daily's ai. The site loads kanso-ui's tokens.css, under which the
+// library's own product theme keeps the base's colours, so Daily is
+// kanso-ui-core's `.kui-theme-daily` class from that stylesheet, on a
+// ThemeScope so its overrides reach the components inside. Both follow the
+// reader's scheme, as the class does.
+function Sample({ title }: { title: string }) {
+  return (
+    <Card className="product-sample" variant="outlined">
+      <Stack gap="md">
+        <Text render={<h3 />} variant="titleMedium">
+          {title}
+        </Text>
+        <Meter label="Focus today" value={50} />
+        <Text block variant="bodyMedium">
+          <Link href="#daily-ai" tone="primary" underline="always">
+            See the split
+          </Link>
+        </Text>
+        <Stack direction="row" gap="sm" wrap>
+          <Button variant="filled">Settle up</Button>
+          <Button variant="tonal">Snooze 30 min</Button>
+        </Stack>
+      </Stack>
+    </Card>
+  )
+}
+
+export function ProductColours() {
+  return (
+    <section aria-label="The base and Daily, live" className="product-colours">
+      <Sample title="The base: ink" />
+      <ThemeScope className="kui-theme-daily">
+        <Sample title="Daily: ai (藍)" />
+      </ThemeScope>
+    </section>
+  )
+}
