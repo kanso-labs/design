@@ -1,0 +1,65 @@
+import assert from 'node:assert/strict'
+import { readFileSync, existsSync } from 'node:fs'
+import { join } from 'node:path'
+import { test } from 'node:test'
+
+import { contrast } from './brand.server.ts'
+import { ANCHORS, forms, imageFiles, images, logoMasters } from './brand.ts'
+import { pages } from './site.ts'
+
+const pub = join(import.meta.dirname, '..', 'public')
+
+test('every file the Brand pages offer is in public/brand/', () => {
+  const offered = [
+    ...logoMasters().flatMap(({ form, png, svg }) => [
+      svg,
+      ...form.sizes.map((size) => png(size)),
+    ]),
+    ...images.flatMap(imageFiles),
+    'kanso-labs-brand.zip',
+    'LICENSE.md',
+  ]
+  for (const path of offered) {
+    assert.ok(existsSync(join(pub, 'brand', path)), path)
+  }
+  assert.equal(forms.length, 5)
+})
+
+test('every contrast pair the brand lists passes its threshold', () => {
+  for (const pair of contrast) {
+    assert.ok(pair.ratio >= pair.needs, `${pair.fg} on ${pair.bg}`)
+  }
+})
+
+test('every old anchor leads to a page of the site', () => {
+  for (const to of Object.values(ANCHORS)) {
+    assert.ok(
+      to === '/privacy' || pages.some((page) => `/${page.path}` === to),
+      to,
+    )
+  }
+})
+
+// The icons at the site's root and its social card are the brand's, so they
+// may not drift from the Brand section's copies of them.
+test('the root icons are the brand’s own files', () => {
+  for (const [root, brand] of [
+    ['favicon.ico', 'icons/favicon.ico'],
+    ['favicon.svg', 'icons/favicon.svg'],
+    ['apple-touch-icon.png', 'icons/apple-touch-icon.png'],
+    ['icon-192.png', 'icons/icon-192.png'],
+    ['icon-512.png', 'icons/icon-512.png'],
+    ['icon-maskable-192.png', 'icons/icon-maskable-192.png'],
+    ['icon-maskable-512.png', 'icons/icon-maskable-512.png'],
+    ['og-card-1200x630.png', 'social/og-card-1200x630.png'],
+    ['brand/favicon.ico', 'icons/favicon.ico'],
+    ['brand/favicon.svg', 'icons/favicon.svg'],
+    ['brand/apple-touch-icon.png', 'icons/apple-touch-icon.png'],
+  ] as const) {
+    assert.deepEqual(
+      readFileSync(join(pub, root)),
+      readFileSync(join(pub, 'brand', brand)),
+      root,
+    )
+  }
+})

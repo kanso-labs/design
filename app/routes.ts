@@ -19,7 +19,9 @@ const routed = sections.flatMap((section) => [
             ? 'routes/components.tsx'
             : section.path === 'tokens'
               ? 'routes/tokens-browser.tsx'
-              : 'routes/section.tsx',
+              : section.path === 'brand'
+                ? 'routes/brand.tsx'
+                : 'routes/section.tsx',
           { id: `section-${section.path}` },
         ),
       ]
@@ -38,6 +40,7 @@ export default [
     route('tokens/:family', 'routes/tokens.tsx'),
     route('components/:slug/:tab?', 'routes/component.tsx'),
     route('resources/:library', 'routes/library.tsx'),
+    route('brand/:page', 'routes/brand.tsx', { id: 'brand-page' }),
     route('privacy', 'routes/privacy.tsx'),
     // Every other path. Prerendered at /404 and published as 404.html, which
     // GitHub Pages serves for any path it has no file for.

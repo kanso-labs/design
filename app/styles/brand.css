@@ -1,0 +1,382 @@
+/* The Brand section's own CSS: the asset grids, the grounds the assets are
+ * shown on, the tables and the do's and don'ts, as kanso-labs/brand's page
+ * drew them, in Kanso's tokens. kanso-ui's styles sit in cascade layers, so
+ * these unlayered rules win without raising their specificity.
+ *
+ * Every colour is a token, so it follows the scheme. The only literal colours
+ * are content: the grounds each asset is drawn for (paper, white, night), the
+ * swatches and the pairs. No text of the page's sits on them. */
+
+/* The logo, drawn inline in currentColor ------------------------------------ */
+
+.brand-logo {
+  color: var(--kui-color-ink);
+  display: inline-block;
+  line-height: 0;
+}
+
+.brand-logo svg {
+  block-size: 100%;
+  display: block;
+  inline-size: auto;
+}
+
+/* The overview: its title beside the stacked lockup ------------------------- */
+
+.brand-hero {
+  align-items: center;
+  display: grid;
+  gap: var(--kui-spacing-kanso-xl) var(--kui-spacing-kanso-3xl);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+}
+
+.brand-hero__mark {
+  display: flex;
+  justify-content: center;
+}
+
+.brand-hero__mark .brand-logo {
+  inline-size: min(100%, 320px);
+}
+
+.brand-hero__mark .brand-logo svg {
+  block-size: auto;
+  inline-size: 100%;
+}
+
+@media (max-width: 839px) {
+  .brand-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .brand-hero__mark {
+    justify-content: flex-start;
+    order: -1;
+  }
+
+  .brand-hero__mark .brand-logo {
+    inline-size: min(100%, 200px);
+  }
+}
+
+/* Groups and grids ------------------------------------------------------------ */
+
+.brand-groups {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-group {
+  border-block-start: 1px solid var(--kui-color-divider);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kui-spacing-kanso-lg);
+  padding-block: var(--kui-spacing-kanso-xl) var(--kui-spacing-kanso-3xl);
+}
+
+.brand-group:first-child {
+  border-block-start: 0;
+  padding-block-start: 0;
+}
+
+.brand-grid {
+  display: grid;
+  gap: var(--kui-spacing-kanso-lg);
+  /* Three versions of a form side by side in the page's column. */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.brand-grid--wide {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+
+.brand-grid--two {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+}
+
+.brand-grid > li {
+  display: flex;
+}
+
+.brand-grid > li > * {
+  flex: 1;
+}
+
+/* Asset cards: a preview on the asset's own ground, then the caption and the
+ * downloads on the card's surface. ------------------------------------------ */
+
+.brand-asset,
+.brand-rule,
+.brand-swatch {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.brand-asset__preview {
+  align-items: center;
+  block-size: 160px;
+  border-block-end: 1px solid var(--kui-color-divider);
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  padding: var(--kui-spacing-kanso-xl);
+}
+
+.brand-asset__preview img {
+  block-size: auto;
+  display: block;
+  max-block-size: 100%;
+  max-inline-size: 100%;
+  object-fit: contain;
+}
+
+.brand-asset__preview--mark img {
+  max-block-size: 64px;
+}
+
+/* Icons and images with transparency sit on a checkerboard drawn from the
+ * surface tokens, so it reads as "transparent" in either scheme. */
+.brand-asset__preview--checker {
+  background: repeating-conic-gradient(
+      var(--kui-color-container) 0 25%,
+      var(--kui-color-surface-sunken) 0 50%
+    )
+    0 0 / 16px 16px;
+}
+
+.brand-asset__pixel {
+  block-size: 96px;
+  image-rendering: pixelated;
+  inline-size: 96px;
+}
+
+.brand-asset__body {
+  flex: 1;
+  padding: var(--kui-spacing-kanso-lg) var(--kui-spacing-kanso-lg)
+    var(--kui-spacing-kanso-xl);
+}
+
+.brand-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kui-spacing-kanso-xs);
+}
+
+/* Clear space ---------------------------------------------------------------- */
+
+/* The lockup is drawn on white, its ground; the measure around it is drawn
+ * in a colour chosen for that white, not for the page's scheme. */
+.brand-clear {
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid var(--kui-color-divider);
+  border-radius: var(--kui-radius-kanso-lg);
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  padding: var(--kui-spacing-kanso-2xl) var(--kui-spacing-kanso-lg);
+}
+
+.brand-clear__box {
+  /* x is the height of the K: 360 units of a 3,692-unit-wide horizontal
+   * lockup, 23 px on the 240 px one shown here. */
+  outline: 1px dashed #8c1d18;
+  padding: 23px;
+  position: relative;
+}
+
+.brand-clear__box img {
+  display: block;
+  inline-size: min(240px, 60vw);
+  outline: 1px solid #dcdcdc;
+}
+
+.brand-clear__label {
+  color: #8c1d18;
+  font: 500 12px/1 var(--kui-typography-font-family-mono);
+  inset-block-start: 5px;
+  inset-inline-start: 6px;
+  position: absolute;
+}
+
+/* Tables ---------------------------------------------------------------------- */
+
+.brand-table-scroll {
+  overflow-x: auto;
+}
+
+.brand-table-scroll:focus-visible {
+  outline: 2px solid var(--kui-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.brand-table {
+  border-collapse: collapse;
+  color: var(--kui-color-ink);
+  font-family: var(--kui-typography-font-family-plain);
+  font-size: var(--kui-typography-body-medium-size);
+  inline-size: 100%;
+  line-height: var(--kui-typography-body-medium-line-height);
+}
+
+.brand-table th,
+.brand-table td {
+  border-block-end: 1px solid var(--kui-color-divider);
+  padding: 12px 16px 12px 0;
+  text-align: start;
+  vertical-align: middle;
+}
+
+.brand-table thead th {
+  border-block-end-color: var(--kui-color-outline);
+  color: var(--kui-color-ink-muted);
+  font-weight: 500;
+}
+
+.brand-table tbody th {
+  font-weight: 500;
+}
+
+.brand-table--wide {
+  min-inline-size: 680px;
+}
+
+.brand-table code {
+  white-space: nowrap;
+}
+
+/* A sample of the pair itself, in its own colours: content, not chrome. */
+.brand-pair {
+  border-radius: var(--kui-radius-kanso-xs);
+  box-shadow: inset 0 0 0 1px var(--kui-color-divider);
+  display: inline-block;
+  font-weight: 600;
+  min-inline-size: 44px;
+  padding: 4px 10px;
+  text-align: center;
+}
+
+/* A 3:1 pair's sample: a line in the foreground colour, as a border or the
+ * logo's stroke would be. */
+.brand-pair--line {
+  align-items: center;
+  block-size: 30px;
+  box-sizing: border-box;
+  display: inline-flex;
+  padding: 0 8px;
+  vertical-align: middle;
+}
+
+.brand-pair--line::after {
+  background: currentColor;
+  block-size: 3px;
+  border-radius: 2px;
+  content: '';
+  inline-size: 100%;
+}
+
+/* Colour ---------------------------------------------------------------------- */
+
+.brand-swatch__chip {
+  block-size: 104px;
+  border-block-end: 1px solid var(--kui-color-divider);
+}
+
+.brand-token {
+  overflow-wrap: anywhere;
+}
+
+.brand-swatch__body {
+  padding: var(--kui-spacing-kanso-lg);
+}
+
+/* Type ------------------------------------------------------------------------ */
+
+.brand-specimen {
+  color: var(--kui-color-ink);
+  font-size: 40px;
+  line-height: 1.15;
+}
+
+.brand-specimen--brand {
+  font-family: var(--kui-typography-font-family-brand);
+  font-weight: 400;
+}
+
+.brand-specimen--plain {
+  font-family: var(--kui-typography-font-family-plain);
+}
+
+.brand-specimen--mono {
+  font-family: var(--kui-typography-font-family-mono);
+  font-size: 34px;
+}
+
+/* Usage ----------------------------------------------------------------------- */
+
+.brand-rule__preview {
+  align-items: center;
+  block-size: 140px;
+  border-block-end: 1px solid var(--kui-color-divider);
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  padding: var(--kui-spacing-kanso-xl);
+}
+
+.brand-rule__preview img {
+  display: block;
+  max-block-size: 56px;
+  max-inline-size: 100%;
+}
+
+.brand-rule__preview--white {
+  background: #ffffff;
+}
+
+.brand-rule__preview--night {
+  background: #121212;
+}
+
+.brand-rule--stretch img {
+  transform: scale(1.35, 0.7);
+}
+
+.brand-rule--recolour img {
+  filter: invert(28%) sepia(90%) saturate(1800%) hue-rotate(220deg);
+}
+
+.brand-rule--shadow img {
+  filter: drop-shadow(4px 4px 3px rgb(0 0 0 / 0.5));
+}
+
+.brand-rule--rotate img {
+  transform: rotate(-14deg);
+}
+
+.brand-rule--busy {
+  background: repeating-linear-gradient(
+    45deg,
+    #8a8a8a 0 10px,
+    #cfcfcf 10px 20px
+  );
+}
+
+/* The don't of retyping: KANSO set live, too heavy and too tight, on the
+ * rule's white ground. */
+.brand-rule__retyped {
+  color: #1a1a1a;
+  font: 700 30px/1 var(--kui-typography-font-family-brand);
+  letter-spacing: 0.04em;
+}
+
+/* Products -------------------------------------------------------------------- */
+
+.brand-product__mark {
+  block-size: 30px;
+}

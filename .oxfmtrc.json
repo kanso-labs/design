@@ -12,6 +12,8 @@
     // stylesheet in kanso/.
     "content",
     "kanso",
+    // kanso-labs/brand's files, copied unmodified: see app/brand.ts.
+    "public/brand",
     "playwright-report",
     "test-results"
   ],
