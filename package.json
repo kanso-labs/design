@@ -30,7 +30,7 @@
     "@fontsource-variable/roboto-mono": "5.3.0",
     "@fontsource-variable/roboto-serif": "5.3.0",
     "@kanso-labs/kanso-ui": "0.54.0",
-    "@kanso-labs/kanso-ui-core": "0.6.1",
+    "@kanso-labs/kanso-ui-core": "0.6.2",
     "github-slugger": "2.0.0",
     "isbot": "5.2.5",
     "react": "19.3.1",
