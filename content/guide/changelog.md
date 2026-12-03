@@ -5,7 +5,7 @@
 Kanso holds nothing of any one product: a product colour is the product's own, and the system shows one with a sample.
 
 - The sample product colour, violet, in the guides, the token tables and the cover, where a product's own colour was.
-- How a product defines its colours, with kanso-ui-core's `defineProductTheme` and the contrast it checks, and draws them, with `ThemeScope`'s `productTheme` and `productThemeStyle`.
+- How a product defines its colours, with kanso-ui-core's `defineProductTheme` and the contrast it checks, and draws them, with `ThemeScope`'s `productTheme` in kanso-ui 0.54.0 and react-native-kanso-ui 0.20.0, and `productThemeStyle` on the web.
 - The actions family in Kanso in both libraries, from kanso-ui 0.54.0 and react-native-kanso-ui 0.19.0.
 
 ## 0.1 · 1 December 2026

@@ -140,9 +140,10 @@ into the copy, and **a recopy undoes it, so it has to be made again**:
 
 Every other file under `content/` is its source's, byte for byte, but for two
 that are a step ahead of their artifacts since kanso-ui 0.54.0: "Where it
-stands" in `content/guide/implementation.md`, at kanso-ui-core 0.6.1 and
-kanso-ui 0.54.0, and the 0.1.1 entry of `content/guide/changelog.md`. Until the
-artifacts take them, a recopy undoes them, so carry them over.
+stands" in `content/guide/implementation.md`, at kanso-ui-core 0.6.1, kanso-ui
+0.54.0 and react-native-kanso-ui 0.20.0, and the 0.1.1 entry of
+`content/guide/changelog.md`. Until the artifacts take them, a recopy undoes
+them, so carry them over.
 
 **A component page is split by its own headings.** Every Kanso component page
 has the same sections; Overview takes "When to use", Usage "Variants", "States",

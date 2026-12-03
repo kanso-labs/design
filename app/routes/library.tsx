@@ -255,6 +255,12 @@ import '@fontsource-variable/roboto-mono/index.css'`}
             <Paragraph>
               Tokens reach components through <Code>ThemeScope</Code>, which
               takes kanso-ui-core&rsquo;s maps of the base, its light and dark.
+              A product brings its colour as the same theme the web takes, built
+              once with <Code>defineProductTheme</Code> and handed to{' '}
+              <Code>ThemeScope</Code>&rsquo;s <Code>productTheme</Code>, since
+              react-native-kanso-ui 0.20.0. There is no{' '}
+              <Code>productThemeStyle</Code> on phones, which have no{' '}
+              <Code>&lt;html&gt;</Code> to put it on.
             </Paragraph>
           ),
           id: 'themes',
