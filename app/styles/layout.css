@@ -1197,9 +1197,12 @@ code {
   padding: var(--kui-spacing-kanso-lg);
 }
 
-/* The live example shrunk to 60%, its top left in view. */
+/* The live example shrunk to 60%, its top left in view, on the paper of the
+   component pages' "Live in kanso-ui" frame: a sunken stage would hide the
+   components drawn sunken, such as the search field's pill and the segmented
+   control's track. The divider keeps it apart from the card's text. */
 .thumb {
-  background: var(--kui-color-surface-sunken);
+  background: var(--kui-color-paper);
   block-size: 168px;
   border-block-end: 1px solid var(--kui-color-divider);
   overflow: hidden;
