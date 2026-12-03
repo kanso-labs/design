@@ -2,13 +2,16 @@
 
 Copyright (c) 2026 Kanso Labs. All rights reserved.
 
-This repository holds three kinds of material, each under its own terms.
+This licence covers the Kanso Labs brand: its files, in `kanso-labs-brand.zip`
+and at design.kansolabs.org/brand/, and the scripts that build them. They hold
+three kinds of material, each under its own terms.
 
 ## The brand assets
 
 The Kanso Labs name, the leaf mark, the KANSO LABS wordmark, every lockup, icon and
 image made from them, and the guidelines (everything under `logo/`, `icons/`,
-`social/`, `guidelines/` and `source/`, and the brand page) are Kanso Labs' own.
+`social/` and `guidelines/`, the drawings under `brand/source/` in
+kanso-labs/design, and the brand page) are Kanso Labs' own.
 They are not open source, and no licence to them is granted except this one:
 
 You may use the assets, unmodified and as the guidelines describe, to refer to
@@ -32,7 +35,8 @@ Roboto Mono, each under the SIL Open Font License 1.1, whose text is in the
 
 ## The code
 
-The scripts under `scripts/` and the page source under `site/` are under the MIT
+The scripts that build these files, under `brand/scripts/` in
+[kanso-labs/design](https://github.com/kanso-labs/design), are under the MIT
 License:
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of

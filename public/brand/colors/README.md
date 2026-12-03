@@ -38,8 +38,9 @@ not the brand: a library's demo colours are not Kanso Labs colours.
 ## Contrast
 
 Every pairing the brand uses, against WCAG 2.2 AA: 4.5:1 for text, 3:1 for large
-text, a control's border and the logo. `npm run build` recomputes these from
-`palette.json` and fails if one drops below its threshold.
+text, a control's border and the logo. `npm run brand:build`, in
+kanso-labs/design, recomputes these from `palette.json` and fails if one drops
+below its threshold.
 
 | Pair                   | Used for                          | Ratio   | Needs |
 | ---------------------- | --------------------------------- | ------- | ----- |
