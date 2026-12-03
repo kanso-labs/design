@@ -26,12 +26,18 @@ jobs:
       - name: Run the unit tests
         run: npm test
 
-  # Every page, at 400px and 1280px, in light and dark, with axe: see
-  # tests/pages.spec.ts.
-  pages:
-    name: Pages
+  # Every page, at 400px and 1280px, in light and dark, in the base and the
+  # sample product colour, with axe: see tests/pages.spec.ts. That is over 2,000
+  # checks, so they run in two shards side by side, each well inside its
+  # timeout.
+  pages-shard:
+    name: Check pages, shard ${{ matrix.shard }} of 2
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
     steps:
       - name: Check out repository
         uses: actions/checkout@v7.0.1
@@ -47,15 +53,26 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: Check every page
-        run: npm run test:pages
+      - name: Check every page in this shard
+        run: npm run test:pages -- --shard=${{ matrix.shard }}/2
 
       - name: Keep the screenshots and the report
         if: always()
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: pages
+          name: pages-${{ matrix.shard }}
           path: |
             playwright-report
             test-results
           retention-days: 14
+
+  # The check the Default ruleset requires, passing only when every shard did.
+  pages:
+    name: Pages
+    if: always()
+    needs: pages-shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require every shard to pass
+        run: test "${{ needs.pages-shard.result }}" = success

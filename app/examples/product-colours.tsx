@@ -1,20 +1,25 @@
 import {
   Button,
   Card,
+  type KuiTheme,
   Link,
   Meter,
   Stack,
   Text,
   ThemeScope,
 } from '@kanso-labs/kanso-ui'
+import { demoProductThemes } from '@kanso-labs/kanso-ui-core/themes'
 
 // The same few kanso-ui components twice: in the base, whose accent is ink,
-// and in Daily's ai. The site loads kanso-ui's tokens.css, under which the
-// library's own product theme keeps the base's colours, so Daily is
-// kanso-ui-core's `.kui-theme-daily` class from that stylesheet, on a
-// ThemeScope so its overrides reach the components inside. Both follow the
-// reader's scheme, as the class does.
-function Sample({ title }: { title: React.ReactNode }) {
+// and in the sample product colour, violet, which belongs to no product. The
+// sample is kanso-ui-core's own, a ProductTheme that defineProductTheme built
+// and checked, handed to ThemeScope as a product hands its own. Both follow
+// the reader's scheme, as the product's colours do. The base keeps its own
+// colours when the reader has the whole site in the sample: `base` is the
+// base's value of each colour the sample moves, from the loader.
+const violet = demoProductThemes.violet
+
+function Sample({ title }: { title: string }) {
   return (
     <Card className="product-sample" variant="outlined">
       <Stack gap="md">
@@ -23,7 +28,7 @@ function Sample({ title }: { title: React.ReactNode }) {
         </Text>
         <Meter label="Focus today" value={50} />
         <Text block variant="bodyMedium">
-          <Link href="#daily-ai" tone="primary" underline="always">
+          <Link href="#the-sample-violet" tone="primary" underline="always">
             See the payments
           </Link>
         </Text>
@@ -36,19 +41,15 @@ function Sample({ title }: { title: React.ReactNode }) {
   )
 }
 
-export function ProductColours() {
+export function ProductColours({ base }: { base: KuiTheme }) {
   return (
     // Its Foundations group is a section of that name already.
     <div className="product-colours">
-      <Sample title="The base: ink" />
-      <ThemeScope className="kui-theme-daily">
-        <Sample
-          title={
-            <>
-              Daily: ai (<span lang="ja">藍</span>)
-            </>
-          }
-        />
+      <ThemeScope theme={base}>
+        <Sample title="The base: ink" />
+      </ThemeScope>
+      <ThemeScope productTheme={violet.productTheme}>
+        <Sample title={`A sample: ${violet.label.toLowerCase()}`} />
       </ThemeScope>
     </div>
   )

@@ -10,10 +10,28 @@ export type Scheme = 'dark' | 'light'
 export type Declarations = Record<string, string>
 
 export type Stylesheet = {
-  /** Daily's product colours, from the `.kui-theme-daily` class. */
-  daily: Record<Scheme, Declarations>
   /** The base: `:root`, and `:root` again under `prefers-color-scheme`. */
   root: Record<Scheme, Declarations>
+}
+
+/**
+ * A product's colours in each scheme: what a `ProductTheme`'s `changes`
+ * holds, every colour the product moves, by name without the leading `--`.
+ * tokens.css holds no product, so they come from the theme itself.
+ */
+export type ProductColours = Record<Scheme, Declarations>
+
+/** A `ProductTheme`'s `changes`, as declarations. */
+export function productColours(
+  changes: Record<Scheme, Readonly<Record<string, string | undefined>>>,
+): ProductColours {
+  const read = (map: Readonly<Record<string, string | undefined>>) =>
+    Object.fromEntries(
+      Object.entries(map).flatMap(([property, value]) =>
+        value === undefined ? [] : [[property.replace(/^--/, ''), value]],
+      ),
+    )
+  return { dark: read(changes.dark), light: read(changes.light) }
 }
 
 function declarations(block: string): Declarations {
@@ -59,10 +77,6 @@ function find(css: string, selector: string, dark: boolean) {
 
 export function parse(css: string): Stylesheet {
   return {
-    daily: {
-      dark: find(css, '.kui-theme-daily', true),
-      light: find(css, '.kui-theme-daily', false),
-    },
     root: {
       dark: find(css, ':root', true),
       light: find(css, ':root', false),
@@ -210,22 +224,47 @@ export function colours(sheet: Stylesheet, notes: Notes): Colour[] {
   })
 }
 
-/** Daily's product colours: each role Daily's class sets, in both schemes. */
-export function product(sheet: Stylesheet, notes: Notes) {
-  const prefix = 'kui-color-'
-  return Object.keys(sheet.daily.light)
-    .filter((name) => name.startsWith(prefix))
-    .map((property) => {
-      const name = property.slice(prefix.length)
-      return {
-        name,
-        note: notes.tokens[`daily-${name}`] ?? '',
-        value: {
-          dark: sheet.daily.dark[property] ?? '',
-          light: sheet.daily.light[property] ?? '',
-        },
-      }
-    })
+/**
+ * A product's colours: each of the product roles, in the order the library
+ * lists them, in both schemes, with the usage note of the role it fills.
+ * Roles are named as the palette names them, `onAccent`, and listed as the
+ * tokens are, `on-accent`.
+ */
+export function product(
+  palette: Record<Scheme, Readonly<Record<string, string>>>,
+  roles: readonly string[],
+  notes: Pick<Notes, 'tokens'>,
+) {
+  return roles.map((role) => {
+    const name = role.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)
+    return {
+      name,
+      note: notes.tokens[`kui-color-${name}`] ?? '',
+      value: {
+        dark: palette.dark[role] ?? '',
+        light: palette.light[role] ?? '',
+      },
+    }
+  })
+}
+
+/**
+ * The base's value of each colour a product moves, as one `--kui-*` map for
+ * both schemes: `light-dark()` where they differ. Handed to a ThemeScope's
+ * `theme`, it keeps the base's colours inside a page drawn in a product's.
+ */
+export function baseOf(sheet: Stylesheet, colours: ProductColours) {
+  const { dark, light } = sheet.root
+  return Object.fromEntries(
+    Object.keys(colours.light).map((name) => {
+      const inLight = resolve(light[name] ?? '', light)
+      const inDark = resolve(dark[name] ?? light[name] ?? '', dark)
+      return [
+        `--${name}`,
+        inLight === inDark ? inLight : `light-dark(${inLight}, ${inDark})`,
+      ]
+    }),
+  )
 }
 
 export type Scalar = {

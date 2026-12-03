@@ -40,15 +40,13 @@ export function AppearanceMenu() {
             <Radio value="dark">Dark</Radio>
           </RadioGroup>
           <RadioGroup
-            description="Each product brings one colour, and only one."
+            description="Each product brings one colour, and only one. Violet is a sample, which belongs to no product."
             label="Product colour"
             onChange={(product) => change({ product: product as Product })}
             value={appearance.product}
           >
             <Radio value="base">The base: ink</Radio>
-            <Radio value="daily">
-              Daily: ai (<span lang="ja">藍</span>)
-            </Radio>
+            <Radio value="violet">A sample: violet</Radio>
           </RadioGroup>
         </Stack>
       </Popover.Content>

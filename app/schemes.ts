@@ -1,13 +1,14 @@
-import type { Declarations } from './tokens.ts'
+import type { Declarations, ProductColours } from './tokens.ts'
 
 import { parse } from './tokens.ts'
 
 // kanso-ui's tokens.css, rewritten so a reader's choice can pin it.
 //
 // The site has a theme switch, light, dark or the system's, and a product
-// switch, the base or Daily. kanso-ui's own tokens.css cannot follow either:
-// it declares every colour on :root under `prefers-color-scheme`, and those
-// declarations win over the library's scheme pin. Yet the site's own CSS
+// switch, the base or the sample product colour. kanso-ui's own tokens.css
+// cannot follow either: it declares every colour on :root under
+// `prefers-color-scheme`, and those declarations win over the library's
+// scheme pin. Yet the site's own CSS
 // needs the `--kui-*` names declared, which the library's compiled styles
 // keep to themselves.
 //
@@ -15,10 +16,14 @@ import { parse } from './tokens.ts'
 // that differs between the schemes becomes `light-dark()`, which follows the
 // `color-scheme` the pin sets; anything else that differs, a shadow, takes
 // its dark value under `data-scheme="dark"`, or under the system's dark
-// unless the reader chose light. Daily's colours apply under
-// `data-product="daily"` on <html>, and inside `.kui-theme-daily`, for a part
-// of a page. The values are tokens.css's own, so the components, which read
-// these names before their built-in defaults, draw exactly what they would.
+// unless the reader chose light. The values are tokens.css's own, so the
+// components, which read these names before their built-in defaults, draw
+// exactly what they would.
+//
+// tokens.css holds no product. The sample's colours, a ProductTheme's
+// `changes`, apply under `data-product` on <html>, written as
+// `productThemeStyle` writes them: one `light-dark()` for a colour each scheme
+// gives its own value, so they follow the scheme pin as the base's do.
 
 const colour = /^(#[0-9a-f]{3,8}|rgba?\([^()]*\)|transparent)$/i
 
@@ -57,16 +62,19 @@ function dark(lines: string[], scope = '', inner = '') {
   return `${block(chosen, lines)}@media (prefers-color-scheme: dark) {\n${block(system, lines)}}\n`
 }
 
-export function schemes(css: string) {
+export function schemes(
+  css: string,
+  product: { colours: ProductColours; name: string },
+) {
   const sheet = parse(css)
   const base = split(sheet.root.light, sheet.root.dark)
-  const daily = split(sheet.daily.light, sheet.daily.dark)
+  const colours = split(product.colours.light, product.colours.dark)
+  const on = `[data-product='${product.name}']`
   return [
     '/* Written by the build from @kanso-labs/kanso-ui/tokens.css: see app/schemes.ts. */',
     block(':root', base.both),
     dark(base.dark),
-    block(":root[data-product='daily'],\n.kui-theme-daily", daily.both),
-    dark(daily.dark, "[data-product='daily']"),
-    dark(daily.dark, '', ' .kui-theme-daily'),
+    block(`:root${on}`, colours.both),
+    dark(colours.dark, on),
   ].join('\n')
 }

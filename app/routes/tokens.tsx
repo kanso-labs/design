@@ -12,7 +12,14 @@ import {
   typeStyles,
   type TypeStyle,
 } from '../tokens'
-import { loadNotes, NOTES_URL, stylesheet, versions } from '../tokens.server'
+import {
+  loadNotes,
+  NOTES_URL,
+  productRoles,
+  sample,
+  stylesheet,
+  versions,
+} from '../tokens.server'
 import type { Route } from './+types/tokens'
 
 // The Tokens pages, built from kanso-ui's tokens.css and kanso-ui-core's
@@ -22,7 +29,7 @@ import type { Route } from './+types/tokens'
 const FAMILIES = {
   colour: {
     description:
-      "Every colour role in light and dark, with its usage note and the contrast it holds: Kanso's own, Daily's product colours, and the Material Design roles the components read today.",
+      "Every colour role in light and dark, with its usage note and the contrast it holds: Kanso's own, the product roles in a sample product colour, and the Material Design roles the components read today.",
   },
   'shape-and-elevation': {
     description:
@@ -51,7 +58,10 @@ export async function loader({ params }: Route.LoaderArgs) {
   const data = {
     colour: () => ({
       colours: colours(sheet, notes),
-      daily: product(sheet, notes),
+      product: {
+        colours: product(sample.productTheme.palette, productRoles, notes),
+        label: sample.label,
+      },
     }),
     'shape-and-elevation': () => ({
       opacity: family(sheet, notes, 'kui-state-layer-opacity-'),
@@ -288,12 +298,18 @@ export default function Tokens({ loaderData }: Route.ComponentProps) {
         body: (
           <>
             <Text block variant="bodyLarge">
-              The product roles Daily replaces, from kanso-ui-core&rsquo;s{' '}
-              <Code>.kui-theme-daily</Code> class. Every other colour stays the
+              The roles a product sets, here in the sample product colour,{' '}
+              {data.product.label.toLowerCase()}, kanso-ui-core&rsquo;s{' '}
+              <Code>demoProductThemes.{data.product.label.toLowerCase()}</Code>,
+              which belongs to no product. Each product supplies its own through{' '}
+              <Code>defineProductTheme</Code>, which checks every pair against
+              Kanso&rsquo;s contrast targets in both schemes. Every role that
+              follows these, <Code>kui-color-primary</Code> and the focus ring
+              among them, follows the product; every other colour stays the
               base&rsquo;s.
             </Text>
             <ColourList
-              items={data.daily.map((colour) => ({
+              items={data.product.colours.map((colour) => ({
                 alias: null,
                 contrast: null,
                 ...colour,
@@ -301,8 +317,8 @@ export default function Tokens({ loaderData }: Route.ComponentProps) {
             />
           </>
         ),
-        id: 'daily',
-        title: "Daily's product colours",
+        id: 'product',
+        title: 'The product roles, in a sample',
       },
       {
         body: (

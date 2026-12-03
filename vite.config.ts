@@ -4,11 +4,15 @@ import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
 
+import { demoProductThemes } from '@kanso-labs/kanso-ui-core/themes'
+
 import { schemes } from './app/schemes.ts'
+import { productColours } from './app/tokens.ts'
 
 // Writes app/styles/generated/tokens.css from the installed kanso-ui's
 // tokens.css before anything reads it, in a form the site's theme switch can
-// pin (see app/schemes.ts). The file is ignored by git: it is the build's.
+// pin (see app/schemes.ts), with the sample product colour, violet, under
+// `data-product="violet"`. The file is ignored by git: it is the build's.
 function kansoTokens(): Plugin {
   return {
     config() {
@@ -22,7 +26,15 @@ function kansoTokens(): Plugin {
         'app/styles/generated/tokens.css',
       )
       mkdirSync(dirname(target), { recursive: true })
-      writeFileSync(target, schemes(source))
+      writeFileSync(
+        target,
+        schemes(source, {
+          colours: productColours(
+            demoProductThemes.violet.productTheme.changes,
+          ),
+          name: 'violet',
+        }),
+      )
     },
     name: 'kanso-tokens',
   }

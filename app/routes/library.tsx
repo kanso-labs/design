@@ -155,9 +155,12 @@ import '@fontsource-variable/roboto-mono/index.css'`}
                 every colour on <Code>:root</Code> under{' '}
                 <Code>prefers-color-scheme</Code>, and those declarations win
                 over a pin, so an app that pins a scheme or a product does not
-                load it. A product brings its colour through its product theme:
-                Daily puts <Code>productTheme.daily</Code> on{' '}
-                <Code>&lt;html&gt;</Code>.
+                load it. A product brings its colour as a theme it builds once
+                from its palette with <Code>defineProductTheme</Code>, which
+                checks every pair against Kanso&rsquo;s contrast targets, then
+                hands to <Code>ThemeScope</Code>&rsquo;s{' '}
+                <Code>productTheme</Code>, or puts on <Code>&lt;html&gt;</Code>{' '}
+                with <Code>productThemeStyle</Code>.
               </Paragraph>
             </>
           ),
@@ -168,7 +171,7 @@ import '@fontsource-variable/roboto-mono/index.css'`}
     },
     'kanso-ui-core': {
       description:
-        "The design data Kanso UI's two component libraries share, in the Kanso design language: every token in each scheme and in Daily's product colour, the demo schemes and the glyphs' path data. It is data and types only; both libraries bundle what they read, so an app installs one of them rather than this.",
+        "The design data Kanso UI's two component libraries share, in the Kanso design language: every token in each scheme, the product roles and the check a product colour passes, the demo schemes with a sample product colour, and the glyphs' path data. It is data and types only; both libraries bundle what they read, so an app installs one of them rather than this.",
       links: [
         {
           href: `${GITHUB}/kanso-ui-core`,
@@ -251,8 +254,13 @@ import '@fontsource-variable/roboto-mono/index.css'`}
           body: (
             <Paragraph>
               Tokens reach components through <Code>ThemeScope</Code>, which
-              takes kanso-ui-core&rsquo;s maps: the base&rsquo;s light and dark,
-              or Daily&rsquo;s, <Code>daily[scheme]</Code>.
+              takes kanso-ui-core&rsquo;s maps of the base, its light and dark.
+              A product brings its colour as the same theme the web takes, built
+              once with <Code>defineProductTheme</Code> and handed to{' '}
+              <Code>ThemeScope</Code>&rsquo;s <Code>productTheme</Code>, since
+              react-native-kanso-ui 0.20.0. There is no{' '}
+              <Code>productThemeStyle</Code> on phones, which have no{' '}
+              <Code>&lt;html&gt;</Code> to put it on.
             </Paragraph>
           ),
           id: 'themes',

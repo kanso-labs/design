@@ -1,7 +1,9 @@
 import css from '@kanso-labs/kanso-ui/tokens.css?raw'
 import kansoUi from '@kanso-labs/kanso-ui/package.json'
+import { productRoles } from '@kanso-labs/kanso-ui-core'
+import { demoProductThemes } from '@kanso-labs/kanso-ui-core/themes'
 
-import { type Notes, parse } from './tokens'
+import { type Notes, parse, productColours } from './tokens'
 
 // The Tokens pages are built from two files, both read as the site builds:
 //
@@ -38,3 +40,10 @@ export function loadNotes() {
 }
 
 export const stylesheet = parse(css)
+
+// The sample product colour, violet: kanso-ui-core's own, which belongs to no
+// product. The site shows a product's colours with it, since tokens.css holds
+// the base alone and each product brings its own through defineProductTheme.
+export const sample = demoProductThemes.violet
+export const sampleColours = productColours(sample.productTheme.changes)
+export { productRoles }

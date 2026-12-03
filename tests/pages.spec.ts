@@ -6,8 +6,9 @@ import { paths } from './paths'
 
 // Every page the sitemap lists, and the not-found page, against WCAG 2.2 AA
 // and axe's best practices, with nothing wider than the window, every icon
-// drawn as its glyph and nothing logged as an error. One page of each kind is
-// photographed into test-results/pages.
+// drawn as its glyph and nothing logged as an error, in the base and in the
+// sample product colour (playwright.config.ts). One page of each kind is
+// photographed into test-results/pages, in each.
 
 // Best-practice rules a page is let off, each with its reason.
 const allowed: Record<string, string[]> = {
@@ -176,23 +177,24 @@ for (const path of paths) {
           `${kinds[path]}-${info.project.name}.png`,
         ),
       })
-
-      // The same page in Daily's colours, as the product switch sets them.
-      await page.evaluate(() =>
-        localStorage.setItem(
-          'kanso-appearance',
-          JSON.stringify({ product: 'daily', scheme: 'system' }),
-        ),
-      )
-      await page.reload()
-      await page.screenshot({
-        fullPage: true,
-        path: join(
-          'test-results',
-          'pages',
-          `${kinds[path]}-${info.project.name}-daily.png`,
-        ),
-      })
     }
   })
 }
+
+// A reader who chose a product colour before the switch offered the sample
+// kept that choice under the product's own name. It still asks for a product
+// colour, so the page opens in the sample.
+test('a product colour stored under its old name opens in the sample', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'wide-light', 'one project is enough')
+  await page.route('https://kansolabs.org/**', (route) => route.abort())
+  await page.addInitScript(() =>
+    localStorage.setItem(
+      'kanso-appearance',
+      JSON.stringify({ product: 'daily', scheme: 'system' }),
+    ),
+  )
+  await page.goto('/')
+  await expect(page.locator('html')).toHaveAttribute('data-product', 'violet')
+})

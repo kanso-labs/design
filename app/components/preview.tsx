@@ -84,7 +84,7 @@ export function Preview({
     /class="k-table-wrap"/g,
     'class="k-table-wrap" tabindex="0" role="region" aria-label="Table"',
   )
-  const html = `<!doctype html><html lang="en"${scheme === 'system' ? '' : ` data-scheme="${scheme}" style="color-scheme: ${scheme}"`}${product === 'daily' ? ' data-product="daily"' : ''}><head><meta charset="utf-8"><title>${title}</title><link rel="stylesheet" href="${tokens}"><link rel="stylesheet" href="${faces}"><link rel="stylesheet" href="${bundle}"><style>${variables}</style></head><body class="k-canvas">${markup}</body></html>`
+  const html = `<!doctype html><html lang="en"${scheme === 'system' ? '' : ` data-scheme="${scheme}" style="color-scheme: ${scheme}"`}${product === 'violet' ? ' data-product="violet"' : ''}><head><meta charset="utf-8"><title>${title}</title><link rel="stylesheet" href="${tokens}"><link rel="stylesheet" href="${faces}"><link rel="stylesheet" href="${bundle}"><style>${variables}</style></head><body class="k-canvas">${markup}</body></html>`
 
   return (
     <iframe
