@@ -19,7 +19,7 @@ jobs:
         uses: actions/checkout@v7.0.1
 
       - name: Set up Node
-        uses: kanso-labs/actions/setup-node@v4.8.2
+        uses: kanso-labs/actions/setup-node@v4.8.3
         with:
           ignore-scripts: true
 
@@ -43,7 +43,7 @@ jobs:
         uses: actions/checkout@v7.0.1
 
       - name: Set up Node
-        uses: kanso-labs/actions/setup-node@v4.8.2
+        uses: kanso-labs/actions/setup-node@v4.8.3
 
       - name: Build the site
         env:
