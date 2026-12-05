@@ -13,7 +13,7 @@ import { propsOf } from './declarations'
 // tarball is read instead, at the version below, as the Tokens pages read
 // kanso-ui-core's notes. Renovate keeps the version current through the custom
 // manager in .github/renovate.json.
-export const REACT_NATIVE_KANSO_UI = '0.20.0'
+export const REACT_NATIVE_KANSO_UI = '0.21.0'
 
 const require = createRequire(import.meta.url)
 const web = dirname(require.resolve('@kanso-labs/kanso-ui/package.json'))
