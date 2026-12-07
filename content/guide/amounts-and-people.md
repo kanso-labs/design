@@ -6,7 +6,7 @@ Amounts in Kanso read like a bank statement written by a friend: the number firs
 
 1. **Title and people:** the project's name in `t-headline`, then the members' `Avatar`s and "You and Ada · 2 people".
 2. **The total:** a label in plain words ("Balance"), the amount in `t-hero`, and the context in ink-muted ("Since the last payment, on 20 Nov").
-3. **Shares:** a thick meter split into each person's share (ink for you, outline for the other person) with a marker at the target, and a legend with marks and mono figures. `Meter` draws one value today; the split meter comes with Kanso's look.
+3. **Shares:** a thick meter split into each person's share (ink for you, outline for the other person) with a marker at the target, and a legend with marks and mono figures. `Meter` draws one value; it has no split form yet.
 4. **Actions:** "Continue", the screen's one accent button, and "Attach file", tonal.
 5. **Payments:** a `Card` of statement rows: the person's avatar in the `leading` slot, the payment as the title, the date and person in the `supporting` line ("30 Nov · you, 21.40"), and the effect on the balance in mono with its sign in the `trailing` slot ("+10.70").
 

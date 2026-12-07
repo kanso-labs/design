@@ -23,7 +23,7 @@ The components still draw on Material Design's corners, `kui-radius-none` to `ku
 
 ## Status marks
 
-A status mark is a small shape that leads a row, a table cell or a meter. It is the system's way of telling kinds of thing apart without colour. `StatusMark` draws them in kanso-ui since 0.56.0, the mark with its label, and `EmptyState` draws the four together; react-native-kanso-ui's is coming, and until then a product there draws marks in its own code from these rules.
+A status mark is a small shape that leads a row, a table cell or a meter. It is the system's way of telling kinds of thing apart without colour. `StatusMark` draws them in kanso-ui since 0.56.0 and in react-native-kanso-ui since 0.21.0, the mark with its label, and `EmptyState` draws the four together.
 
 | Shape | Corner | Stands for |
 | --- | --- | --- |
