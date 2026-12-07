@@ -12,6 +12,9 @@ type around it.
 
 - Wherever an amount of money is shown: inside a list row, down a ledger, as a
   total, or as a large heading-scale figure.
+- For a screen's hero or display number, or a signed figure with a label and a
+  caption in Kanso's faces, use `Figure`. The two share one formatter, so an
+  amount written by either is the same characters.
 - For text that is not an amount, use `Text`.
 
 ## What you provide

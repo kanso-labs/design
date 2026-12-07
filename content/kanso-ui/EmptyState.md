@@ -2,25 +2,26 @@
 
 What a screen, a list or a section draws when it has nothing to show.
 
-No Material Design page draws an empty state, so its layouts are the library's
-own, built from the pages' parts: a mark in a filled circle, a title in title
-large, a line in body medium on on-surface-variant, and one common button. The
-rows follow the lists page's 56dp and 72dp items.
+It follows Kanso's empty state: plain words with one next step. Kanso draws the two column layouts; the two row layouts are the library's own, in Kanso's colours, on the lists page's 56px and 72px rows.
 
 ## When to use
 
-- `kind="first"` (default): a screen or a list with nothing in it yet. A 64dp
-  mark in the primary container, the title, the line (at most 280dp wide) and
-  one filled button, centred across and starting 40dp under what is above it,
-  so it reads as the top of the screen rather than floating in its middle.
-- `size="inline"`: the same for a section, as a 72dp row with a 40dp mark and
-  the line alone.
-- `kind="done"`: a list some things were in and none are left. A check in the
-  primary role and the line, in a 56dp row where the rows were. No title and
-  no button: nothing is wrong.
-- `kind="status"`: a screen that cannot show what it was opened for. The first
-  layout with a neutral mark and an outlined button, since what it offers is a
-  way round rather than the screen's main action.
+- `kind="first"` (default): a screen or a list with nothing in it yet. Kanso's
+  column, centred, 32px above and below and 20px at the sides, its parts 12px
+  apart. The picture is the four status marks — circle, pill, diamond and
+  square, outlined, at their large size — 8px more above the title; Kanso uses
+  no illustration. The title is in the voice face at 22/28 and weight 300 in
+  `ink`, the line in `ink-muted` at 15/22 and at most 320px wide, and the one
+  action is the `accent` Button at 48px.
+- `kind="status"`: a screen that cannot show what it was opened for. The same
+  column, with the reason and a `tonal` button: a retry is a way round what
+  went wrong, not the one thing that needs the person now, so it does not
+  spend the accent.
+- `size="inline"`: a section with nothing in it yet, as a 72px row with the
+  icon in a 40px `container` circle in `ink`, and the line alone.
+- `kind="done"`: a list some things were in and none are left. A 24px check
+  in `ink` and the line, in a 56px row where the rows were. No title and no
+  button: nothing is wrong.
 - Content that is still loading: use `Skeleton`.
 
 ## What you provide
@@ -28,9 +29,11 @@ rows follow the lists page's 56dp and 72dp items.
 - `description`: the line saying what is empty, what is done, or what can be
   done about it. Required on the row forms, since it is all they say.
 - `title` (`first` and `status`): a heading, at `headingLevel` (default `2`,
-  under the app bar's `<h1>`).
-- `icon`: the glyph in the mark, `1em` square in `currentColor`; it is drawn at
-  32dp in a screen's mark and 20dp in a section's. `done` draws its own check.
+  under the app bar's `<h1>`; an `h3` in a card).
+- `icon` (`size="inline"`): the glyph in the row's circle, `1em` square in
+  `currentColor`, drawn at 20px. `done` draws its own check. On the column
+  layouts `icon` is deprecated: the status marks take its place, so it still
+  compiles, draws nothing, and warns once in development; remove it.
 - `action` (`first` and `status`): `{ label, onPress }` or `{ label, href }`,
   the one button.
 
@@ -53,11 +56,12 @@ one in, announce the change through a live region already on the page.
 const { EmptyState } = window.KansoLabsKansoUi
 
 <EmptyState
-  action={{ label: 'Label', onPress: add }}
+  action={{ label: 'Add', onPress: add }}
   description="Supporting line"
-  icon={icon}
   title="Headline"
 />
 <EmptyState size="inline" icon={icon} description="Supporting line" />
 <EmptyState kind="done" description="Supporting line" />
 ```
+
+Spec: Kanso's empty state, with the lists page's rows, https://m3.material.io/components/lists/specs

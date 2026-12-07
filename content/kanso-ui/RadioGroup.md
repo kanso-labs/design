@@ -2,10 +2,15 @@
 
 A labelled set of radio buttons with one selected value between them.
 
-It follows the Material Design radio button: a 20dp ring inside a 40dp state
-layer and a 48dp target, with a 10dp dot in primary once selected. The page
-draws no error state for the button itself, so an invalid group says so
-through its label and message while the buttons keep their colours.
+It is Kanso's radio in Material Design's state layer and motion: a 20px circle
+with a 2px `outline` ring on `kanso-surface`. Chosen, the ring turns `ink` and
+a 10px `ink` dot scales into its centre, told by the dot rather than a hue.
+The group's label is Kanso's legend, `t-label` in `ink-muted`, and each
+option's is `t-body` in `ink`. Hover, keyboard focus and a press lay `ink` at
+8%, 10% and 12% in a 40px layer round the ring, inside a 48px target, and focus
+is Kanso's ring, 2px of `focus-ring` 2px outside the circle. Kanso draws no
+error on the radio itself, so an invalid group says so through its legend and
+message while the radios keep their colours.
 
 ## When to use
 
@@ -27,12 +32,16 @@ through its label and message while the buttons keep their colours.
 
 - `value` with `onChange` to control the selection, or `defaultValue` to let
   the group keep its own.
-- `orientation`: `'vertical'` (default) stacks the buttons; `'horizontal'` lays
-  them along a line that wraps.
+- The radios stack, as Kanso has them, so long labels wrap cleanly.
+  `orientation="horizontal"` is deprecated: it still lays them along a line,
+  with a warning in development. For a short set of choices in one row, use a
+  `SegmentedButton`.
 - `description`: a hint under the group. Replaced by `error` when there is one.
 - `error`: the problem with the current selection; puts the group in its error
   state and sets `aria-invalid`.
 - `isDisabled`, `isReadOnly`, `isRequired`: reach every button from here.
+  Disabled, the ring, the dot and the label drop to `ink` at 38%; give the
+  reason in `description`.
 - `className` and `style` land on the group as a whole.
 
 Arrow keys move the selection between the buttons.
@@ -56,4 +65,4 @@ const { RadioGroup, Radio } = window.KansoLabsKansoUi
 </RadioGroup>
 ```
 
-Spec: https://m3.material.io/components/radio-button/specs
+Spec: https://m3.material.io/components/radio-button/specs, in Kanso's colours, type and metrics.

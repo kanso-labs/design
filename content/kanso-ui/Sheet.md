@@ -2,7 +2,11 @@
 
 A modal panel that arrives from the edge of the screen: a side sheet on a wide window, a bottom sheet on a narrow one.
 
-It pairs the Material Design side sheets and bottom sheets pages by window size. Above the medium breakpoint it is a 400px side sheet pinned to the inline end, full height, with its leading corners rounded. Below it, the same panel is a full-width bottom sheet, only as tall as its content (up to 72px short of the window), rounded along the top. Everything inside — the 24dp side padding, the header, the actions area — is drawn the same in both.
+It follows Kanso's Sheet page: a short task over the page, finished in one go, that rises from the bottom on a phone and opens from the side on a wide window. Below 600px it is the bottom sheet, the window's whole width and only as tall as its content, with Kanso's 28px corner on its top corners, 20px at its sides and 24px below its actions, and a 36 by 4 handle in `outline` 10px below its top edge. From 600px it is the side sheet on the inline end, the window's whole height and 360px wide, never wider than the window less 32px, with the 28px corner on its inner corners and 24px all round.
+
+Both are `kanso-surface` under `ink` with `shadow-3`. The title row holds the title, in the voice face at 22/28 and weight 300, and Close, 8px apart; the parts sit 16px apart with no hairlines between them; and each action spans the row, so Kanso's one main action does, with a second stacked 8px below it. Entry and exit are the browser's smooth scroll, which a swipe also moves — a deliberate departure from Kanso's timed slide, kept for the drag its page asks for; under reduced motion the panel arrives and leaves in place and the scrim fades.
+
+Focus moves into the sheet as it opens, to the first control in its body, then in its footer; a call site's own `autoFocus` still wins. A body whose content fits draws its first and last lines 16px from the title and from the actions.
 
 ## When to use
 
@@ -36,11 +40,11 @@ The scrim draws at `z-index: 900`, under a `Snackbar` and React Aria's popovers 
 ## Parts
 
 - `Sheet.Content` — the panel and the scrim behind it, portalled out of the page.
-- `Sheet.Handle` — the bottom sheet's drag handle, placed first inside the content. On a sheet with `snapPoints` it is a button with a 48px target, named "Drag handle" in the reader's locale, that moves the sheet to its next height, with `aria-expanded` saying whether it rests at the last. Without them it is decoration, hidden from assistive technology, since a swipe anywhere on the panel moves it. It draws nothing on a side sheet.
-- `Sheet.Header` — the row holding the title and, optionally, a close `IconButton`, over a divider.
-- `Sheet.Title` — the headline, in title large; names the sheet.
+- `Sheet.Handle` — the bottom sheet's drag handle, placed first inside the content. A 36 by 4 bar in `outline`. On a sheet with `snapPoints` it is a button with a 48px target, named "Drag handle" in the reader's locale, that moves the sheet to its next height, with `aria-expanded` saying whether it rests at the last. Without them it is decoration, hidden from assistive technology, since a swipe anywhere on the panel moves it. It draws nothing on a side sheet.
+- `Sheet.Header` — the row holding the title and, optionally, a close `IconButton`, 8px apart.
+- `Sheet.Title` — the headline, in the voice face at 22/28; names the sheet.
 - `Sheet.Body` — the content. The only part that scrolls, so the header and footer keep their place.
-- `Sheet.Footer` — the actions, from the leading edge, over a divider; they wrap onto further rows when they do not fit.
+- `Sheet.Footer` — the actions, each spanning the row: the main one first, and a second stacked 8px below it.
 
 ## Example
 
@@ -60,11 +64,11 @@ const { Sheet, Button, IconButton, Text } = window.KansoLabsKansoUi
       <Text tone="muted" variant="bodyMedium">Supporting line describing what the sheet is for.</Text>
     </Sheet.Body>
     <Sheet.Footer>
-      <Button>Confirm</Button>
-      <Button slot="close" variant="outlined">Cancel</Button>
+      <Button variant="filled">Save</Button>
+      <Button slot="close" variant="text">Cancel</Button>
     </Sheet.Footer>
   </Sheet.Content>
 </Sheet>
 ```
 
-Spec: https://m3.material.io/components/side-sheets/specs and https://m3.material.io/components/bottom-sheets/specs
+Spec: Kanso's Sheet page, on Material Design's side sheets and bottom sheets, https://m3.material.io/components/side-sheets/specs and https://m3.material.io/components/bottom-sheets/specs

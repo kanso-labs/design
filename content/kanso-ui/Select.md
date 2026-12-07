@@ -2,10 +2,13 @@
 
 A labelled field that opens a list to choose from.
 
-It is the Material Design exposed dropdown menu: the same box, label,
-supporting line and error as every text field, with a chevron that points down
+It is the Material Design exposed dropdown menu in Kanso's field: the same
+label above a 48px bordered box, supporting line and error as every text field, with a chevron that points down
 while closed and up while open, and a list as wide as the field beneath it, its
-options drawn as menu rows and padded 8dp from its edge. The whole box opens
+options drawn as ListBox's rows and padded 8px from its edge. The list opens
+on `kanso-surface` with Kanso's 12px corner and `kanso-2` shadow, and the
+chevron still turns on Material Design's motion; nothing else in the field
+transitions. The whole box opens
 the list, as a native select does. A long chosen value ends in an ellipsis.
 
 ## When to use
@@ -28,16 +31,14 @@ Extends React Aria's `Select` props.
 - `value` with `onChange` to control it, or `defaultValue` to let it keep its
   own. The value is an option's `id`.
 - `isOpen` with `onOpenChange`, or `defaultOpen`, for the list.
-- `variant`: `'filled'` (default) or `'outlined'`, as the text fields page
-  draws them.
-- `floatingLabel`: whether the label rests in the empty box and floats up once
-  the field is focused or holds a value. `false` keeps it small at the top.
-  Default `true`.
-- `leadingIcon`: a 24dp icon at the start of the box, in the muted role. An
-  icon drawn in `em` takes its size from the slot.
+- `variant`: deprecated. Kanso has one field, a bordered box, which `'filled'` and `'outlined'` both draw; it warns in development, so leave it out.
+- `floatingLabel`: deprecated. The label sits above the box in every state; it warns in development, so leave it out.
+- `leadingIcon`: Kanso's 20px icon at the start of the box, in `ink-muted`.
+  An icon drawn in `em` takes its size from the slot.
 - `description`: a hint under the field. Replaced by `error` when there is one.
-- `error`: the problem with the current value. Its presence draws the error
-  underline and message and sets `aria-invalid`.
+- `error`: the problem with the current value. Its presence draws the 2px
+  `critical` border and the message after its `error` icon, and sets
+  `aria-invalid`.
 - `isDisabled`, `isRequired`.
 - `container`: where to portal the list; defaults to the surrounding
   `ThemeScope`, or the end of the body.
@@ -61,4 +62,4 @@ const { Select, ListBox } = window.KansoLabsKansoUi
 />
 ```
 
-Spec: https://m3.material.io/components/menus/specs
+Spec: https://m3.material.io/components/menus/specs, in Kanso's field.

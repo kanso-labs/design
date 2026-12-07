@@ -2,9 +2,15 @@
 
 A checkbox with its label, and optionally a description or an error under it.
 
-It follows the Material Design checkbox: an 18dp box with a 2dp corner inside a
-40dp state layer and a 48dp target, filled with primary once selected or
-indeterminate, and drawn in the error pair while invalid.
+It is Kanso's checkbox in Material Design's state layer and motion: a 20px box
+with 6px corners and a 2px `outline` edge on `kanso-surface`. Checked, it
+fills with `ink` and shows an `on-ink` tick; indeterminate, the same fill with
+a bar, so a checked box reads by its fill and its mark rather than a hue.
+Invalid, the edge, or the fill once checked, is `critical`. The label beside it
+is `t-body` in `ink`. Hover, keyboard focus and a press lay `ink` at 8%, 10%
+and 12% in a 40px layer round the box, inside a 48px target, and focus is
+Kanso's ring, 2px of `focus-ring` 2px outside the box. The fill and the mark
+fade and grow together, at once for a reader who asks for reduced motion.
 
 ## When to use
 
@@ -34,7 +40,8 @@ Extends React Aria's `CheckboxField` props.
 - `error`: the problem with the current value, in words. Its presence puts the
   checkbox in its error state: the message, the error colours and
   `aria-invalid`.
-- `isDisabled`, `isReadOnly`.
+- `isDisabled`, `isReadOnly`. Disabled, the edge, the fill and the label drop
+  to `ink` at 38%; give the reason in `description`, as Kanso asks.
 - `isRequired`: ends the label in an asterisk. Inside a `CheckboxGroup` the
   group's label carries it instead.
 - `value`: the entry it stands for inside a `CheckboxGroup`, which then owns
@@ -51,4 +58,4 @@ const { Checkbox } = window.KansoLabsKansoUi
 </Checkbox>
 ```
 
-Spec: https://m3.material.io/components/checkbox/specs
+Spec: https://m3.material.io/components/checkbox/specs, in Kanso's colours, type and metrics.
