@@ -59,4 +59,4 @@ Next is the only state the fill shows by itself (outlined, not filled). Done, la
 
 `k-mark`, `k-mark--circle`, `k-mark--pill`, `k-mark--diamond`, `k-mark--square`, `is-next`, `is-late`, `is-now`, `k-mark--lg`, `k-status`.
 
-New in Kanso: neither kanso-ui nor react-native-kanso-ui has it yet. It brings together Spectrum's status light (a dot before a label) and the shapes of Material 3 Expressive.
+New in Kanso, it brings together Spectrum's status light (a dot before a label) and the shapes of Material 3 Expressive. kanso-ui (since 0.56.0) and react-native-kanso-ui (since 0.21.0) build it as `StatusMark`.

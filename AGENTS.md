@@ -138,10 +138,7 @@ into the copy, and **a recopy undoes it, so it has to be made again**:
 | `content/guide/product-colours.md` | The example's `const { … }` line is an import                                                                                                                                                             | Edited in the copy                               |
 | `kanso/bundle.css`                 | Its `@import` of Material Symbols from Google Fonts is left out, since the frame loads the self-hosted face                                                                                               | Edited in the copy                               |
 
-Every other file under `content/` is its source's, byte for byte, but for one
-that is a step ahead of its artifact since kanso-ui 0.54.0: the 0.1.1 entry of
-`content/guide/changelog.md`. Until the artifact takes it, a recopy undoes it,
-so carry it over.
+Every other file under `content/` is its source's, byte for byte.
 
 **A component page is split by its own headings.** Every Kanso component page
 has the same sections; Overview takes "When to use", Usage "Variants", "States",

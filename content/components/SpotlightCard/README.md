@@ -60,4 +60,4 @@ Dark theme: `spotlight` is not `accent`. The dark `accent` turns light so it rea
 
 ## In code
 
-`k-spot`, `k-spot__top`, `k-spot__eyebrow`, `k-spot__main`, `k-spot__lead`, `k-spot__title`, `k-spot__meta`, `k-spot__actions`, with `k-btn--on-spot`, `k-btn--on-spot-tonal`, `k-btn--on-spot-outline` and `k-badge--caution`. New in Kanso: kanso-ui and react-native-kanso-ui have no spotlight card yet.
+`k-spot`, `k-spot__top`, `k-spot__eyebrow`, `k-spot__main`, `k-spot__lead`, `k-spot__title`, `k-spot__meta`, `k-spot__actions`, with `k-btn--on-spot`, `k-btn--on-spot-tonal`, `k-btn--on-spot-outline` and `k-badge--caution`. New in Kanso. kanso-ui (since 0.57.0) builds it as `SpotlightCard`; react-native-kanso-ui has no spotlight card yet.

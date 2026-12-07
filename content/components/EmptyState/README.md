@@ -54,4 +54,4 @@ An empty state takes the place of a list or page that has nothing in it yet: it 
 
 ## In code
 
-`k-empty`, `k-empty__marks`, `k-empty__title` and `k-empty__body`, with `k-mark k-mark--lg` plus `k-mark--circle`, `k-mark--pill`, `k-mark--diamond` and `k-mark--square`, each with `is-next`, and `k-btn k-btn--accent`. New in Kanso: kanso-ui and react-native-kanso-ui have no empty state yet, and both gain an `EmptyState`.
+`k-empty`, `k-empty__marks`, `k-empty__title` and `k-empty__body`, with `k-mark k-mark--lg` plus `k-mark--circle`, `k-mark--pill`, `k-mark--diamond` and `k-mark--square`, each with `is-next`, and `k-btn k-btn--accent`. New in Kanso. kanso-ui (since 0.50.0) and react-native-kanso-ui (since 0.15.0) build it as `EmptyState`, in Kanso's look since kanso-ui 0.59.0 and react-native-kanso-ui 0.22.0.

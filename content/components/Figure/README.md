@@ -63,4 +63,4 @@ Figures are static text. When a value changes, the new one replaces the old in p
 
 ## In code
 
-`k-figure`, `k-figure--hero`, `k-figure--display`, `k-figure--positive`, `k-figure--negative`, `k-figure__unit`, with `k-caption` for the caption. Maps to Currency in kanso-ui and react-native-kanso-ui.
+`k-figure`, `k-figure--hero`, `k-figure--display`, `k-figure--positive`, `k-figure--negative`, `k-figure__unit`, with `k-caption` for the caption. kanso-ui (since 0.57.0) builds it as `Figure`. react-native-kanso-ui has no `Figure` yet; there it still maps to `Currency`.

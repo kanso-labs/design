@@ -154,7 +154,7 @@ function Summary() {
 | Divider | `Separator`, in Divider's look; its `label` draws the now line. |
 | SegmentedControl | `SegmentedButton`, in SegmentedControl's look. |
 | Figure | Built in kanso-ui since 0.57.0; coming in react-native-kanso-ui. `Currency` stays the amount that takes the type around it. |
-| NavigationPane | Built in kanso-ui since 0.60.0, in place of `NavigationRail` and `NavigationTree`, which are deprecated. |
-| StatusMark, InlineAlert | Built under the same names, in kanso-ui since 0.56.0. |
+| NavigationPane | Built in kanso-ui since 0.60.0 and in react-native-kanso-ui since 0.23.0, in place of `NavigationRail` and `NavigationTree`, which are deprecated. |
+| StatusMark, InlineAlert | Built under the same names, in kanso-ui since 0.56.0 and in react-native-kanso-ui since 0.21.0. |
 | SpotlightCard | Built in kanso-ui since 0.57.0; coming in react-native-kanso-ui. |
 
