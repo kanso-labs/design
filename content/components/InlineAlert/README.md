@@ -58,4 +58,4 @@ The alert has no interactive states of its own; its action follows Button (hover
 
 `k-alert`, `k-alert--caution`, `k-alert--positive`, `k-alert--info`, `k-alert--critical`, `k-alert__body`, `k-alert__title`, `k-alert__action`.
 
-New in Kanso: kanso-ui and react-native-kanso-ui have no inline alert yet.
+New in Kanso. kanso-ui (since 0.56.0) and react-native-kanso-ui (since 0.21.0) build it as `InlineAlert`.
