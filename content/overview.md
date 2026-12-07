@@ -54,7 +54,7 @@ The components read Material Design's colour role names, and in kanso-ui-core ev
 - What you press is a pill (`kui-radius-kanso-pill`): buttons, chips, badges, the segmented control, the search field. Fields, menus, snackbars and alerts take `kui-radius-kanso-md` (12px). Cards take `kui-radius-kanso-2xl` (24px) on phones and `kui-radius-kanso-xl` (20px) on the web. The spotlight card, dialogs and sheets take `kui-radius-kanso-3xl` (28px).
 - Shape carries feedback, from Material 3 Expressive. A pressed control tightens its corners and springs back. A selected toggle trades round for square. In a standard button group, the pressed button widens while its neighbours give way. `Button` does this today, and the rest of the actions family takes it with its release.
 - Sizes stay at Kanso's range: buttons and icon buttons go up to 56px. Material 3 Expressive's 96px and 136px buttons are not part of Kanso: `size="xl"` and `size="xxl"` are deprecated and draw at the largest Kanso size.
-- Status marks, four shapes in four states, are how a product tells its kinds of thing apart without colour. StatusMark, the component that draws them, is coming; see Shape and marks.
+- Status marks, four shapes in four states, are how a product tells its kinds of thing apart without colour. `StatusMark` draws them; see Shape and marks.
 - The components still draw on Material Design's shape scale, `kui-radius-none` to `kui-radius-xl` (28px), with `kui-radius-pill` and `kui-radius-circle`, until each family moves to Kanso's corners.
 
 ## Elevation
@@ -120,7 +120,7 @@ The Product colours section has the sample's values and ratios, how a product de
 - Lay out with `Stack` (one `gap` from the spacing scale between a row or a column of children; `align`, `justify`, `wrap`) and `Container` (a centred measure with `maxInlineSize` and `padding`). For a list beside a detail pane use `ListDetail`; for a main pane with a companion, `SupportingPane`.
 - Set every piece of text with `Text`, never with raw font sizes: `variant` is one of the 15 type roles, `tone` one of `neutral`, `muted`, `primary`, `positive`, `negative`, `error` or `inherit`. `Text` renders a `<span>`; `block` makes it a `<p>`, and `render={<h2 />}` changes the element without changing the style.
 - Open an overlay (`Dialog`, `Sheet`, `Popover`, `Menu`) with a `Button` or `IconButton` placed directly inside it, and close it with any button inside its content given `slot="close"`. A dialog nothing on the page opens is its `Dialog.Content` alone, with `isOpen` and `onOpenChange`.
-- Keep one accent action per screen. Until the actions family moves to Kanso, a `filled` `Button` draws in the accent: give the screen's one main action `filled`, and the rest `tonal`, `outlined` or `text`.
+- Keep one accent action per screen. A `filled` `Button` is the ink button, the strong action; give the screen's one highlighted action `variant="accent"`, the rest `filled`, `tonal`, `outlined` or `text`, and a destructive action `critical`.
 
 ```jsx
 import { Button, Card, Currency, Stack, Text } from '@kanso-labs/kanso-ui'
@@ -133,7 +133,7 @@ function Summary() {
         <Stack gap="sm">
           <Text variant="titleMedium">First item</Text>
           <Text variant="headlineSmall">
-            <Currency currency="EUR" locale="en-US" value={-128.4} />
+            <Currency currency="EUR" locale="en-US" value={1240.5} />
           </Text>
           <Stack direction="row" gap="sm" justify="end">
             <Button variant="text">Edit</Button>
@@ -150,10 +150,11 @@ function Summary() {
 
 | Kanso component | In Kanso UI today |
 | --- | --- |
-| AppBar, Avatar, Badge, Breadcrumbs, Button, ButtonGroup, Card, Checkbox, Chip, Dialog, EmptyState, Fab, IconButton, Link, ListItem, Menu, Meter, NavigationBar, ProgressIndicator, RadioGroup, SearchField, Select, Sheet, Slider, Snackbar, Switch, Table, Tabs, TextField, Tooltip | Built, under the same names. Each takes Kanso's look with its family's release. |
-| Divider | `Separator`, which becomes Divider's look. |
-| SegmentedControl | `SegmentedButton` is the control; SegmentedControl's look is coming. |
-| Figure | Coming. `Currency` inside a `Text` sets amounts today. |
-| NavigationPane | Coming. `NavigationRail` and `NavigationTree` hold the destinations on wide windows today. |
-| SpotlightCard, StatusMark, InlineAlert | Coming. |
+| AppBar, Avatar, Badge, Breadcrumbs, Button, ButtonGroup, Card, Checkbox, Chip, Dialog, EmptyState, Fab, IconButton, Link, ListItem, Menu, Meter, NavigationBar, ProgressIndicator, RadioGroup, SearchField, Select, Sheet, Slider, Snackbar, Switch, Table, Tabs, Tag, TextField, Tooltip | Built, under the same names, in Kanso's look: kanso-ui 0.60.0 draws every family listed here. |
+| Divider | `Separator`, in Divider's look; its `label` draws the now line. |
+| SegmentedControl | `SegmentedButton`, in SegmentedControl's look. |
+| Figure | Built in kanso-ui since 0.57.0; coming in react-native-kanso-ui. `Currency` stays the amount that takes the type around it. |
+| NavigationPane | Built in kanso-ui since 0.60.0, in place of `NavigationRail` and `NavigationTree`, which are deprecated. |
+| StatusMark, InlineAlert | Built under the same names, in kanso-ui since 0.56.0. |
+| SpotlightCard | Built in kanso-ui since 0.57.0; coming in react-native-kanso-ui. |
 

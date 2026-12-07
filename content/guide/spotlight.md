@@ -2,7 +2,7 @@
 
 The spotlight answers the first question a person brings to a Kanso product: what needs me right now? It is one spotlight card at the top of the main screen, with a queue behind it, in the product colour.
 
-SpotlightCard is coming. Until it ships, a product builds the spotlight from `Card`, `Text`, `Badge` and `Button` on the spotlight colours, `kui-color-spotlight` and its `on-` tokens, which are in place in both themes and in every product's colour.
+`SpotlightCard` draws it in kanso-ui: the eyebrow that counts the queue, the late status, the item's title and meta line, and the main action across the card with up to two more below it, on the spotlight colours, `kui-color-spotlight` and its `on-` tokens, in both themes and in every product's colour. Give it an `itemKey` per item, and the next item fades into the card while the actions stay, so focus stays on the action pressed.
 
 ## Structure
 
@@ -29,4 +29,4 @@ SpotlightCard is coming. Until it ships, a product builds the spotlight from `Ca
 
 ## Components
 
-SpotlightCard (coming), `Badge`, `Button`, `Snackbar`.
+`SpotlightCard`, `Tag`, `Button`, `Snackbar`.

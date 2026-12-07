@@ -34,4 +34,4 @@ In dark, shadows are deeper but do little against a dark ground, so the surface 
 
 ## The spotlight
 
-The spotlight card is the one surface with a colour of its own (`kui-color-spotlight`). It sits at the raised level without a shadow: its colour is enough. Only one per screen. SpotlightCard is coming; its colours are in place already.
+The spotlight card is the one surface with a colour of its own (`kui-color-spotlight`). It sits at the raised level without a shadow: its colour is enough. Only one per screen: `SpotlightCard` draws it.

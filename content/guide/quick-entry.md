@@ -25,4 +25,4 @@ Quick entry adds something to the timeline, whatever its kind. It always happens
 
 ## Components
 
-`Fab`, `Sheet`, `SegmentedButton` (SegmentedControl's look coming), `TextField`, `NumberField`, `TimeField`, `Select`, `Button`, `Snackbar`.
+`Fab`, `Sheet`, `SegmentedButton` (in SegmentedControl's look), `TextField`, `NumberField`, `TimeField`, `Select`, `Button`, `Snackbar`.

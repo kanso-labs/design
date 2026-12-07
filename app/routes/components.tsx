@@ -11,10 +11,10 @@ import { sectionOf } from '../site'
 import { stylesheet } from '../tokens.server'
 import type { Route } from './+types/components'
 
-// The design's previews, for the cards of the components kanso-ui has not
-// built: the others show their live example.
+// The design's previews, for the cards of the components the site has no live
+// example of: the others show their example.
 export async function loader() {
-  const designed = catalogue.filter((component) => !component.kansoUi)
+  const designed = catalogue.filter((component) => !thumbnails[component.slug])
   return {
     previews: Object.fromEntries(
       await Promise.all(
