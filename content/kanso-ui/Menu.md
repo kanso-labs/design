@@ -2,11 +2,7 @@
 
 A list of actions opened from a button.
 
-It follows the Material Design menu: a surface between 112 and 280 wide with a
-4dp corner, holding 48dp rows with label-large text, and a selected row in
-tertiary container with a check beside its label. Its container is the
-Expressive column's surface container low rather than the baseline's surface
-container.
+It follows Kanso's Menu page, on Material Design's menu: `kanso-surface` with a 12px corner and `shadow-2`, at least 220px wide and 4px above and below its items. It fades in and out over 300ms, at once under reduced motion. An item is 44px, 16px in at either end with 12px between its parts, its label in `t-body` and `ink`, its icon 20px in `ink-muted`, and its shortcut in mono at 12/16 and weight 500 in `ink-muted`. Hover, focus and press lay Kanso's 8%, 10% and 12% layers, and the ring is Kanso's 2px of `focus-ring`, drawn inside the item. A chosen item keeps the surface, its check and its label at weight 600 saying so. A separator has 4px either side, and a section's heading is `t-label` in `ink-muted`.
 
 ## When to use
 
@@ -41,13 +37,18 @@ container.
   the items, usually a `SearchField`; wrap the part in `Autocomplete` to filter
   with it. `renderEmptyState` replaces the muted "No results" row an empty menu
   shows. `container` says where to portal it.
-- `Menu.Item`: one action, with an `id`. Its label is `children`, with
-  `leading` before it, `trailing` after it, and `shortcut` at the end, drawn as
-  a keycap and announced apart from the label. An `href` makes it a link.
+- `Menu.Item`: one action, with an `id`. Its label is `children`, what it
+  does, starting with a verb, with `leading` before it, usually a 20px icon,
+  `trailing` after it, and `shortcut` at the end: a string set in mono, or a
+  `Keycap`, announced apart from the label. `keyShortcuts` gives the keys as
+  `aria-keyshortcuts` writes them, `Control+E`, and hides the drawn shortcut
+  from a screen reader so the keys are not read twice. `isCritical` draws a
+  destructive action's label and icon in `critical`: put it last, after a
+  separator, and name what it does in its label. An `href` makes it a link.
   `isDisabled` greys it out. An item that opens a submenu draws the chevron
   itself.
-- `Menu.Section`: a named group of items; `header` names it.
-- `Menu.Separator`: a rule between groups, with 8dp either side.
+- `Menu.Section`: a named group of items; `header` names it, in `t-label` and `ink-muted`.
+- `Menu.Separator`: a rule between groups, with 4px either side.
 - `Menu.Submenu`: exactly two children, the `Menu.Item` that opens it and the
   `Menu.Content` it opens. `delay` is how long the pointer rests before it
   opens, 200ms by default.
@@ -57,17 +58,17 @@ container.
 ## Example
 
 ```jsx
-const { Menu, Button, Keycap } = window.KansoLabsKansoUi
+const { Menu, Button } = window.KansoLabsKansoUi
 
 <Menu>
   <Button variant="outlined">Actions</Button>
   <Menu.Content>
-    <Menu.Item id="cut" shortcut={<Keycap>⌘X</Keycap>}>Cut</Menu.Item>
-    <Menu.Item id="copy" shortcut={<Keycap>⌘C</Keycap>}>Copy</Menu.Item>
+    <Menu.Item id="cut" keyShortcuts="Control+X" shortcut="Ctrl X">Cut</Menu.Item>
+    <Menu.Item id="copy" keyShortcuts="Control+C" shortcut="Ctrl C">Copy</Menu.Item>
     <Menu.Separator />
-    <Menu.Item id="delete" isDisabled>Delete</Menu.Item>
+    <Menu.Item id="delete" isCritical>Delete</Menu.Item>
   </Menu.Content>
 </Menu>
 ```
 
-Spec: https://m3.material.io/components/menus/specs
+Spec: Kanso's Menu page, on Material Design's menus, https://m3.material.io/components/menus/specs

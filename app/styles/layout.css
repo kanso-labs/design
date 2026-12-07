@@ -1572,3 +1572,7 @@ code {
 .token-table td:last-child {
   min-inline-size: 220px;
 }
+
+.example__pane {
+  max-inline-size: 248px;
+}

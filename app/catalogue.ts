@@ -161,7 +161,12 @@ export const catalogue: Component[] = [
     'Phone bar, five destinations',
     'NavigationBar',
   ),
-  entry('NavigationPane', 'Navigation', 'Web side pane with groups', null),
+  entry(
+    'NavigationPane',
+    'Navigation',
+    'Web side pane with groups',
+    'NavigationPane',
+  ),
   entry('Tabs', 'Navigation', 'Payments, members and settings', 'Tabs'),
 ]
 

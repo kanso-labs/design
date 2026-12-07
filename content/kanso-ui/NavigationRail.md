@@ -2,6 +2,8 @@
 
 The column of top-level destinations a medium or wider window keeps along its leading edge.
 
+**Deprecated.** Kanso's `NavigationPane` replaces this rail and `NavigationTree`. The rail keeps working, drawn as before, and a development build warns once; it will be removed in a later breaking release. Render a `NavigationPane` with the same destinations as `NavigationPane.Item`s.
+
 It follows Material Design's navigation rail in both its forms: collapsed, a
 96px column with each label under its icon, and expanded, 220–360px wide with
 each destination a 56px horizontal pill. The expanded rail is what the spec has
@@ -10,6 +12,7 @@ replace the navigation drawer. Both sit on the surface colour with their content
 
 ## When to use
 
+- In new work, use `NavigationPane` from 840px and `NavigationBar` below it. What follows describes the rail for call sites that still render it.
 - For an app's top-level destinations on medium and wider windows, alongside
   `NavigationBar` on compact ones.
 - Expanded, where the window has room for labels beside the icons.
@@ -45,6 +48,8 @@ replace the navigation drawer. Both sit on the surface colour with their content
 
 - `href` (required), `icon` (required, drawn at 24px) and the label as
   `children` (required).
+- `currentIcon`: the icon drawn while the destination is current, Kanso's filled
+  form of the outlined icon. Left out, `icon` is drawn in both states.
 - `badge`: `true` for a small dot, or a number for a large badge on the icon.
 - `badgeLabel`: what the badge says in words ("3 new"), joined to the item's
   accessible name while the badge is drawn.

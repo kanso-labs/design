@@ -2,20 +2,16 @@
 
 A tab bar and the panels it switches between, built from `Tabs.List`, `Tabs.Tab` and `Tabs.Panel`.
 
-It follows Material Design's primary and secondary tabs: a 48px bar on the
-surface, divided into equal sections over a 1px outline-variant divider. A
-primary tab given an icon stacks it over the label and the bar grows to 64px.
-The spec draws no vertical tabs, so `orientation="vertical"` turns the
-horizontal bar's own measurements on their side, with the divider and the
-indicator along the bar's inline end.
+It follows Kanso's Tabs page: two to five views of one thing, switched without leaving the page. The bar is a row of 48px tabs over a `divider` hairline, each as wide as its label, 8px of room either side and 8px apart, so labels are 24px apart, and a bar wider than its room scrolls sideways rather than wrapping. A label is in `t-label-strong`, `ink-muted` at weight 500 at rest and `ink` at weight 600 when selected, with a 3px `ink` indicator its label's width under it. Selection is ink, never the accent, and the weight and the bar carry it, so colour is never the only cue.
+
+Hover, focus and press lay Kanso's 8%, 10% and 12% layers over a tab and draw its label in `ink`, and the ring is Kanso's 2px of `focus-ring` 2px outside the tab. The indicator slides to the new tab with Material Design's expressive motion, which Kanso's page does not draw, and moves at once under reduced motion. Kanso's tabs are a label alone; an icon or a badge is the library's own and keeps working on one row, the icon before the label at 20px and the badge after it, each 6px away. `orientation="vertical"` stacks the tabs with the hairline and the indicator down the bar's inline end.
 
 ## When to use
 
 - To switch between views of related content at the same level of a page, or
   as a strip that filters the content below without panels of its own.
-- `primary` for the main bar; `secondary` for a strip under a primary one.
 - To move between an app's top-level destinations, use `NavigationBar` or
-  `NavigationRail` instead.
+  `NavigationPane` instead.
 
 ## What you provide
 
@@ -30,13 +26,14 @@ indicator along the bar's inline end.
 
 Extends React Aria's `Tabs`.
 
-- `variant`: `'primary' | 'secondary'` (default `'primary'`). Primary draws the
-  active tab in the primary role with a 3px indicator under its label;
-  secondary keeps the on-surface role with a 2px indicator across the whole tab.
-- `layout`: `'fixed' | 'scrollable'` (default `'fixed'`). Fixed divides the bar
-  into equal sections; scrollable gives each tab its label's width in a bar
-  that scrolls without a scrollbar and brings the selected tab into view. An
-  edge with tabs past it fades.
+- `layout`: `'scrollable' | 'fixed'` (default `'scrollable'`). Scrollable is
+  Kanso's bar: each tab its label's width, in a bar that scrolls without a
+  scrollbar, never wraps, and brings the selected tab into view. An edge with
+  tabs past it fades. `fixed` is deprecated: it still divides the bar into equal
+  sections, each label cut at two lines, and warns once in development; leave
+  `layout` out.
+- `variant`: deprecated. Kanso has one tab bar, which `'secondary'` now draws
+  too, warning once in development; leave `variant` out.
 - `orientation`: `'horizontal' | 'vertical'` (default `'horizontal'`). Vertical
   sets the bar beside its panels.
 - `selectedKey`, `defaultSelectedKey`, `onSelectionChange`, `isDisabled`,
@@ -52,15 +49,16 @@ Extends React Aria's `Tabs`.
 ### `Tabs.Tab`
 
 - `id`: links it to its panel and is the key selection reports.
-- `icon`: a 24px icon, over the label on a primary tab, before it on a
-  secondary one. An icon drawn in `em` takes its size from the slot.
-- `badge`: `true` for a small dot, or a number for a large badge. It sits on a
-  primary tab's icon and after the label elsewhere.
+- `icon`: an icon before the label, at 20px and 6px from it; a tab with an
+  icon stays 48px. An icon drawn in `em` takes its size from the slot.
+- `badge`: `true` for a small dot, or a number for a large badge, 6px after
+  the label.
 - `isDisabled`: announced as disabled and cannot be activated, though the arrow
   keys still reach it.
 - `href`: renders the tab as a link.
 
-A long label wraps onto a second line, then ends in an ellipsis.
+A label stays on one line in Kanso's scrolling bar; in a deprecated fixed bar a
+long label wraps onto a second line, then ends in an ellipsis.
 
 ## Example
 
@@ -76,4 +74,4 @@ const { Tabs } = window.KansoLabsKansoUi
 </Tabs>
 ```
 
-Spec: https://m3.material.io/components/tabs/specs
+Spec: Kanso's Tabs page, on Material Design's tabs, https://m3.material.io/components/tabs/specs
