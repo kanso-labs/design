@@ -5,9 +5,10 @@ import { useAppearance } from '../appearance'
 import tokens from '../styles/generated/tokens.css?url'
 import faces from '../styles/preview.css?url'
 
-// A component the design system has drawn and kanso-ui has not built yet,
-// shown as the design system's own preview: its HTML, in a frame of its own,
-// with the design system's bundle.css. The bundle reads Kanso's short names,
+// A component as the design system draws it, on every Overview tab and on the
+// index cards of the components the site has no live example of: the design
+// system's own preview, its HTML, in a frame of its own, with the design
+// system's bundle.css. The bundle reads Kanso's short names,
 // `--paper`, `--space-lg` and the rest; `aliases` declares each of them as the
 // kanso-ui token of the same role, so the frame draws from the tokens kanso-ui
 // ships, in the reader's scheme, like the rest of the site.

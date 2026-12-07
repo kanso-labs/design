@@ -21,14 +21,15 @@ export type Group = (typeof groups)[number]
 export type Component = {
   group: Group
   /**
-   * The kanso-ui component that implements it, or null where kanso-ui has
-   * none yet: that page shows the design's own preview instead, marked
-   * "Designed, coming to kanso-ui".
+   * The kanso-ui component that implements it. Every entry has one today; null
+   * is for a component the design system draws before kanso-ui builds it,
+   * whose page and card are then marked "Designed, coming to kanso-ui".
    */
   kansoUi: string | null
   /**
-   * What stands in for it meanwhile, in the implementation page's own words,
-   * where that page names something.
+   * For such a component, what stands in for it meanwhile, in the
+   * implementation page's own words, where that page names something. No
+   * entry has one today.
    */
   meanwhile?: string
   /** The folder under content/components, and the component's Kanso name. */

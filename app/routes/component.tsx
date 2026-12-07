@@ -250,6 +250,8 @@ function Overview({
       ) : null}
       <Group id="design" title="The design">
         <Text block tone="muted" variant="bodyMedium">
+          {/* The second text is for a component kanso-ui has not built yet,
+              which no catalogue entry is today. */}
           {component.kansoUi
             ? "The Kanso design system's own drawing of it, in HTML and CSS with kanso-ui's tokens: the look kanso-ui's component moves to with its family's release."
             : "kanso-ui does not have this component yet. This is the Kanso design system's own drawing of it, in HTML and CSS with kanso-ui's tokens."}
@@ -645,7 +647,7 @@ function CodeTab({
                 <Stack className="platform" gap="lg">
                   <Text block variant="bodyLarge">
                     react-native-kanso-ui {data.versions.native} does not have{' '}
-                    <Code>{name}</Code> yet: it is coming there.
+                    <Code>{name}</Code> yet.
                   </Text>
                 </Stack>
               )}
@@ -653,6 +655,8 @@ function CodeTab({
           </Tabs>
         </Group>
       ) : (
+        // For a component kanso-ui has not built yet, which no catalogue entry
+        // is today.
         <Group id="platforms" title="Web and native">
           <Text block variant="bodyLarge">
             Neither kanso-ui nor react-native-kanso-ui has this component yet.{' '}
@@ -702,7 +706,8 @@ export default function ComponentPage({ loaderData }: Route.ComponentProps) {
   const path = `components/${component.slug}`
   const headings = TOC[tab.path]!.filter(
     (heading) =>
-      (heading.id !== 'live' || component.kansoUi) &&
+      (heading.id !== 'live' ||
+        (component.kansoUi && examples[component.slug])) &&
       (heading.id !== 'measurements' ||
         (loaderData.specs?.measurements.length ?? 0) > 0) &&
       (heading.id !== 'do-and-dont' ||
