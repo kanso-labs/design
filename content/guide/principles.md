@@ -7,7 +7,7 @@ Five rules decide every case this system does not spell out. When two of them pu
 A screen has one job, and the thing that needs the person now is shown first and larger than the rest. In a Kanso product that is the spotlight card: the late item, with the action that completes it as the biggest control on the screen. A queue behind it ("Now · 1 of 3") says there is more without showing it all.
 
 - Do give the spotlight the product colour and one main action.
-- Don't put two spotlights, or two accent buttons, on one screen. In Kanso UI today that means one `filled` `Button` per screen; SpotlightCard is coming.
+- Don't put two spotlights, or two accent buttons, on one screen. In Kanso UI that means one `SpotlightCard` per screen, and one accent action.
 
 ## 2. Shape is the type, fill is the state
 

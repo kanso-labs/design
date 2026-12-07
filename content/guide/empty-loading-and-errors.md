@@ -18,7 +18,7 @@ What a screen shows when there is nothing yet, while it waits, and when somethin
 ## Errors
 
 - **In a field:** the field's `error`, which draws a critical border, an error icon and the message under the field. Show what fits: "Enter an amount, like 12.50". Validate on submit, then live while the person fixes it.
-- **After an action:** a critical inline alert above the form or the list, with what happened, how to fix it and a retry: "Couldn't save the file. Check your connection and try again." InlineAlert is coming.
+- **After an action:** a critical inline alert above the form or the list, with what happened, how to fix it and a retry: "Couldn't save the file. Check your connection and try again." `InlineAlert` draws it, with `tone="critical"` and the retry as its `action`.
 - **A whole screen that cannot load:** `EmptyState`'s `status` layout, with the reason in plain words and a button to retry.
 - **Offline:** a caution inline alert at the top: "You're offline. Changes save here and sync later."
 
@@ -30,4 +30,4 @@ What a screen shows when there is nothing yet, while it waits, and when somethin
 
 ## Components
 
-`EmptyState`, `Skeleton`, `ProgressIndicator`, InlineAlert (coming), `TextField`, `Snackbar`, `Dialog`.
+`EmptyState`, `Skeleton`, `ProgressIndicator`, `InlineAlert`, `TextField`, `Snackbar`, `Dialog`.

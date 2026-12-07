@@ -16,7 +16,7 @@ Kanso is one set of decisions shared by every Kanso Labs product, and Kanso UI i
 2. Paint the page in `--kui-color-paper` with `--kui-color-ink` text, and wrap the app in `I18nProvider` with the person's locale.
 3. Never put a colour, a size or a font in a stylesheet when a token exists: write `var(--kui-color-kanso-surface)`, `var(--kui-spacing-kanso-lg)`, `var(--kui-typography-font-family-mono)`.
 4. Let the theme follow the reader, or pin it: `colorScheme.light` or `colorScheme.dark` on `<html>`, or `ThemeScope` with `scheme` for part of a page. Every colour has both values.
-5. Give the product its colour with `productTheme` or `ThemeScope`'s `product`; see Product colours.
+5. Give the product its colour: build its theme once with kanso-ui-core's `defineProductTheme`, then pass it to `ThemeScope`'s `productTheme`, or, on the web, put `productThemeStyle(theme)` on `<html>`; see Product colours.
 6. Run the checklist on the Accessibility page before a release.
 
 ## Agents building with Kanso UI

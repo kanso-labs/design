@@ -2,7 +2,9 @@
 
 A modal dialog centred over the page that fills the window below the medium breakpoint.
 
-It pairs the Material Design dialogs page's basic and full-screen dialogs by window size, as the page does: above 600px a container on surface container high with a 28dp corner, 280–560px wide and 24dp of padding; below it, square corners with a 56dp header and action bar. An alert dialog (`role="alertdialog"`) stays the basic dialog at every width, since the page keeps full screen for tasks.
+It follows Kanso's Dialog page, Kanso's question: the `kanso-surface` fill with Kanso's 28px corner and `shadow-3`, between 280 and 400px wide, with 16px of room around it over the scrim. It pads 24 all round and leaves 16 between the title, the body and the actions. The title is in the voice face at 26/32 and weight 300, and the body in `ink-muted` at 15/22. It rises 16px as it fades in over 300ms, and under reduced motion only fades. Below 600px a dialog of the default role fills the window, as Material Design's full-screen dialog does, in Kanso's colours, with its title at 22/28 and `divider` hairlines. An alert dialog (`role="alertdialog"`) stays the centred dialog at every width.
+
+Focus moves into the dialog as it opens: an alert dialog focuses Cancel, never a `critical` button; a dialog focuses the first control in its body, then in its footer. A call site's own `autoFocus` still wins. A body whose content fits draws its first and last lines 16px from the title and from the actions; one that scrolls is clipped 16px from them.
 
 ## When to use
 
@@ -38,9 +40,9 @@ The scrim draws at `z-index: 900`, under a `Snackbar` and React Aria's popovers 
 
 - `Dialog.Content` — the dialog and the scrim behind it, portalled out of the page.
 - `Dialog.Header` — the row holding the title and, optionally, a close `IconButton`.
-- `Dialog.Title` — the headline, in headline small (title large when full screen); names the dialog.
-- `Dialog.Body` — the supporting content, in body medium. The only part that scrolls, so the header and actions stay put.
-- `Dialog.Footer` — the actions, aligned to the trailing edge and wrapping onto another row when they do not fit.
+- `Dialog.Title` — the headline, in the voice face at 26/32 (22/28 when full screen); names the dialog.
+- `Dialog.Body` — the supporting content, at 15/22 in `ink-muted`. The only part that scrolls, so the header and actions stay put.
+- `Dialog.Footer` — the actions, aligned to the trailing edge and wrapping onto another row when they do not fit. Use the library's buttons: Cancel first as a `text` button, and the action last as the `filled` button, or `critical` for a destructive one, its label saying what it does.
 
 ## Example
 
@@ -60,10 +62,10 @@ const { Dialog, Button, IconButton, Text } = window.KansoLabsKansoUi
     </Dialog.Body>
     <Dialog.Footer>
       <Button slot="close" variant="text">Cancel</Button>
-      <Button slot="close" variant="text">Confirm</Button>
+      <Button slot="close" variant="filled">Save</Button>
     </Dialog.Footer>
   </Dialog.Content>
 </Dialog>
 ```
 
-Spec: https://m3.material.io/components/dialogs/specs
+Spec: Kanso's Dialog page, on Material Design's dialogs, https://m3.material.io/components/dialogs/specs

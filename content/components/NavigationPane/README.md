@@ -59,4 +59,4 @@ The navigation pane is the column on the left of a product on the web that holds
 
 ## In code
 
-`k-pane`, `k-pane__item`, `k-pane__heading` and `k-pane__trail`, with `k-icon`, `k-icon--fill`, `k-avatar k-avatar--sm k-avatar--group` and `k-figure--positive`. In kanso-ui and react-native-kanso-ui it maps to `NavigationRail` and `NavigationTree`, which become this one pane.
+`k-pane`, `k-pane__item`, `k-pane__heading` and `k-pane__trail`, with `k-icon`, `k-icon--fill`, `k-avatar k-avatar--sm k-avatar--group` and `k-figure--positive`. kanso-ui (since 0.60.0) and react-native-kanso-ui (since 0.23.0) build it as `NavigationPane`, which replaces `NavigationRail` and `NavigationTree`. Both libraries deprecate those two.

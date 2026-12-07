@@ -37,7 +37,7 @@ In code the families are `--kui-typography-font-family-voice`, `-plain` and `-mo
 - `Text` takes the 15 Material Design roles today, `displayLarge` to `labelSmall`, and the components set their own text with them. Head pages with `headlineMedium` or `headlineLarge`, cards and dialogs with the title roles, and set running text in `bodyMedium`.
 - Kanso's styles are `t-` classes in this system's tokens.css, for a design's own elements, and `--kui-typography-t-*` custom properties in code (`--kui-typography-t-hero-size`, `-line-height`, `-weight`, `-font`, `-tracking`).
 - `Text` moves to Kanso's scale with the type release, and each family's labels with that family's release.
-- `Currency` and `Code` set themselves in mono and take no size of their own: put them inside a `Text`. Figure, which will set the hero number and every other figure, is coming.
+- `Currency` and `Code` set themselves in mono and take no size of their own: put them inside a `Text`. `Figure` sets the hero number in `t-hero`, a display number in `t-title`, and every other figure in mono at the size of the text around it.
 
 ## Rules
 

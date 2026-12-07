@@ -1,15 +1,18 @@
 # Button
 
-A labelled button at five emphasis levels and five heights, which can also act as a link or a toggle.
+Kanso's button: a labelled pill at six emphasis levels and three heights, which can also act as a link or a toggle.
 
-It follows the Material Design buttons page, including its newer colour pairs and the pressed shape morph. Under forced colours a button with a container is drawn as a 1px rule, so it keeps a visible edge. Its container, label and rule colours, its shadow and its corner ease between states over the short motion duration, and move at once for a reader who asks for reduced motion.
+It draws Kanso's colours, type, focus ring and shadows on Material Design's expressive form: the scale, the pressed shape morph and the motion. Hover, keyboard focus and a press lay the label's colour over the container at 8%, 10% and 12%, and nothing lifts on hover. Focus is Kanso's ring, 2px in the `focus-ring` role, 2px outside, so a page in a product's colours rings its buttons in the product's accent. Under forced colours a button with a container is drawn as a 1px rule, so it keeps a visible edge. Its colours, shadow and corner ease between states, and move at once for a reader who asks for reduced motion.
 
 ## When to use
 
-- For an action a person takes on the page: submit a form, confirm a dialog, open a flow.
+- `filled`, the ink button, for the strong action in a view: submit a form, confirm a dialog.
+- `accent` for the one highlighted action a screen exists for, in the product's colour; with no product colour it draws in ink. Keep it to one per screen.
+- `tonal`, `outlined` or `text` for the actions beside it, and `critical` for destructive actions only.
 - With `href`, for a navigation that should look like a button; it renders an `<a>`. For a link inside running text, use `Link`.
 - With `isSelected`, `defaultSelected` or `onChange`, for an on/off state; it reports it through `aria-pressed`.
 - Reach for `IconButton` when the control is an icon alone, `Fab` for a screen's primary action, `SplitButton` for an action with a menu of alternatives, and `ButtonGroup` or `SegmentedButton` for a set.
+- Kanso asks for the reason beside a disabled button; write it next to the button.
 
 ## What you provide
 
@@ -21,23 +24,31 @@ It follows the Material Design buttons page, including its newer colour pairs an
 
 Extends React Aria's `Button` (its `ToggleButton` for a toggle, its `Link` given `href`), so `onPress`, `isDisabled`, `type` and the form props work as there.
 
-- `variant`: `'filled' | 'tonal' | 'elevated' | 'outlined' | 'text'`, default `'filled'`. `filled` and `tonal` carry a container; `outlined` and `text` sit on the page; `elevated` sits on a low surface with a shadow, for a busy background.
-- `size`: `'xs' | 'md' | 'lg' | 'xl' | 'xxl'`, default `'md'`. Heights 32, 40, 56, 96 and 136px: the spec's XS, S, M, L and XL, each with its own padding and type role.
-- `shape`: `'round' | 'square'`, default `'round'`. `round` rests at half the container's height, which is the pill for a label on one line; `square` at the size's rounded rectangle. Either tightens while pressed, and a toggle trades one for the other once selected.
-- `icon`: a node before the label, 20px at `xs` and `md`, 24px at `lg`, 32px at `xl`, 40px at `xxl`.
+- `variant`: `'filled' | 'accent' | 'tonal' | 'outlined' | 'text' | 'critical' | 'elevated'`, default `'filled'`.
+  - `filled`: `on-ink` on `ink`, the strong action.
+  - `accent`: `on-accent` on `accent`, the one highlighted action.
+  - `tonal`: `ink` on `container`.
+  - `outlined`: `ink` inside a 1px `outline` edge.
+  - `text`: an `accent` label with no container.
+  - `critical`: `on-critical` on `critical`, for destructive actions.
+  - `elevated` is deprecated, since Kanso draws no raised button: it draws an `ink` label on `kanso-surface` at `shadow-kanso-1`. Use `tonal` or `outlined`.
+- `size`: `'xs' | 'md' | 'lg'`, default `'md'`. Heights 32, 40 and 56px, padded 16, 20 and 32px a side, in `t-label-strong` (14px at `xs`, 15px at `md`) and `t-body-strong` at `lg`. `xl` and `xxl` are deprecated: they draw at `lg`, with a warning in development.
+- `shape`: `'round' | 'square'`, default `'round'`. `round` rests at half the container's height, the pill; `square` at 12px, or 16px at `lg`. Either tightens while pressed, and a toggle trades one for the other once selected.
+- `icon`: a node before the label, 20px at `xs` and `md`, 24px at `lg`.
 - `href`, `rel`, `target`: render the button as a link with the same look. A link is never a toggle and never pending.
-- `isSelected` / `defaultSelected` / `onChange`: make it a toggle. Any variant but `text`, which the spec gives no selected colours.
-- `isPending`: shows a progress ring in place of the label, keeping the width, marks the button `aria-busy` and shows the progress cursor; a press does nothing until it clears. `pendingLabel` names the ring for screen readers (default "Loading" in English).
-- `disableRipple`: turns off the press ripple; the hover and pressed layers stay.
+- `isSelected` / `defaultSelected` / `onChange`: make it a toggle. `filled`, `tonal`, `outlined` and the deprecated `elevated` take one. A selected toggle shows its state in two ways: `filled` rests on `container` and fills `ink`; `outlined` turns its edge `ink` around a `container` fill; `tonal` lifts to `kanso-surface` inside an `ink` edge. Its label turns bold, held at the bold width so nothing moves, and its corner trades round for square.
+- `isPending`: shows Kanso's 24px spinner in place of the label at every size, keeping the width, marks the button `aria-busy` and shows the progress cursor; a press does nothing until it clears. `pendingLabel` names the ring for screen readers (default "Loading" in English).
+- `isDisabled`: one look for every variant, `ink` at 12% behind a label at 38%, with no edge, layer or shadow.
+- `disableRipple`: turns off the press ripple; the press then draws its layer flat at the same 12%.
 
 ## Example
 
 ```jsx
 const { Button } = window.KansoLabsKansoUi
 
-<Button variant="filled" onPress={save}>Save changes</Button>
+<Button variant="accent" onPress={save}>Save changes</Button>
 <Button variant="outlined" size="lg" icon={<PlusIcon />}>Label</Button>
 <Button variant="tonal" defaultSelected>Label</Button>
 ```
 
-Spec: https://m3.material.io/components/buttons/specs
+Spec: https://m3.material.io/components/buttons/specs, in Kanso's colours, type and metrics.

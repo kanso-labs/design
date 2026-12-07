@@ -1,25 +1,27 @@
 # Badge
 
-A small mark on the corner of what it wraps, usually an icon, that flags something new there: a 6dp dot, or with `count` a 16dp badge holding a number.
+A small mark on the corner of what it wraps, usually an icon, that flags something new there: a 6px dot, or with `count` Kanso's count, a 20px pill holding a number.
 
-It follows Material Design's badges page: both sizes use the error colour pair on a full corner, and the count is set in label small with tabular figures.
+It is Kanso's badge on Material Design's badges page: both sizes are `ink`, the count an `ink` pill under `on-ink`, 11px bold with tabular figures, with a 2px ring that parts it from what it sits on. The ring is `paper` unless `--kui-color-ring` names the ground the badge sits on, and a mark standing in a line of text, or in a navigation destination beside its label, wears none.
 
 ## When to use
 
 - To flag that something behind an icon or a control has changed, or how many new things wait there.
 - Without children, as a mark standing in the line after a label.
-- On a tab or a navigation destination, reach for that part's own `badge` prop (`Tabs.Tab`, `NavigationBar.Item`, `NavigationRail.Item`) rather than wrapping it yourself.
+- On a tab or a navigation destination, reach for that part's own `badge` prop (`Tabs.Tab`, `NavigationBar.Item`, `NavigationPane.Item`) rather than wrapping it yourself.
 - For a read-only label beside a word, such as a status or a version, use `Tag`.
 
 ## What you provide
 
 - `children`: the element the mark sits on, usually a 24dp icon. Leave it out to draw the mark alone in the line.
-- The mark is hidden from assistive technology, so put what it says in the name of the control it sits on: `aria-label="Notifications, 3 new"`.
+- The mark is hidden from assistive technology, so put what it says in the name of the control it sits on: `aria-label="Notifications, 3 new"`, so the name a speech-input user says is the name the control has. A badge standing in a line of text says it in `label` instead.
+- On a ground other than `paper`, such as a card or a selected row, set `--kui-color-ring` to that ground's colour on an element around the badge.
 
 ## Props
 
-- `count`: `number` — draws the large badge holding this number. Left out, the badge is the small dot. A count of `0` still draws, so leave the badge out when there is nothing to count.
+- `count`: `number` — draws Kanso's count holding this number. Left out, the badge is the small dot. A count of `0` still draws, so leave the badge out when there is nothing to count.
 - `max`: `number`, default `999` — the largest count shown as itself. Above it the badge reads `max` and a plus, as `999+`.
+- `label`: `string` — what a screen reader hears in the mark's place, the count with the words that say what it counts, "3 left". It is drawn nowhere. Give it to a badge standing in a line of text, after the title it counts for; on a control's icon leave it out.
 - `render`: another element to render in place of the wrapping `<span>`.
 
 The number is formatted in the page's locale, and the mark stays on the trailing corner in right-to-left layouts. `className` and `style` land on the element wrapping what the badge is drawn on.
@@ -34,6 +36,10 @@ const { Badge, IconButton } = window.KansoLabsKansoUi
     <BellIcon />
   </Badge>
 </IconButton>
+
+<Text>
+  Tasks <Badge count={3} label="3 left" />
+</Text>
 ```
 
-Spec: https://m3.material.io/components/badges/specs
+Spec: https://m3.material.io/components/badges/specs, in Kanso's colours and metrics.

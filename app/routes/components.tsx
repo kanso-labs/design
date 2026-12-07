@@ -11,10 +11,10 @@ import { sectionOf } from '../site'
 import { stylesheet } from '../tokens.server'
 import type { Route } from './+types/components'
 
-// The design's previews, for the cards of the components kanso-ui has not
-// built: the others show their live example.
+// The design's previews, for the cards of the components the site has no live
+// example of: the others show their example.
 export async function loader() {
-  const designed = catalogue.filter((component) => !component.kansoUi)
+  const designed = catalogue.filter((component) => !thumbnails[component.slug])
   return {
     previews: Object.fromEntries(
       await Promise.all(
@@ -72,7 +72,11 @@ export const meta: Route.MetaFunction = () =>
     title: 'Components',
   })
 
-/** Whether kanso-ui has the component, in words and an icon, never colour alone. */
+/**
+ * Whether kanso-ui has the component, in words and an icon, never colour
+ * alone. Every component in the catalogue has a kanso-ui name today; the
+ * "Designed" form is for one the design system draws before kanso-ui builds it.
+ */
 export function Availability({ kansoUi }: { kansoUi: string | null }) {
   return (
     <span
@@ -89,6 +93,9 @@ export function Availability({ kansoUi }: { kansoUi: string | null }) {
 export default function Components({ loaderData }: Route.ComponentProps) {
   const { previews, variables } = loaderData
   const section = sectionOf('components')!
+  const unexampled = catalogue.filter(
+    (component) => !thumbnails[component.slug],
+  ).length
   const headings = groups.map((group) => ({
     id: slug(group),
     level: 2 as const,
@@ -99,7 +106,7 @@ export default function Components({ loaderData }: Route.ComponentProps) {
     <Shell current="components" headings={headings} section={section}>
       <article className="article">
         <PageHeader
-          lede={`${catalogue.length} components in seven groups. Each page has the design's guidelines and live examples in kanso-ui; the ${catalogue.filter((component) => !component.kansoUi).length} kanso-ui does not have yet show the design's own preview.`}
+          lede={`${catalogue.length} components in seven groups. Each page has the design's guidelines and live examples in kanso-ui${unexampled ? `; the ${unexampled} with no live example yet show the design's own preview` : ''}.`}
           title="Components"
         />
         {groups.map((group) => (

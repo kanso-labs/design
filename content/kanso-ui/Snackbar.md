@@ -2,7 +2,9 @@
 
 A brief message at the bottom of the window, with an optional action and close button, shown from a queue you can reach from anywhere.
 
-It follows Material Design's snackbar page: an inverse surface strip at a 4dp corner and elevation 3, body medium text in inverse on surface, the action in inverse primary, 8dp from the window's edges, and between 320 and 576dp wide above the 600dp breakpoint (full width below it). It shows one message at a time: a new one replaces the one on screen, and nothing waits behind it.
+It follows Kanso's Snackbar page: a strip on `ink` with a 12px corner and `shadow-2`, at least 48px tall and at most 560px wide, as wide as the window less its 8px margins below 600px. The message is in `on-ink` at 14/20, padded 6px top, bottom and at the end and 16px at the start, with 12px between its parts. Its action is the library's `text` Button in `accent-on-ink` and its close button the library's IconButton in `on-ink`, both 36px tall with a 48px press area, and every focus ring on the strip is `accent-on-ink`. It rises 16px as it fades in over 300ms, and under reduced motion only fades.
+
+It shows one message at a time: a new one replaces the one on screen, closing it, and nothing waits behind it. The words are announced politely, by a visually hidden `role="status"` region the snackbar renders where it is mounted, before any message arrives, so a confirmation never interrupts a screen reader. Escape closes the strip while focus is inside it.
 
 ## When to use
 
@@ -23,7 +25,7 @@ Extends React Aria's toast region.
 - `closeLabel`: `string` — the close button's accessible name. Left out, React Aria names it in the reader's locale ("Close" in English).
 - `aria-label`: `string` — the region's name. Left out, React Aria names it with a count of its messages, in the reader's locale. Pass a translated name only to replace that.
 
-`className` and `style` land on the region. While a full-screen `Dialog` or a `Sheet` with a footer is open, the region rises above their actions.
+`className` and `style` land on the region. The region always lands at the end of `<body>`, so an app that scopes its theme to a subtree puts the theme on `:root` for the snackbar to be drawn in it. While a full-screen `Dialog` or a `Sheet` with a footer is open, the region rises above their actions.
 
 ## Parts
 
@@ -31,9 +33,9 @@ Extends React Aria's toast region.
 
 - `add(message, options)` — shows a message in place of the one on screen and returns its key. Options:
   - `action`: `{ label, onPress }` — one action after the message. Pressing it runs `onPress` and closes the snackbar.
-  - `tone`: `'failure'` — leads the message with a warning glyph in the inverse error, so a failure does not look like a confirmation. Left out, the message is a confirmation. The glyph is not announced, so the words must say what failed.
+  - `tone`: `'failure'` — leads the message with a warning glyph in `on-ink`, 12px from the words, so a failure differs from a confirmation by its shape. Left out, the message is a confirmation. The glyph is not announced, so the words must say what failed.
   - `showCloseButton`: `boolean`, default `false` — a close button at the end.
-  - `timeout`: milliseconds, held to at least four seconds so a message can be read. Five seconds for a message alone; a message with an action stays until it is taken or closed. `0` keeps any message up until something closes it. Timers pause while the region is hovered or focused.
+  - `timeout`: milliseconds. Six seconds for a message alone; a message with an action stays until it is taken or closed. Kanso's least is six seconds for a message alone and ten with an action, so a shorter `timeout` is lengthened to that, warning once in development. `0` keeps any message up until something closes it; give it an action or a close button. Timers pause while the region is hovered or focused.
   - `onClose`: runs however the snackbar closes, including being replaced.
 - `close(key)` closes one message; `clear()` closes the one on screen. A snackbar fades out as it leaves.
 
@@ -50,4 +52,4 @@ messages.add('First item saved', {
 })
 ```
 
-Spec: https://m3.material.io/components/snackbar/specs
+Spec: Kanso's Snackbar page, on Material Design's snackbar, https://m3.material.io/components/snackbar/specs

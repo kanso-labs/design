@@ -2,12 +2,12 @@
 
 A navigational link that takes its size and face from the text it sits in.
 
-Material Design has no inline link, so this follows the nearest component, the text button: its label's primary colour on no container, and the disabled treatment every page gives content. What says it can be followed is its own underline, a 1px rule that turns fully primary on hover.
+It is Kanso's link, drawn in the product's accent, which is ink on a page with no product colour. What says it can be followed is its underline: a 1px rule 3px below the text, in every state, that thickens to 2px on hover, so colour is never the only thing separating it from the sentence. Focus is Kanso's ring, and a disabled link takes Kanso's disabled ink.
 
 ## When to use
 
 - For navigation inside running text, a footer, a breadcrumb trail or a nav.
-- Keep `underline` at its default in prose: without the rule, colour alone separates the link from the sentence, which some readers cannot see.
+- `tone="inherit"` for a quiet link in supporting lines and captions, where the accent would compete with the screen's one highlighted action.
 - Reach for `Button` with `href` when the link should look like a control standing on its own, and `Breadcrumbs` for a trail of links to the current page.
 
 ## What you provide
@@ -20,8 +20,8 @@ Material Design has no inline link, so this follows the nearest component, the t
 
 Extends React Aria's `Link`, so `onPress` fires for pointer, touch and keyboard alike, `target`, `rel` and `isDisabled` work as there, and a `RouterProvider` above it turns a navigation into a client-side one. A `Breadcrumbs` or `Menu` around it reaches it through context. Every `aria-*` prop is forwarded to the element.
 
-- `tone`: `'primary' | 'inherit'`, default `'primary'`. `primary` marks the link out from the text around it; `inherit` takes the surrounding colour and leans on the underline, for places already understood to be links.
-- `underline`: `'always' | 'hover' | 'none'`, default `'always'`. `hover` and `none` are for links whose position already announces them, such as a row of footer links.
+- `tone`: `'primary' | 'inherit'`, default `'primary'`. `primary` is Kanso's link, in the accent; `inherit` is its quiet link, in the colour of the text around it, still underlined.
+- `underline`: `'always'`, the default and Kanso's link. `hover` and `none` are deprecated and still draw as before, since Kanso never drops the underline; use `tone="inherit"` for a calmer line.
 - `render`: React Aria's function form, handed the anchor's props to spread onto an element of your own.
 
 A long address breaks rather than widening the page.
@@ -35,7 +35,7 @@ const { Link, Text } = window.KansoLabsKansoUi
   A paragraph of supporting copy with <Link href="#first">a link inside it</Link>.
 </Text>
 
-<Link href="#first" tone="inherit" underline="hover">First item</Link>
+<Link href="#first" tone="inherit">First item</Link>
 ```
 
-Spec: no Material Design counterpart; it follows the text button's colour roles, https://m3.material.io/components/buttons/specs
+Spec: no Material Design counterpart; it follows Kanso's link, nearest the text button, https://m3.material.io/components/buttons/specs

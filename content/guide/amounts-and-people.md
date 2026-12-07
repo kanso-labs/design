@@ -17,7 +17,7 @@ Amounts in Kanso read like a bank statement written by a friend: the number firs
 - negative only for real losses or debts that need action, such as an overdue bill.
 - critical never appears for money.
 
-`Currency` writes the sign and the locale's format; its `sign` prop decides when the sign shows, and `tone="auto"` reads positive or negative off the value. Set it inside a `Text`. Figure, which will set the hero amount in the voice face and every other in mono, is coming.
+`Currency` writes the sign and the locale's format; its `sign` prop decides when the sign shows, and `tone="auto"` reads positive or negative off the value. Set it inside a `Text`. `Figure` sets the hero amount in the voice face and every other in mono, signs a `positive` or `negative` amount by Kanso's rule, and takes a label above and a caption below.
 
 ## Rules
 
@@ -29,4 +29,4 @@ Amounts in Kanso read like a bank statement written by a friend: the number firs
 
 ## Components
 
-Figure (coming; `Currency` today), `Meter`, `Avatar`, `ListItem`, `Card`, `Button`.
+`Figure`, `Currency`, `Meter`, `Avatar`, `ListItem`, `Card`, `Button`.

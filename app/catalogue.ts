@@ -21,14 +21,15 @@ export type Group = (typeof groups)[number]
 export type Component = {
   group: Group
   /**
-   * The kanso-ui component that implements it, or null where kanso-ui has
-   * none yet: that page shows the design's own preview instead, marked
-   * "Designed, coming to kanso-ui".
+   * The kanso-ui component that implements it. Every entry has one today; null
+   * is for a component the design system draws before kanso-ui builds it,
+   * whose page and card are then marked "Designed, coming to kanso-ui".
    */
   kansoUi: string | null
   /**
-   * What stands in for it meanwhile, in the implementation page's own words,
-   * where that page names something.
+   * For such a component, what stands in for it meanwhile, in the
+   * implementation page's own words, where that page names something. No
+   * entry has one today.
    */
   meanwhile?: string
   /** The folder under content/components, and the component's Kanso name. */
@@ -116,19 +117,18 @@ export const catalogue: Component[] = [
   entry('Badge', 'Content', 'Status in words, colour second', 'Badge'),
   entry('Card', 'Content', 'Default, web, flush and flat', 'Card'),
   entry('Divider', 'Content', 'Hairline and the now line', 'Separator'),
-  // content/guide/implementation.md: both are coming, not yet built.
-  entry(
-    'Figure',
-    'Content',
-    'Hero, display and signed figures',
-    null,
-    undefined,
-    '`Currency` sets amounts today.',
-  ),
+  // kanso-ui has StatusMark and InlineAlert since 0.56.0, Figure and
+  // SpotlightCard since 0.57.0, and NavigationPane since 0.60.0.
+  entry('Figure', 'Content', 'Hero, display and signed figures', 'Figure'),
   entry('ListItem', 'Content', 'Statement, day and web rows', 'ListItem'),
-  entry('SpotlightCard', 'Content', 'The one thing that needs you now', null),
+  entry(
+    'SpotlightCard',
+    'Content',
+    'The one thing that needs you now',
+    'SpotlightCard',
+  ),
   entry('Table', 'Content', 'The timeline as a compact table', 'Table'),
-  entry('InlineAlert', 'Status', 'Icon, bold lead, short text', null),
+  entry('InlineAlert', 'Status', 'Icon, bold lead, short text', 'InlineAlert'),
   entry('Meter', 'Status', 'A value against a known total', 'Meter'),
   entry(
     'ProgressIndicator',
@@ -136,7 +136,12 @@ export const catalogue: Component[] = [
     'Bars and spinners while work runs',
     'ProgressIndicator',
   ),
-  entry('StatusMark', 'Status', 'Shape is the type, fill is the state', null),
+  entry(
+    'StatusMark',
+    'Status',
+    'Shape is the type, fill is the state',
+    'StatusMark',
+  ),
   entry('Dialog', 'Feedback', 'One question before going on', 'Dialog'),
   entry('EmptyState', 'Feedback', 'No files yet, one next step', 'EmptyState'),
   entry('Sheet', 'Feedback', 'A short task over the page', 'Sheet'),
