@@ -21,6 +21,7 @@ import {
   Menu,
   Meter,
   NavigationBar,
+  NavigationPane,
   ProgressIndicator,
   Radio,
   RadioGroup,
@@ -665,7 +666,7 @@ function AppBars() {
 
 function Crumbs() {
   return (
-    <Breadcrumbs aria-label="Breadcrumbs example">
+    <Breadcrumbs aria-label="Example trail to Studio">
       <Breadcrumbs.Item href="#examples">Payments</Breadcrumbs.Item>
       <Breadcrumbs.Item href="#examples">Projects</Breadcrumbs.Item>
       <Breadcrumbs.Item>Studio</Breadcrumbs.Item>
@@ -711,6 +712,41 @@ function NavigationBars() {
           </NavigationBar.Item>
         ))}
       </NavigationBar>
+    </div>
+  )
+}
+
+function NavigationPanes() {
+  return (
+    <div className="example__frame example__pane">
+      <NavigationPane
+        aria-label="Navigation pane, example"
+        selectedRoute="#home"
+      >
+        {DESTINATIONS.map((destination) => (
+          <NavigationPane.Item
+            href={destination.href}
+            icon={<Icon name={destination.icon} />}
+            key={destination.href}
+          >
+            {destination.label}
+          </NavigationPane.Item>
+        ))}
+        <NavigationPane.Section title="Projects">
+          <NavigationPane.Item
+            href="#studio"
+            icon={<Avatar group name="Studio" size="sm" />}
+          >
+            Studio
+          </NavigationPane.Item>
+          <NavigationPane.Item
+            href="#archive"
+            icon={<Avatar group name="Archive" size="sm" />}
+          >
+            Archive
+          </NavigationPane.Item>
+        </NavigationPane.Section>
+      </NavigationPane>
     </div>
   )
 }
@@ -777,6 +813,7 @@ export const examples: Record<string, ComponentType> = {
   menu: Menus,
   meter: Meters,
   'navigation-bar': NavigationBars,
+  'navigation-pane': NavigationPanes,
   'progress-indicator': Progress,
   'radio-group': Radios,
   'search-field': SearchFields,

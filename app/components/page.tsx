@@ -98,7 +98,7 @@ function Crumbs({
 
   return (
     <div className="crumbs" data-pagefind-ignore>
-      <Breadcrumbs aria-label="Breadcrumbs">
+      <Breadcrumbs aria-label="Site breadcrumbs">
         {steps.map((step, index) => (
           // React Aria builds the trail as a collection, keyed by id: an
           // item without one is drawn again over the first when the page
