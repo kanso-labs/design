@@ -112,6 +112,12 @@ export const catalogue: Component[] = [
     'Pill search named by aria-label',
     'SearchField',
   ),
+  entry(
+    'Calendar',
+    'Inputs',
+    'A month to pick from, with marked days',
+    'Calendar',
+  ),
   entry('Select', 'Inputs', 'Native select with a trail icon', 'Select'),
   entry(
     'TextField',

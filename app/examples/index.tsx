@@ -5,6 +5,7 @@ import {
   Breadcrumbs,
   Button,
   ButtonGroup,
+  Calendar,
   Card,
   Checkbox,
   CheckboxGroup,
@@ -44,6 +45,7 @@ import {
   Timeline,
   Tooltip,
 } from '@kanso-labs/kanso-ui'
+import { parseDate } from '@kanso-labs/kanso-ui/date'
 import { type ComponentType, useState } from 'react'
 
 import { Icon } from '../components/marks'
@@ -974,6 +976,30 @@ function Timelines() {
   )
 }
 
+function Calendars() {
+  return (
+    <Calendar
+      aria-label="Plan"
+      defaultValue={parseDate('2030-01-17')}
+      isDateUnavailable={(date) => date.toString() === '2030-01-10'}
+      markerKinds={{
+        due: { label: 'Was due', shape: 'dashes', tone: 'caution' },
+        session: { label: 'Session', shape: 'dot' },
+      }}
+      markers={[
+        { date: parseDate('2030-01-03'), kind: 'due' },
+        { date: parseDate('2030-01-08'), kind: 'due' },
+        { date: parseDate('2030-01-08'), kind: 'session' },
+        { date: parseDate('2030-01-10'), kind: 'session' },
+        { date: parseDate('2030-01-17'), kind: 'session' },
+        { date: parseDate('2030-01-22'), kind: 'session' },
+        { date: parseDate('2030-01-24'), kind: 'due' },
+      ]}
+      showMarkerLegend
+    />
+  )
+}
+
 const RESULTS = [
   { meta: 'Session · Thursday', title: 'Team call' },
   { meta: 'Event · with the design team', title: 'Lunch at the Café' },
@@ -1033,6 +1059,7 @@ export const examples: Record<string, ComponentType> = {
   breadcrumbs: Crumbs,
   button: Buttons,
   'button-group': ButtonGroups,
+  calendar: Calendars,
   card: Cards,
   checkbox: Checkboxes,
   chip: Chips,
