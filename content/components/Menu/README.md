@@ -14,7 +14,7 @@ A menu is a short list of actions that floats over the page from a button, such 
 2. Container (`k-menu`): `surface`, `radius-md` corners, `shadow-2`, at least 220px wide.
 3. Item (`k-menu__item`): 44px, a 20px `ink-muted` icon and a label.
 4. Shortcut (`k-menu__shortcut`): the keys in mono, `ink-muted`, at the end of the item.
-5. Separator (`k-menu__sep`): a `divider` hairline between groups of items.
+5. Divider (`k-menu__sep`): a `divider` hairline between groups of items.
 6. Critical item (`k-menu__item--critical`): the destructive action, last.
 
 ## Variants
@@ -60,4 +60,4 @@ A menu is a short list of actions that floats over the page from a button, such 
 
 ## In code
 
-`k-menu`, `k-menu__item`, `k-menu__item--critical`, `k-menu__shortcut` and `k-menu__sep`. Items are `<button>`s; the preview resets their border, background and width until `k-menu__item` does it. In kanso-ui and react-native-kanso-ui it is `Menu`.
+`k-menu`, `k-menu__item`, `k-menu__item--critical`, `k-menu__shortcut` and `k-menu__sep`. Items are `<button>`s; the preview resets their border, background and width until `k-menu__item` does it. In kanso-ui and react-native-kanso-ui it is `Menu`, with `Menu.Divider` between groups.

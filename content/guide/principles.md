@@ -34,7 +34,7 @@ Ink, paper and soft layers carry the structure. Cards lift with a shadow instead
 Sizes stay at a human scale: buttons go up to 56px.
 
 - Do let shape and motion confirm what the person did. A press that answers back needs no extra colour.
-- Do let white space separate groups before reaching for a `Separator`.
+- Do let white space separate groups before reaching for a `Divider`.
 - Don't decorate: no gradients, no coloured side bars on cards, no illustrations or emoji, and no motion that explains nothing.
 - Don't reach for Material 3 Expressive's 96px and 136px buttons. The largest button is 56px.
 
