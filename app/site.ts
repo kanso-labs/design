@@ -92,7 +92,7 @@ export const sections: Section[] = [
   },
   {
     description:
-      'The 38 components, in seven groups, each with its guidelines, specs and accessibility and, where kanso-ui has it, live examples and the code for web and phones.',
+      'The 39 components, in seven groups, each with its guidelines, specs and accessibility and, where kanso-ui has it, live examples and the code for web and phones.',
     icon: 'widgets',
     index: true,
     pages: catalogue.map((component) => ({

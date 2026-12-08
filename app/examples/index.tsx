@@ -14,6 +14,7 @@ import {
   EmptyState,
   Fab,
   FabMenu,
+  Highlight,
   IconButton,
   Link,
   ListBox,
@@ -972,6 +973,33 @@ function Timelines() {
   )
 }
 
+const RESULTS = [
+  { meta: 'Session · Thursday', title: 'Team call' },
+  { meta: 'Event · with the design team', title: 'Lunch at the Café' },
+  { meta: 'Task · Home', title: 'Plan the team’s week' },
+]
+
+function Highlights() {
+  const [query, setQuery] = useState('team cafe')
+  return (
+    <div className="example__narrow">
+      <Stack gap="md">
+        <SearchField label="Search" onChange={setQuery} value={query} />
+        <div className="example__surface">
+          {RESULTS.map((result) => (
+            <ListItem
+              key={result.title}
+              supporting={<Highlight query={query}>{result.meta}</Highlight>}
+            >
+              <Highlight query={query}>{result.title}</Highlight>
+            </ListItem>
+          ))}
+        </div>
+      </Stack>
+    </div>
+  )
+}
+
 export const examples: Record<string, ComponentType> = {
   'app-bar': AppBars,
   avatar: Avatars,
@@ -986,6 +1014,7 @@ export const examples: Record<string, ComponentType> = {
   divider: Dividers,
   'empty-state': EmptyStates,
   fab: Fabs,
+  highlight: Highlights,
   'icon-button': IconButtons,
   link: Links,
   'list-item': ListItems,

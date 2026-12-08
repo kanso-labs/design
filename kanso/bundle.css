@@ -746,3 +746,11 @@ button.k-menu__item { width: 100%; border: 0; background: none; text-align: star
 @media (prefers-reduced-motion: reduce) {
   .k-timeline__chevron { transition: none; }
 }
+
+/* Highlight: the matched term in a search result. A soft fill with a 1px
+   underline in the text's own colour, so it reads without the fill; the
+   weight is the text's, so nothing reflows as the query changes. */
+.k-hl { padding: 0 1px; border-radius: 4px; background: var(--accent-soft); color: var(--on-accent-soft); font-weight: inherit; text-decoration: underline 1px; text-underline-offset: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+@media (forced-colors: active) {
+  .k-hl { background: Mark; color: MarkText; text-decoration-color: MarkText; }
+}
