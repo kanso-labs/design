@@ -228,12 +228,14 @@ export function colours(sheet: Stylesheet, notes: Notes): Colour[] {
  * A product's colours: each of the product roles, in the order the library
  * lists them, in both schemes, with the usage note of the role it fills.
  * Roles are named as the palette names them, `onAccent`, and listed as the
- * tokens are, `on-accent`.
+ * tokens are, `on-accent`. A role the palette leaves out, such as `ring`,
+ * which then keeps its default, shows the value the theme draws it in.
  */
 export function product(
   palette: Record<Scheme, Readonly<Record<string, string>>>,
   roles: readonly string[],
   notes: Pick<Notes, 'tokens'>,
+  drawn?: Record<Scheme, Readonly<Record<string, string>>>,
 ) {
   return roles.map((role) => {
     const name = role.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)
@@ -241,8 +243,8 @@ export function product(
       name,
       note: notes.tokens[`kui-color-${name}`] ?? '',
       value: {
-        dark: palette.dark[role] ?? '',
-        light: palette.light[role] ?? '',
+        dark: palette.dark[role] ?? drawn?.dark[`--kui-color-${name}`] ?? '',
+        light: palette.light[role] ?? drawn?.light[`--kui-color-${name}`] ?? '',
       },
     }
   })

@@ -59,7 +59,12 @@ export async function loader({ params }: Route.LoaderArgs) {
     colour: () => ({
       colours: colours(sheet, notes),
       product: {
-        colours: product(sample.productTheme.palette, productRoles, notes),
+        colours: product(
+          sample.productTheme.palette,
+          productRoles,
+          notes,
+          sample.productTheme,
+        ),
         label: sample.label,
       },
     }),
