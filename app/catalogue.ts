@@ -87,6 +87,12 @@ export const catalogue: Component[] = [
   ),
   entry('Chip', 'Selection', 'Filter, assist and input', 'Chip'),
   entry(
+    'GlyphPicker',
+    'Selection',
+    'One glyph from a small set',
+    'GlyphPicker',
+  ),
+  entry(
     'RadioGroup',
     'Selection',
     'One choice, with a disabled option',
@@ -106,6 +112,12 @@ export const catalogue: Component[] = [
     'Pill search named by aria-label',
     'SearchField',
   ),
+  entry(
+    'Calendar',
+    'Inputs',
+    'A month to pick from, with marked days',
+    'Calendar',
+  ),
   entry('Select', 'Inputs', 'Native select with a trail icon', 'Select'),
   entry(
     'TextField',
@@ -118,8 +130,15 @@ export const catalogue: Component[] = [
   entry('Card', 'Content', 'Default, web, flush and flat', 'Card'),
   entry('Divider', 'Content', 'Hairline and the now line', 'Separator'),
   // kanso-ui has StatusMark and InlineAlert since 0.56.0, Figure and
-  // SpotlightCard since 0.57.0, and NavigationPane since 0.60.0.
+  // SpotlightCard since 0.57.0, NavigationPane since 0.60.0, and Timeline,
+  // Highlight and GlyphPicker since 0.62.0.
   entry('Figure', 'Content', 'Hero, display and signed figures', 'Figure'),
+  entry(
+    'Highlight',
+    'Content',
+    'The searched-for term, marked in results',
+    'Highlight',
+  ),
   entry('ListItem', 'Content', 'Statement, day and web rows', 'ListItem'),
   entry(
     'SpotlightCard',
@@ -128,6 +147,7 @@ export const catalogue: Component[] = [
     'SpotlightCard',
   ),
   entry('Table', 'Content', 'The timeline as a compact table', 'Table'),
+  entry('Timeline', 'Content', 'Items in time order, with now', 'Timeline'),
   entry('InlineAlert', 'Status', 'Icon, bold lead, short text', 'InlineAlert'),
   entry('Meter', 'Status', 'A value against a known total', 'Meter'),
   entry(
@@ -139,7 +159,7 @@ export const catalogue: Component[] = [
   entry(
     'StatusMark',
     'Status',
-    'Shape is the type, fill is the state',
+    'The shape is the kind, the drawing is the state',
     'StatusMark',
   ),
   entry('Dialog', 'Feedback', 'One question before going on', 'Dialog'),

@@ -7,10 +7,12 @@ No Material Design page draws one; Kanso's SpotlightCard page is the spec. The c
 Its rows, in the order a reader meets them:
 
 - **The top row**: the eyebrow, 13/18 at weight 600 in `on-spotlight-muted`, which counts the queue, "1 of 3"; and the status, a caution `Tag` that says in words how late the item is, its icon extra.
-- **The main row**: a 56px disc in the button's fill holding the item's icon at 28px, then the title, a heading in the voice face at 32/38, and the meta line at 15/20 in `on-spotlight-muted`.
+- **The main row**: a 56px disc in the button's fill holding the item's icon at 28px, then the title, a heading in the voice face at 32/38, and the meta line at 15/20 in `on-spotlight-muted`. The title shares the row with the disc while its widest word fits beside it whole, wrapping between words. Once a word does not fit, as one long word does on a phone or at a large text size, the title takes the whole row at its size and the disc moves below it, rather than the word breaking beside the disc. A word wider than the whole row is hyphenated in the page's language. The meta line wraps inside a long word rather than move the disc.
 - **The actions**: the main one across the card, a 56px pill in `spotlight-button`, and up to two more two-up below it at 48px — the tonal one in `spotlight-tonal`, the outlined one with a 1px `spotlight-line` edge. One of the two alone takes the whole row, since a half-width button beside an empty cell reads as an action missing.
 
 The actions are the library's `Button`, drawn in the card's colours, so they press as every Button does: hover, keyboard focus and a press lay the label colour over the button at 8%, 10% and 12%, and the round corner tightens when pressed. The focus ring is 2px, 2px outside, in `on-spotlight`, since it is drawn on the spotlight fill rather than on `paper`. Under forced colours the card and every action draw a 1px border in the mode's text colour.
+
+A `Badge` on the card inverts: its mark is `on-spotlight` with the count in `spotlight`, ringed in the card's fill. A Card, a Toolbar, a selected row or an overlay inside the card sets the `ink` mark back on its own fill.
 
 ## When to use
 

@@ -5,6 +5,7 @@ import {
   Breadcrumbs,
   Button,
   ButtonGroup,
+  Calendar,
   Card,
   Checkbox,
   CheckboxGroup,
@@ -14,6 +15,8 @@ import {
   EmptyState,
   Fab,
   FabMenu,
+  GlyphPicker,
+  Highlight,
   IconButton,
   Link,
   ListBox,
@@ -33,13 +36,16 @@ import {
   Slider,
   Snackbar,
   Stack,
+  StatusMark,
   Switch,
   Table,
   Tabs,
   Text,
   TextField,
+  Timeline,
   Tooltip,
 } from '@kanso-labs/kanso-ui'
+import { parseDate } from '@kanso-labs/kanso-ui/date'
 import { type ComponentType, useState } from 'react'
 
 import { Icon } from '../components/marks'
@@ -514,6 +520,7 @@ function Meters() {
       <Stack gap="lg">
         <Meter label="Focus today" value={50} />
         <Meter label="Studio budget" tone="negative" value={94} />
+        <Meter label="Check-ins" late={1} maxValue={4} segments={4} value={2} />
       </Stack>
     </div>
   )
@@ -793,6 +800,264 @@ function TabSet() {
   )
 }
 
+// A glyph drawn at the size of the slot it sits in, as StatusMark's and
+// GlyphPicker's slots ask.
+function Glyph({ name }: { name: string }) {
+  return (
+    <span aria-hidden="true" className="icon" style={{ fontSize: '1em' }}>
+      {name}
+    </span>
+  )
+}
+
+function StatusMarks() {
+  return (
+    <Stack gap="lg">
+      <Caption>Seven states on four shapes; the words say both</Caption>
+      <Row>
+        <StatusMark state="done">Event · done</StatusMark>
+        <StatusMark shape="square" state="next">
+          Task · next
+        </StatusMark>
+        <StatusMark shape="pill" state="now">
+          Session · now
+        </StatusMark>
+        <StatusMark shape="diamond" state="late">
+          Payment · late
+        </StatusMark>
+        <StatusMark shape="square" state="missed">
+          Task · missed
+        </StatusMark>
+        <StatusMark shape="pill" state="skipped">
+          Session · skipped
+        </StatusMark>
+        <StatusMark state="caution">Event · needs attention</StatusMark>
+      </Row>
+      <Caption>
+        The large size holds a glyph: the state&rsquo;s own, one of yours, or
+        none
+      </Caption>
+      <Row>
+        <StatusMark size="xl" state="done">
+          Event · done
+        </StatusMark>
+        <StatusMark shape="square" size="xl" state="missed">
+          Task · missed
+        </StatusMark>
+        <StatusMark glyph={<Glyph name="star" />} size="xl" state="now">
+          Event · now
+        </StatusMark>
+        <StatusMark glyph={null} shape="square" size="xl" state="missed">
+          Task · missed, no glyph
+        </StatusMark>
+      </Row>
+    </Stack>
+  )
+}
+
+// A fixed day in UTC, so the server and the browser write the same times.
+const at = (hour: number, minute = 0) =>
+  new Date(Date.UTC(2030, 0, 15, hour, minute))
+const UTC: Intl.DateTimeFormatOptions = { timeZone: 'UTC' }
+
+function Timelines() {
+  return (
+    <Stack gap="xl">
+      <Stack gap="sm">
+        <Text render={<h3 />} variant="titleSmall">
+          Now between the rows
+        </Text>
+        <div className="example__narrow">
+          <Timeline formatOptions={UTC} now={at(14, 15)}>
+            <Timeline.Item
+              shape="circle"
+              state="late"
+              supporting="Event · late"
+              time={at(11)}
+            >
+              Morning walk
+            </Timeline.Item>
+            <Timeline.Item
+              action={
+                <IconButton aria-label="Pause" variant="standard">
+                  <Icon name="pause" />
+                </IconButton>
+              }
+              shape="pill"
+              state="now"
+              supporting="Session · under way"
+              time={at(14)}
+            >
+              Team call
+            </Timeline.Item>
+            <Timeline.Item
+              shape="square"
+              supporting="Task · next"
+              time={at(16, 30)}
+            >
+              Reading
+            </Timeline.Item>
+            <Timeline.Item
+              supporting="Event · next"
+              time={at(20)}
+              timeLabel="Tonight"
+            >
+              Evening run
+            </Timeline.Item>
+          </Timeline>
+        </div>
+      </Stack>
+      <Stack gap="sm">
+        <Text render={<h3 />} variant="titleSmall">
+          Done rows folded under Earlier
+        </Text>
+        <div className="example__narrow">
+          <Timeline formatOptions={UTC} now={at(12, 30)}>
+            <Timeline.Item
+              state="done"
+              supporting="Event · done"
+              time={at(7, 30)}
+            >
+              Morning walk
+            </Timeline.Item>
+            <Timeline.Item
+              shape="square"
+              state="done"
+              supporting="Task · done"
+              time={at(9)}
+            >
+              Reading
+            </Timeline.Item>
+            <Timeline.Item
+              shape="square"
+              state="missed"
+              supporting="Task · missed"
+              time={at(10)}
+            >
+              Inbox review
+            </Timeline.Item>
+            <Timeline.Item
+              shape="pill"
+              supporting="Session · next"
+              time={at(14)}
+            >
+              Team call
+            </Timeline.Item>
+          </Timeline>
+        </div>
+      </Stack>
+      <Stack gap="sm">
+        <Text render={<h3 />} variant="titleSmall">
+          A long time in its pill
+        </Text>
+        <div className="example__narrow">
+          <Timeline
+            formatOptions={{
+              dayPeriod: 'long',
+              hour: 'numeric',
+              minute: '2-digit',
+              timeZone: 'UTC',
+            }}
+            now={at(14, 15)}
+          >
+            <Timeline.Item
+              shape="pill"
+              state="now"
+              supporting="Session · under way"
+              time={at(14)}
+            >
+              Team call
+            </Timeline.Item>
+            <Timeline.Item
+              shape="square"
+              supporting="Task · next"
+              time={at(16, 30)}
+            >
+              Reading
+            </Timeline.Item>
+          </Timeline>
+        </div>
+      </Stack>
+    </Stack>
+  )
+}
+
+function Calendars() {
+  return (
+    <Calendar
+      aria-label="Plan"
+      defaultValue={parseDate('2030-01-17')}
+      isDateUnavailable={(date) => date.toString() === '2030-01-10'}
+      markerKinds={{
+        due: { label: 'Was due', shape: 'dashes', tone: 'caution' },
+        session: { label: 'Session', shape: 'dot' },
+      }}
+      markers={[
+        { date: parseDate('2030-01-03'), kind: 'due' },
+        { date: parseDate('2030-01-08'), kind: 'due' },
+        { date: parseDate('2030-01-08'), kind: 'session' },
+        { date: parseDate('2030-01-10'), kind: 'session' },
+        { date: parseDate('2030-01-17'), kind: 'session' },
+        { date: parseDate('2030-01-22'), kind: 'session' },
+        { date: parseDate('2030-01-24'), kind: 'due' },
+      ]}
+      showMarkerLegend
+    />
+  )
+}
+
+const RESULTS = [
+  { meta: 'Session · Thursday', title: 'Team call' },
+  { meta: 'Event · with the design team', title: 'Lunch at the Café' },
+  { meta: 'Task · Home', title: 'Plan the team’s week' },
+]
+
+function Highlights() {
+  const [query, setQuery] = useState('team cafe')
+  return (
+    <div className="example__narrow">
+      <Stack gap="md">
+        <SearchField label="Search" onChange={setQuery} value={query} />
+        <div className="example__surface">
+          {RESULTS.map((result) => (
+            <ListItem
+              key={result.title}
+              supporting={<Highlight query={query}>{result.meta}</Highlight>}
+            >
+              <Highlight query={query}>{result.title}</Highlight>
+            </ListItem>
+          ))}
+        </div>
+      </Stack>
+    </div>
+  )
+}
+
+const GLYPHS = [
+  { label: 'Book', name: 'menu_book' },
+  { label: 'Flag', name: 'flag' },
+  { label: 'Home', name: 'home' },
+  { label: 'Star', name: 'star' },
+  { label: 'Music', name: 'music_note' },
+  { label: 'Plant', name: 'potted_plant' },
+]
+
+function GlyphPickers() {
+  return (
+    <GlyphPicker aria-label="Glyph" defaultValue="menu_book">
+      {GLYPHS.map((glyph) => (
+        <GlyphPicker.Item
+          key={glyph.name}
+          label={glyph.label}
+          value={glyph.name}
+        >
+          <Glyph name={glyph.name} />
+        </GlyphPicker.Item>
+      ))}
+    </GlyphPicker>
+  )
+}
+
 export const examples: Record<string, ComponentType> = {
   'app-bar': AppBars,
   avatar: Avatars,
@@ -800,6 +1065,7 @@ export const examples: Record<string, ComponentType> = {
   breadcrumbs: Crumbs,
   button: Buttons,
   'button-group': ButtonGroups,
+  calendar: Calendars,
   card: Cards,
   checkbox: Checkboxes,
   chip: Chips,
@@ -807,6 +1073,8 @@ export const examples: Record<string, ComponentType> = {
   divider: Dividers,
   'empty-state': EmptyStates,
   fab: Fabs,
+  'glyph-picker': GlyphPickers,
+  highlight: Highlights,
   'icon-button': IconButtons,
   link: Links,
   'list-item': ListItems,
@@ -822,10 +1090,12 @@ export const examples: Record<string, ComponentType> = {
   sheet: Sheets,
   slider: Sliders,
   snackbar: Snackbars,
+  'status-mark': StatusMarks,
   switch: Switches,
   table: Tables,
   tabs: TabSet,
   'text-field': TextFields,
+  timeline: Timelines,
   tooltip: Tooltips,
 }
 

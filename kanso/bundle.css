@@ -279,7 +279,8 @@
 .k-mark--diamond { width: 8px; height: 8px; margin: 0 1px; border-radius: 1.5px; transform: rotate(45deg); }
 .k-mark--square { width: 9px; height: 9px; border-radius: 2.5px; }
 .k-mark.is-next { background: transparent; border: 1.5px solid var(--ink); }
-.k-mark.is-late { background: var(--caution); }
+.k-mark.is-late { background: repeating-linear-gradient(135deg, var(--caution) 0 2px, var(--caution-stripe) 2px 4px); border: 1.5px solid var(--caution); }
+.k-mark--diamond.is-late { background-image: repeating-linear-gradient(90deg, var(--caution) 0 2px, var(--caution-stripe) 2px 4px); }
 .k-mark.is-now { background: var(--accent); }
 .k-mark--lg.k-mark--circle { width: 16px; height: 16px; }
 .k-mark--lg.k-mark--pill { width: 22px; height: 12px; border-radius: 6px; }
@@ -666,4 +667,151 @@ button.k-menu__item { width: 100%; border: 0; background: none; text-align: star
   .k-spinner { animation-duration: 2.4s; }
   .k-progress--indeterminate .k-progress__bar { animation: none; width: 100%; opacity: 0.4; }
   .k-tip > .k-tooltip { transition: none; }
+}
+
+/* ---------- Additions for kanso-ui 0.62.0 ---------- */
+
+/* Status mark: missed, skipped and caution, and the 24px mark that holds a
+   glyph. Late is a hatch over a caution outline at every size (above). A
+   missed diamond's stroke and a skipped diamond's bar run upright and level
+   once the diamond is turned. */
+.k-mark.is-missed { background: linear-gradient(to bottom right, transparent calc(50% - 0.75px), var(--ink) calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px)) border-box; border: 1.5px solid var(--ink); }
+.k-mark--diamond.is-missed { background-image: linear-gradient(to bottom left, transparent calc(50% - 0.75px), var(--ink) calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px)); }
+.k-mark.is-skipped { background: linear-gradient(to bottom, transparent calc(50% - 0.75px), var(--ink-muted) calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px)) border-box; border: 1.5px solid var(--ink-muted); }
+.k-mark--diamond.is-skipped { background-image: linear-gradient(to bottom right, transparent calc(50% - 0.75px), var(--ink-muted) calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px)); }
+.k-mark.is-caution { background: var(--caution); }
+.k-mark--xl { display: inline-flex; align-items: center; justify-content: center; color: var(--on-ink); }
+.k-mark--xl.k-mark--circle { width: 24px; height: 24px; }
+.k-mark--xl.k-mark--square { width: 24px; height: 24px; border-radius: 5px; }
+.k-mark--xl.k-mark--pill { width: 24px; height: 14px; margin: 5px 0; border-radius: 7px; }
+.k-mark--xl.k-mark--diamond { width: 16px; height: 16px; margin: 4px; border-radius: 3px; }
+.k-mark--xl.is-next, .k-mark--xl.is-late, .k-mark--xl.is-missed, .k-mark--xl.is-skipped { border-width: 2px; }
+.k-mark--xl.is-late { background-image: repeating-linear-gradient(135deg, var(--caution) 0 2px, var(--caution-stripe) 2px 5px); }
+.k-mark--xl.k-mark--diamond.is-late { background-image: repeating-linear-gradient(90deg, var(--caution) 0 2px, var(--caution-stripe) 2px 5px); }
+.k-mark--xl.is-next, .k-mark--xl.is-missed { background: transparent; color: var(--ink); }
+.k-mark--xl.is-skipped { background: transparent; color: var(--ink-muted); }
+.k-mark--xl.is-now { color: var(--on-accent); }
+.k-mark--xl .k-icon { font-size: 16px; font-variation-settings: 'FILL' 0, 'wght' 700, 'GRAD' 0, 'opsz' 20; }
+.k-mark--xl.k-mark--pill .k-icon { font-size: 14px; }
+.k-mark--xl.k-mark--diamond .k-icon { font-size: 12px; transform: rotate(-45deg); }
+@media (forced-colors: active) {
+  .k-mark { forced-color-adjust: none; background: CanvasText; color: Canvas; }
+  .k-mark.is-next { background: transparent; border-color: CanvasText; color: CanvasText; }
+  .k-mark.is-late { border-color: CanvasText; background-image: repeating-linear-gradient(135deg, CanvasText 0 2px, Canvas 2px 4px); }
+  .k-mark--diamond.is-late { background-image: repeating-linear-gradient(90deg, CanvasText 0 2px, Canvas 2px 4px); }
+  .k-mark.is-missed { background-color: transparent; border-color: CanvasText; color: CanvasText; background-image: linear-gradient(to bottom right, transparent calc(50% - 0.75px), CanvasText calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px)); }
+  .k-mark--diamond.is-missed { background-image: linear-gradient(to bottom left, transparent calc(50% - 0.75px), CanvasText calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px)); }
+  .k-mark.is-skipped { background-color: transparent; border-color: GrayText; color: GrayText; background-image: linear-gradient(to bottom, transparent calc(50% - 0.75px), GrayText calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px)); }
+  .k-mark--diamond.is-skipped { background-image: linear-gradient(to bottom right, transparent calc(50% - 0.75px), GrayText calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px)); }
+  .k-mark.is-now { background: Highlight; color: HighlightText; }
+}
+
+/* Timeline: list rows on a 72px time column and a 16px mark column, the now
+   mark between them, and the done part before now folded under "Earlier".
+   Below 288px the time moves above its title. */
+.k-timeline { container-type: inline-size; min-width: 144px; }
+.k-timeline .k-list { margin: 0; }
+.k-timeline .k-item { display: grid; grid-template-columns: 72px 16px minmax(0, 1fr) auto; column-gap: var(--space-md); align-items: center; }
+.k-timeline__time { justify-self: end; text-align: end; font: 500 13px/18px var(--font-mono); font-variant-numeric: tabular-nums; color: var(--ink-muted); }
+.k-timeline__lead { display: flex; align-items: center; justify-content: center; }
+.k-timeline__fold + .k-timeline__list > .k-item:first-child, .k-timeline__list + .k-timeline__list > .k-item:first-child { border-top: 1px solid var(--divider); }
+.k-timeline__fold { width: 100%; margin: 0; border: 0; background: transparent; font: inherit; color: inherit; text-align: start; cursor: pointer; }
+.k-timeline__fold:focus-visible { outline-offset: -2px; }
+.k-timeline__fold:active { background: var(--container); }
+.k-timeline__fold .k-icon { color: var(--ink-muted); }
+.k-timeline__chevron { transition: transform var(--k-motion-short) var(--k-ease-standard); }
+.k-timeline__fold[aria-expanded="true"] .k-timeline__chevron { transform: rotate(90deg); }
+[dir="rtl"] .k-timeline__chevron { transform: scaleX(-1); }
+[dir="rtl"] .k-timeline__fold[aria-expanded="true"] .k-timeline__chevron { transform: scaleX(-1) rotate(90deg); }
+.k-timeline__now { box-sizing: border-box; min-height: 32px; padding: 4px var(--space-lg); display: grid; grid-template-columns: 72px 16px minmax(0, 1fr); column-gap: var(--space-md); align-items: center; }
+.k-timeline__pill { box-sizing: border-box; justify-self: end; max-width: 100%; min-height: 24px; padding: 4px var(--space-sm); border-radius: var(--radius-pill); background: var(--accent); color: var(--on-accent); font: 600 12px/16px var(--font-mono); font-variant-numeric: tabular-nums; text-align: center; overflow-wrap: anywhere; }
+.k-timeline__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.k-timeline__line { height: 2px; border-radius: 1px; background: var(--accent); }
+@container (max-width: 287.98px) {
+  .k-timeline .k-item { grid-template-columns: 16px minmax(0, 1fr) auto; padding-block: var(--space-sm); }
+  .k-timeline .k-item > .k-timeline__lead { grid-column: 1; grid-row: 1 / span 2; }
+  .k-timeline .k-item > .k-timeline__time { grid-column: 2; grid-row: 1; justify-self: start; text-align: start; }
+  .k-timeline .k-item > .k-item__body { grid-column: 2; grid-row: 2; }
+  .k-timeline .k-item > :last-child:not(.k-item__body):not(.k-timeline__lead) { grid-column: 3; grid-row: 1 / span 2; }
+  .k-timeline .k-timeline__fold > .k-timeline__time { display: none; }
+  .k-timeline .k-timeline__fold > .k-timeline__lead, .k-timeline .k-timeline__fold > .k-item__body { grid-row: auto; }
+  .k-timeline__now { grid-template-columns: 16px minmax(0, 1fr); }
+  .k-timeline__now > .k-timeline__time { grid-column: 2; grid-row: 1; justify-self: start; position: relative; z-index: 1; }
+  .k-timeline__now > .k-timeline__lead { grid-column: 1; grid-row: 1; }
+  .k-timeline__now > .k-timeline__line { grid-column: 2; grid-row: 1; }
+}
+@media (forced-colors: active) {
+  .k-timeline__pill, .k-timeline__dot, .k-timeline__line { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .k-timeline__chevron { transition: none; }
+}
+
+/* Highlight: the matched term in a search result. A soft fill with a 1px
+   underline in the text's own colour, so it reads without the fill; the
+   weight is the text's, so nothing reflows as the query changes. */
+.k-hl { padding: 0 1px; border-radius: 4px; background: var(--accent-soft); color: var(--on-accent-soft); font-weight: inherit; text-decoration: underline 1px; text-underline-offset: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+@media (forced-colors: active) {
+  .k-hl { background: Mark; color: MarkText; text-decoration-color: MarkText; }
+}
+
+/* Glyph picker: 48px cells with a 24px glyph. The choice is a 2px ink ring
+   inside the cell, never a colour; focus is the ring outside it. */
+.k-glyphs { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.k-glyph { position: relative; isolation: isolate; box-sizing: border-box; width: 48px; height: 48px; padding: 0; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.k-glyph .k-icon { font-size: 24px; }
+.k-glyph::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: 0; pointer-events: none; transition: opacity var(--k-motion-short) var(--k-ease-standard); }
+.k-glyph:hover::after { opacity: var(--state-hover); }
+.k-glyph:focus-visible::after { opacity: var(--state-focus); }
+.k-glyph:active::after { opacity: var(--state-pressed); }
+.k-glyph[aria-checked="true"] { box-shadow: inset 0 0 0 2px var(--ink); }
+.k-glyph:disabled, .k-glyph[aria-disabled="true"] { color: color-mix(in srgb, var(--ink) 38%, transparent); cursor: not-allowed; }
+.k-glyph:disabled::after, .k-glyph[aria-disabled="true"]::after { display: none; }
+@media (forced-colors: active) {
+  .k-glyph[aria-checked="true"] { box-shadow: none; outline: 2px solid CanvasText; outline-offset: -2px; }
+  .k-glyph:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .k-glyph[aria-checked="true"]:focus-visible { box-shadow: inset 0 0 0 2px CanvasText; forced-color-adjust: none; }
+  .k-glyph:disabled, .k-glyph[aria-disabled="true"] { color: GrayText; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .k-glyph::after { transition: none; }
+}
+
+/* Calendar: a month of 48px cells around a 40px circle, the selection
+   filled in ink and today outlined, with marked days and their legend. */
+.k-cal { box-sizing: border-box; max-width: 360px; padding: var(--space-sm) var(--space-md) var(--space-md); border-radius: var(--radius-lg); background: var(--surface); }
+.k-cal__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); min-height: 48px; }
+.k-cal__title { padding-inline-start: var(--space-md); font: 500 15px/20px var(--font-plain); }
+.k-cal__grid { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.k-cal__grid th { height: 48px; padding: 0; font: 500 13px/18px var(--font-plain); color: var(--ink-muted); text-align: center; }
+.k-cal__grid td { padding: 0; text-align: center; }
+.k-cal__day { position: relative; isolation: isolate; box-sizing: border-box; width: 40px; height: 40px; margin: 4px auto; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink); font: 400 15px/20px var(--font-plain); font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.k-cal__day::before { content: ""; position: absolute; inset: -4px; }
+.k-cal__day::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: 0; pointer-events: none; }
+.k-cal__day:hover::after { opacity: var(--state-hover); }
+.k-cal__day.is-today { box-shadow: inset 0 0 0 1px var(--ink); }
+[aria-selected="true"] > .k-cal__day { background: var(--ink); color: var(--on-ink); box-shadow: none; }
+.k-cal__day.is-outside { color: color-mix(in srgb, var(--ink) 38%, transparent); cursor: default; }
+.k-cal__day.is-outside .k-cal__marks { display: none; }
+.k-cal__day:disabled, .k-cal__day[aria-disabled="true"] { opacity: 0.38; cursor: not-allowed; }
+.k-cal__day.is-unavailable { text-decoration: line-through; cursor: not-allowed; }
+.k-cal__day.is-unavailable::after { display: none; }
+.k-cal__marks { position: absolute; left: 0; right: 0; bottom: 4px; display: flex; justify-content: center; align-items: center; gap: 2px; pointer-events: none; }
+.k-cal__mark { flex: 0 0 auto; background: var(--ink-muted); }
+.k-cal__mark--dashes { width: 14px; height: 3px; background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 5px); color: var(--ink-muted); }
+.k-cal__mark--dot { width: 4px; height: 4px; border-radius: 50%; }
+.k-cal__mark.is-caution { background-color: var(--caution); }
+.k-cal__mark--dashes.is-caution { background-color: transparent; color: var(--caution); }
+[aria-selected="true"] > .k-cal__day .k-cal__mark { background-color: var(--on-ink); }
+[aria-selected="true"] > .k-cal__day .k-cal__mark--dashes { background-color: transparent; color: var(--on-ink); }
+.k-cal__legend { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); margin: var(--space-sm) 0 0; padding: 0 var(--space-md); list-style: none; font: 400 13px/18px var(--font-plain); color: var(--ink-muted); }
+.k-cal__legend li { display: inline-flex; align-items: center; gap: var(--space-sm); }
+.k-cal__legend .k-cal__mark { position: static; }
+@media (forced-colors: active) {
+  .k-cal__day.is-today { box-shadow: none; outline: 1px solid CanvasText; outline-offset: -1px; }
+  [aria-selected="true"] > .k-cal__day { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .k-cal__mark { forced-color-adjust: none; background-color: CanvasText; }
+  .k-cal__mark--dashes { background-color: transparent; color: CanvasText; }
+  [aria-selected="true"] > .k-cal__day .k-cal__mark { background-color: HighlightText; }
+  [aria-selected="true"] > .k-cal__day .k-cal__mark--dashes { background-color: transparent; color: HighlightText; }
 }

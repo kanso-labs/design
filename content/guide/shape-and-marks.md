@@ -38,8 +38,13 @@ A product might map them to an event, a session, a payment and a task.
 | --- | --- |
 | Done | Filled `kui-color-ink` |
 | Next | Ink outline, empty |
-| Late | Filled `kui-color-caution` |
 | Now | Filled `kui-color-accent` |
+| Late | `kui-color-caution` outline over a caution hatch at 135°, as a meter's late segment |
+| Missed | Ink outline crossed by one stroke: past and not done |
+| Skipped | `kui-color-ink-muted` outline with a bar across it: chosen not to do |
+| Caution | Filled `kui-color-caution`: needs attention without being late |
+
+The large mark, `StatusMark`'s `xl`, is a 24px box with 2px outlines that holds a glyph: a check on done, a cross on missed, a minus on skipped, or one the product gives. Late holds none, since the hatch leaves it no room.
 
 - Do pair each mark with its label ("Event · late"), and hide the mark from screen readers.
 - Do keep a product's mapping the same everywhere. Another product maps its own four kinds to the same four shapes.

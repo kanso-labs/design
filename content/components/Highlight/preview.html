@@ -1,0 +1,24 @@
+<!-- @dsCard group="Content" height=330 subtitle="The searched-for term, marked in results" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Highlight · Kanso</title></head>
+<body class="k-canvas">
+<style>
+  .k-search input { align-self: stretch; -webkit-appearance: none; appearance: none; }
+  .k-search input:focus-visible { outline: none; }
+  .k-search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+</style>
+<div class="k-demo k-demo--col" style="gap:var(--space-md);max-width:440px">
+  <div class="k-search">
+    <span class="k-icon k-icon--md" aria-hidden="true">search</span>
+    <input type="search" enterkeyhint="search" aria-label="Search" value="team cafe">
+    <button class="k-iconbtn k-iconbtn--sm" type="button" aria-label="Clear search"><span class="k-icon" aria-hidden="true">close</span></button>
+  </div>
+  <ul class="k-list" aria-label="Results">
+    <li class="k-item"><span class="k-item__body"><span class="k-item__title"><span class="k-hl">Team</span> call</span><span class="k-item__meta">Session · Thursday, 14:00</span></span></li>
+    <li class="k-item"><span class="k-item__body"><span class="k-item__title">Lunch at the <span class="k-hl">Café</span> on the corner</span><span class="k-item__meta">Event · with the design <span class="k-hl">team</span></span></span></li>
+    <li class="k-item"><span class="k-item__body"><span class="k-item__title">Plan the <span class="k-hl">team</span>’s week before the long weekend away</span><span class="k-item__meta">Task · Home</span></span></li>
+  </ul>
+</div>
+</body>
+</html>

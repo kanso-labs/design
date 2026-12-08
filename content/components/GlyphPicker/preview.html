@@ -1,0 +1,67 @@
+<!-- @dsCard group="Selection" height=250 subtitle="One glyph from a small set" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>GlyphPicker · Kanso</title></head>
+<body class="k-canvas">
+<div class="k-demo k-demo--col" style="gap:var(--space-xl);max-width:440px">
+  <div class="k-stack" style="gap:var(--space-sm)">
+    <div class="k-caption" id="gp-a">Glyph</div>
+    <div class="k-glyphs" role="radiogroup" aria-labelledby="gp-a">
+      <button class="k-glyph" type="button" role="radio" aria-checked="true" aria-label="Book" tabindex="0"><span class="k-icon" aria-hidden="true">menu_book</span></button>
+      <button class="k-glyph" type="button" role="radio" aria-checked="false" aria-label="Flag" tabindex="-1"><span class="k-icon" aria-hidden="true">flag</span></button>
+      <button class="k-glyph" type="button" role="radio" aria-checked="false" aria-label="Home" tabindex="-1"><span class="k-icon" aria-hidden="true">home</span></button>
+      <button class="k-glyph" type="button" role="radio" aria-checked="false" aria-label="Star" tabindex="-1"><span class="k-icon" aria-hidden="true">star</span></button>
+      <button class="k-glyph" type="button" role="radio" aria-checked="false" aria-label="Music" tabindex="-1"><span class="k-icon" aria-hidden="true">music_note</span></button>
+      <button class="k-glyph" type="button" role="radio" aria-checked="false" aria-label="Plant" tabindex="-1"><span class="k-icon" aria-hidden="true">potted_plant</span></button>
+    </div>
+  </div>
+  <div class="k-stack" style="gap:var(--space-sm)">
+    <div class="k-caption" id="gp-b">Glyph · none chosen, one disabled</div>
+    <div class="k-glyphs" role="radiogroup" aria-labelledby="gp-b">
+      <button class="k-glyph" type="button" role="radio" aria-checked="false" aria-label="Book" tabindex="0"><span class="k-icon" aria-hidden="true">menu_book</span></button>
+      <button class="k-glyph" type="button" role="radio" aria-checked="false" aria-label="Flag" tabindex="-1"><span class="k-icon" aria-hidden="true">flag</span></button>
+      <button class="k-glyph" type="button" role="radio" aria-checked="false" aria-label="Home" tabindex="-1" aria-disabled="true"><span class="k-icon" aria-hidden="true">home</span></button>
+      <button class="k-glyph" type="button" role="radio" aria-checked="false" aria-label="Star" tabindex="-1"><span class="k-icon" aria-hidden="true">star</span></button>
+    </div>
+  </div>
+</div>
+<script>
+  // A radio group: one Tab stop, the arrows move and choose, Home and End go to the ends.
+  document.querySelectorAll('.k-glyphs').forEach(function (group) {
+    var cells = Array.prototype.slice.call(group.querySelectorAll('.k-glyph'));
+    var usable = function () { return cells.filter(function (c) { return c.getAttribute('aria-disabled') !== 'true'; }); };
+    function choose(cell) {
+      cells.forEach(function (c) { var on = c === cell; c.setAttribute('aria-checked', String(on)); c.tabIndex = on ? 0 : -1; });
+      cell.focus();
+    }
+    group.addEventListener('click', function (e) {
+      var cell = e.target.closest('.k-glyph');
+      if (cell && cell.getAttribute('aria-disabled') !== 'true') choose(cell);
+    });
+    group.addEventListener('keydown', function (e) {
+      var list = usable(), at = list.indexOf(document.activeElement);
+      if (at < 0) return;
+      var rtl = getComputedStyle(group).direction === 'rtl';
+      var here = list[at].getBoundingClientRect(), next = null;
+      if (e.key === 'Home') next = list[0];
+      else if (e.key === 'End') next = list[list.length - 1];
+      else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        var step = (e.key === 'ArrowRight') !== rtl ? 1 : -1;
+        next = list[(at + step + list.length) % list.length];
+      } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        // Keep the column: the nearest cell in the next row, stopping at the top and bottom rows.
+        var down = e.key === 'ArrowDown', best = Infinity;
+        list.forEach(function (c) {
+          var r = c.getBoundingClientRect(), dy = down ? r.top - here.top : here.top - r.top;
+          if (dy <= 1) return;
+          var score = dy * 1000 + Math.abs(r.left - here.left);
+          if (score < best) { best = score; next = c; }
+        });
+        if (!next) { e.preventDefault(); return; }
+      }
+      if (next) { e.preventDefault(); choose(next); }
+    });
+  });
+</script>
+</body>
+</html>

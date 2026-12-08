@@ -13,7 +13,7 @@ Kanso's colour is ink and paper with a single product colour, plus four status c
 | Product | `kui-color-accent`, `kui-color-on-accent`, `kui-color-accent-soft`, `kui-color-on-accent-soft`, `kui-color-accent-on-ink` | The one highlighted action, the now marker, meters, selection bars, links, focus. |
 | Spotlight | `kui-color-spotlight`, `kui-color-on-spotlight`, `kui-color-on-spotlight-muted`, `kui-color-spotlight-button`, `kui-color-on-spotlight-button`, `kui-color-spotlight-tonal`, `kui-color-spotlight-line` | The card for what needs the person now. |
 | Status | `kui-color-positive`, `kui-color-caution`, `kui-color-negative`, `kui-color-critical`, each with `-soft` and `on-…-soft` | Done and money in; late; losses and debts; errors. |
-| Utility | `kui-color-focus-ring`, `kui-color-scrim` | Keyboard focus; behind dialogs and sheets. |
+| Utility | `kui-color-focus-ring`, `kui-color-scrim`, `kui-color-ring` | Keyboard focus; behind dialogs and sheets; the 2px ring round a badge's mark, `paper` until a container sets it to its own fill. |
 
 ## The Material Design role names
 

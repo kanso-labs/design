@@ -121,7 +121,12 @@ test('the sample product colour comes from the kanso-ui-core kanso-ui is built w
     kansoUi.devDependencies['@kanso-labs/kanso-ui-core'],
   )
   const theme = demoProductThemes.violet.productTheme
-  assert.equal(product(theme.palette, productRoles, { tokens: {} }).length, 12)
+  const colours = product(theme.palette, productRoles, { tokens: {} }, theme)
+  assert.equal(colours.length, productRoles.length)
+  // Every role shows a value, those the sample's palette leaves out included.
+  for (const { name, value } of colours) {
+    assert.ok(value.light && value.dark, name)
+  }
   assert.equal(
     productColours(theme.changes).light['kui-color-accent'],
     theme.palette.light.accent,
