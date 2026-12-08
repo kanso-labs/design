@@ -75,4 +75,4 @@ Done, now and caution differ only in colour, so the label always says the state 
 
 `k-mark`, `k-mark--circle`, `k-mark--pill`, `k-mark--diamond`, `k-mark--square`, `is-next`, `is-now`, `is-late`, `is-missed`, `is-skipped`, `is-caution`, `k-mark--lg`, `k-mark--xl`, `k-status`.
 
-New in Kanso, it brings together Spectrum's status light (a dot before a label) and the shapes of Material 3 Expressive. kanso-ui (since 0.56.0) and react-native-kanso-ui (since 0.21.0) build it as `StatusMark`. kanso-ui draws missed, skipped and caution, the large mark and late's hatch at every size since 0.62.0; react-native-kanso-ui (0.24.0) still draws done, next, late and now, with late as a `caution` fill, at the two smaller sizes.
+New in Kanso, it brings together Spectrum's status light (a dot before a label) and the shapes of Material 3 Expressive. kanso-ui (since 0.56.0) and react-native-kanso-ui (since 0.21.0) build it as `StatusMark`. kanso-ui draws missed, skipped and caution, the large mark and late's hatch at every size since 0.62.0, and react-native-kanso-ui since 0.25.0.

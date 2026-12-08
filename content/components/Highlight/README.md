@@ -54,4 +54,4 @@ None. A mark that wraps onto a second line is drawn as two marks, each with its 
 
 `k-hl`, on a `span` inside the result's text.
 
-New in Kanso, for its search results; Material Design has no counterpart, and the mark sits inside the text of the search view's list. kanso-ui builds it as `Highlight` since 0.62.0; react-native-kanso-ui has none yet.
+New in Kanso, for its search results; Material Design has no counterpart, and the mark sits inside the text of the search view's list. kanso-ui builds it as `Highlight` since 0.62.0, and react-native-kanso-ui since 0.25.0.

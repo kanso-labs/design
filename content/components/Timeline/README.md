@@ -66,4 +66,4 @@ Rows are Kanso's list rows: a 60 px floor, 16 px in, 12 px between the slots, an
 
 `k-timeline`, `k-timeline__list`, `k-timeline__time`, `k-timeline__lead`, `k-timeline__fold`, `k-timeline__chevron`, `k-timeline__now`, `k-timeline__pill`, `k-timeline__dot`, `k-timeline__line`, on `k-list` and `k-item`.
 
-New in Kanso, on its timeline pattern; Material Design has no timeline, so the rows are Kanso's list rows. kanso-ui builds it as `Timeline` since 0.62.0; react-native-kanso-ui has none yet.
+New in Kanso, on its timeline pattern; Material Design has no timeline, so the rows are Kanso's list rows. kanso-ui builds it as `Timeline` since 0.62.0, and react-native-kanso-ui since 0.25.0.

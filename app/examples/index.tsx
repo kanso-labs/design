@@ -864,11 +864,13 @@ function Timelines() {
   return (
     <Stack gap="xl">
       <Stack gap="sm">
-        <Caption>A short day, with the now mark between the rows</Caption>
+        <Text render={<h3 />} variant="titleSmall">
+          Now between the rows
+        </Text>
         <div className="example__narrow">
           <Timeline formatOptions={UTC} now={at(14, 15)}>
             <Timeline.Item
-              shape="diamond"
+              shape="circle"
               state="late"
               supporting="Event · late"
               time={at(11)}
@@ -906,7 +908,9 @@ function Timelines() {
         </div>
       </Stack>
       <Stack gap="sm">
-        <Caption>The done rows before now fold under Earlier</Caption>
+        <Text render={<h3 />} variant="titleSmall">
+          Done rows folded under Earlier
+        </Text>
         <div className="example__narrow">
           <Timeline formatOptions={UTC} now={at(12, 30)}>
             <Timeline.Item
@@ -943,7 +947,9 @@ function Timelines() {
         </div>
       </Stack>
       <Stack gap="sm">
-        <Caption>A long time wraps between its words inside the pill</Caption>
+        <Text render={<h3 />} variant="titleSmall">
+          A long time in its pill
+        </Text>
         <div className="example__narrow">
           <Timeline
             formatOptions={{

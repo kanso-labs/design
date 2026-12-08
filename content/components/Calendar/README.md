@@ -65,4 +65,4 @@ A selected today takes the fill, not the outline. Forced colours: the selection 
 
 `k-cal`, `k-cal__head`, `k-cal__title`, `k-cal__grid`, `k-cal__day`, `is-today`, `is-outside`, `is-unavailable`, `k-cal__marks`, `k-cal__mark`, `k-cal__mark--dashes`, `k-cal__mark--dot`, `k-cal__legend`.
 
-New in Kanso's pages, on Material Design's docked date picker. kanso-ui builds it as `Calendar` since 0.21.0, with marked days and their legend since 0.62.0; react-native-kanso-ui builds `Calendar` without marked days yet.
+New in Kanso's pages, on Material Design's docked date picker. kanso-ui builds it as `Calendar` since 0.21.0, with marked days and their legend since 0.62.0; react-native-kanso-ui builds `Calendar` with marked days and their legend since 0.25.0.

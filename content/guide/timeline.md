@@ -12,8 +12,8 @@ The timeline is everything a person did and will do today, in one list ordered b
 ## On the web
 
 - The timeline is a compact `Table` with Time, Item, Detail and Status. The item cell leads with the status mark.
-- The now line sits between the last past row and the first future one, with the time: "Now · 14:32". A `Separator` with a `label` draws it: the label in an accent pill and a 2px accent rule.
-- A segmented control above the table filters by kind: All, then one segment per kind. `SegmentedButton` is the control, in SegmentedControl's look.
+- The now line sits between the last past row and the first future one, with the time: "Now · 14:32". A `Divider` with a `label` draws it: the label in an accent pill and a 2px accent rule.
+- A segmented control above the table filters by kind: All, then one segment per kind. `SegmentedControl` is the control.
 
 ## Status
 
@@ -34,4 +34,4 @@ The timeline is everything a person did and will do today, in one list ordered b
 
 ## Components
 
-`Timeline`, `ListItem`, `Table`, `StatusMark`, `Badge`, `Separator` (with its now line), `SegmentedButton` (in SegmentedControl's look).
+`Timeline`, `ListItem`, `Table`, `StatusMark`, `Badge`, `Divider` (with its now line), `SegmentedControl`.

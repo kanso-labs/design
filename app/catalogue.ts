@@ -147,7 +147,7 @@ export const catalogue: Component[] = [
     'SpotlightCard',
   ),
   entry('Table', 'Content', 'The timeline as a compact table', 'Table'),
-  entry('Timeline', 'Content', 'The day in time order, with now', 'Timeline'),
+  entry('Timeline', 'Content', 'Items in time order, with now', 'Timeline'),
   entry('InlineAlert', 'Status', 'Icon, bold lead, short text', 'InlineAlert'),
   entry('Meter', 'Status', 'A value against a known total', 'Meter'),
   entry(

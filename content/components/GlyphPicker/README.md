@@ -62,4 +62,4 @@ The choice is never a colour: a fill would tell it by colour alone. Forced colou
 
 `k-glyphs`, `k-glyph`, with a `k-icon` inside each cell.
 
-New in Kanso; Material Design has no counterpart, and the cells follow its icon buttons at Kanso's corner. kanso-ui builds it as `GlyphPicker` since 0.62.0; react-native-kanso-ui has none yet.
+New in Kanso; Material Design has no counterpart, and the cells follow its icon buttons at Kanso's corner. kanso-ui builds it as `GlyphPicker` since 0.62.0, and react-native-kanso-ui since 0.25.0.

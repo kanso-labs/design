@@ -150,12 +150,11 @@ function Summary() {
 
 | Kanso component | In Kanso UI today |
 | --- | --- |
-| AppBar, Avatar, Badge, Breadcrumbs, Button, ButtonGroup, Card, Checkbox, Chip, Dialog, EmptyState, Fab, IconButton, Link, ListItem, Menu, Meter, NavigationBar, ProgressIndicator, RadioGroup, SearchField, Select, Sheet, Slider, Snackbar, Switch, Table, Tabs, Tag, TextField, Tooltip | Built, under the same names, in Kanso's look: kanso-ui 0.60.0 draws every family listed here. |
-| Divider | `Separator`, in Divider's look; its `label` draws the now line. |
-| SegmentedControl | `SegmentedButton`, in SegmentedControl's look. |
+| AppBar, Avatar, Badge, Breadcrumbs, Button, ButtonGroup, Card, Checkbox, Chip, Dialog, EmptyState, Fab, IconButton, Link, ListItem, Menu, Meter, NavigationBar, ProgressIndicator, RadioGroup, SearchField, SegmentedControl, Select, Sheet, Slider, Snackbar, Switch, Table, Tabs, Tag, TextField, Tooltip | Built, under the same names, in Kanso's look: kanso-ui 0.60.0 draws every family listed here. |
+| Divider | `Divider`; its `label` draws the now line. |
 | Figure | Built in kanso-ui since 0.57.0; coming in react-native-kanso-ui. `Currency` stays the amount that takes the type around it. |
 | NavigationPane | Built in kanso-ui since 0.60.0 and in react-native-kanso-ui since 0.23.0, in place of `NavigationRail` and `NavigationTree`, which are deprecated. |
 | StatusMark, InlineAlert | Built under the same names, in kanso-ui since 0.56.0 and in react-native-kanso-ui since 0.21.0. |
-| SpotlightCard | Built in kanso-ui since 0.57.0; coming in react-native-kanso-ui. |
-| Timeline | Built on the timeline pattern, in kanso-ui's next release after 0.61.0, with `Highlight` for a search result's matched term and `GlyphPicker` for choosing a glyph. |
+| SpotlightCard | Built in kanso-ui since 0.57.0 and in react-native-kanso-ui since 0.25.0. |
+| Timeline | Built on the timeline pattern, in kanso-ui since 0.62.0 and in react-native-kanso-ui since 0.25.0, with `Highlight` for a search result's matched term and `GlyphPicker` for choosing a glyph. |
 
