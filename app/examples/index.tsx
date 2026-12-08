@@ -514,6 +514,7 @@ function Meters() {
       <Stack gap="lg">
         <Meter label="Focus today" value={50} />
         <Meter label="Studio budget" tone="negative" value={94} />
+        <Meter label="Check-ins" late={1} maxValue={4} segments={4} value={2} />
       </Stack>
     </div>
   )
