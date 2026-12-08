@@ -39,6 +39,7 @@ import {
   Tabs,
   Text,
   TextField,
+  Timeline,
   Tooltip,
 } from '@kanso-labs/kanso-ui'
 import { type ComponentType, useState } from 'react'
@@ -850,6 +851,127 @@ function StatusMarks() {
   )
 }
 
+// A fixed day in UTC, so the server and the browser write the same times.
+const at = (hour: number, minute = 0) =>
+  new Date(Date.UTC(2030, 0, 15, hour, minute))
+const UTC: Intl.DateTimeFormatOptions = { timeZone: 'UTC' }
+
+function Timelines() {
+  return (
+    <Stack gap="xl">
+      <Stack gap="sm">
+        <Caption>A short day, with the now mark between the rows</Caption>
+        <div className="example__narrow">
+          <Timeline formatOptions={UTC} now={at(14, 15)}>
+            <Timeline.Item
+              shape="diamond"
+              state="late"
+              supporting="Event · late"
+              time={at(11)}
+            >
+              Morning walk
+            </Timeline.Item>
+            <Timeline.Item
+              action={
+                <IconButton aria-label="Pause" variant="standard">
+                  <Icon name="pause" />
+                </IconButton>
+              }
+              shape="pill"
+              state="now"
+              supporting="Session · under way"
+              time={at(14)}
+            >
+              Team call
+            </Timeline.Item>
+            <Timeline.Item
+              shape="square"
+              supporting="Task · next"
+              time={at(16, 30)}
+            >
+              Reading
+            </Timeline.Item>
+            <Timeline.Item
+              supporting="Event · next"
+              time={at(20)}
+              timeLabel="Tonight"
+            >
+              Evening run
+            </Timeline.Item>
+          </Timeline>
+        </div>
+      </Stack>
+      <Stack gap="sm">
+        <Caption>The done rows before now fold under Earlier</Caption>
+        <div className="example__narrow">
+          <Timeline formatOptions={UTC} now={at(12, 30)}>
+            <Timeline.Item
+              state="done"
+              supporting="Event · done"
+              time={at(7, 30)}
+            >
+              Morning walk
+            </Timeline.Item>
+            <Timeline.Item
+              shape="square"
+              state="done"
+              supporting="Task · done"
+              time={at(9)}
+            >
+              Reading
+            </Timeline.Item>
+            <Timeline.Item
+              shape="square"
+              state="missed"
+              supporting="Task · missed"
+              time={at(10)}
+            >
+              Inbox review
+            </Timeline.Item>
+            <Timeline.Item
+              shape="pill"
+              supporting="Session · next"
+              time={at(14)}
+            >
+              Team call
+            </Timeline.Item>
+          </Timeline>
+        </div>
+      </Stack>
+      <Stack gap="sm">
+        <Caption>A long time wraps between its words inside the pill</Caption>
+        <div className="example__narrow">
+          <Timeline
+            formatOptions={{
+              dayPeriod: 'long',
+              hour: 'numeric',
+              minute: '2-digit',
+              timeZone: 'UTC',
+            }}
+            now={at(14, 15)}
+          >
+            <Timeline.Item
+              shape="pill"
+              state="now"
+              supporting="Session · under way"
+              time={at(14)}
+            >
+              Team call
+            </Timeline.Item>
+            <Timeline.Item
+              shape="square"
+              supporting="Task · next"
+              time={at(16, 30)}
+            >
+              Reading
+            </Timeline.Item>
+          </Timeline>
+        </div>
+      </Stack>
+    </Stack>
+  )
+}
+
 export const examples: Record<string, ComponentType> = {
   'app-bar': AppBars,
   avatar: Avatars,
@@ -884,6 +1006,7 @@ export const examples: Record<string, ComponentType> = {
   table: Tables,
   tabs: TabSet,
   'text-field': TextFields,
+  timeline: Timelines,
   tooltip: Tooltips,
 }
 

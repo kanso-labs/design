@@ -1,0 +1,60 @@
+<!-- @dsCard group="Content" height=720 subtitle="The day in time order, with now" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Timeline · Kanso</title></head>
+<body class="k-canvas">
+<style>
+.tl-sample { max-inline-size: 100%; }
+.tl-sample h2 { margin: 0 0 var(--space-sm); padding: 0 var(--space-lg); font-weight: 500; }
+</style>
+<div class="k-demo k-demo--top" style="gap: var(--space-2xl)">
+  <section class="tl-sample" style="inline-size: 360px" aria-labelledby="tl-a-h">
+    <h2 class="k-caption" id="tl-a-h">Today</h2>
+    <div class="k-timeline">
+      <button class="k-item k-timeline__fold" type="button" aria-expanded="false" aria-controls="tl-a-earlier"><span class="k-timeline__time"></span><span class="k-timeline__lead"><span class="k-icon k-icon--sm" aria-hidden="true">schedule</span></span><span class="k-item__body"><span class="k-item__title">Earlier</span><span class="k-sr">, </span><span class="k-item__meta">2 done</span></span><span class="k-icon k-item__chevron k-timeline__chevron" aria-hidden="true">chevron_right</span></button>
+      <ul class="k-list k-timeline__list" id="tl-a-earlier" hidden="until-found">
+      <li class="k-item"><time class="k-timeline__time" datetime="2030-01-15T07:30">07:30</time><span class="k-timeline__lead"><span class="k-mark k-mark--circle" aria-hidden="true"></span></span><span class="k-item__body"><span class="k-item__title">Morning walk</span><span class="k-item__meta">Event · done</span></span></li>
+      <li class="k-item"><time class="k-timeline__time" datetime="2030-01-15T09:00">09:00</time><span class="k-timeline__lead"><span class="k-mark k-mark--square" aria-hidden="true"></span></span><span class="k-item__body"><span class="k-item__title">Reading</span><span class="k-item__meta">Task · done</span></span></li>
+      </ul>
+      <ul class="k-list k-timeline__list">
+      <li class="k-item"><time class="k-timeline__time" datetime="2030-01-15T11:00">11:00</time><span class="k-timeline__lead"><span class="k-mark k-mark--diamond is-late" aria-hidden="true"></span></span><span class="k-item__body"><span class="k-item__title">Pay the studio</span><span class="k-item__meta">Payment · late</span></span></li>
+      <li class="k-item"><time class="k-timeline__time" datetime="2030-01-15T12:45">12:45</time><span class="k-timeline__lead"><span class="k-mark k-mark--square is-missed" aria-hidden="true"></span></span><span class="k-item__body"><span class="k-item__title">Lunch break</span><span class="k-item__meta">Task · missed</span></span></li>
+      <li class="k-item"><time class="k-timeline__time" datetime="2030-01-15T14:00">14:00</time><span class="k-timeline__lead"><span class="k-mark k-mark--pill is-now" aria-hidden="true"></span></span><span class="k-item__body"><span class="k-item__title">Team call</span><span class="k-item__meta">Session · under way</span></span><button class="k-iconbtn k-iconbtn--sm" type="button" aria-label="Pause"><span class="k-icon" aria-hidden="true">pause</span></button></li>
+      <li class="k-timeline__now"><span class="k-timeline__time"><span class="k-timeline__pill" aria-hidden="true">14:15</span></span><span class="k-timeline__lead"><span class="k-timeline__dot" aria-hidden="true"></span></span><span class="k-timeline__line" aria-hidden="true"></span><span class="k-sr">Now, 14:15</span></li>
+      <li class="k-item"><time class="k-timeline__time" datetime="2030-01-15T16:30">16:30</time><span class="k-timeline__lead"><span class="k-mark k-mark--square is-next" aria-hidden="true"></span></span><span class="k-item__body"><span class="k-item__title">Review</span><span class="k-item__meta">Task · next</span></span></li>
+      <li class="k-item"><time class="k-timeline__time" datetime="2030-01-15T20:00">Tonight</time><span class="k-timeline__lead"><span class="k-mark k-mark--circle is-next" aria-hidden="true"></span></span><span class="k-item__body"><span class="k-item__title">Evening run</span><span class="k-item__meta">Event · next</span></span></li>
+      </ul>
+    </div>
+  </section>
+  <section class="tl-sample" style="inline-size: 260px" aria-labelledby="tl-b-h">
+    <h2 class="k-caption" id="tl-b-h">Today, stacked</h2>
+    <div class="k-timeline">
+      <button class="k-item k-timeline__fold" type="button" aria-expanded="true" aria-controls="tl-b-earlier"><span class="k-timeline__time"></span><span class="k-timeline__lead"><span class="k-icon k-icon--sm" aria-hidden="true">schedule</span></span><span class="k-item__body"><span class="k-item__title">Earlier</span><span class="k-sr">, </span><span class="k-item__meta">2 done</span></span><span class="k-icon k-item__chevron k-timeline__chevron" aria-hidden="true">chevron_right</span></button>
+      <ul class="k-list k-timeline__list" id="tl-b-earlier">
+      <li class="k-item"><time class="k-timeline__time" datetime="2030-01-15T07:30">07:30</time><span class="k-timeline__lead"><span class="k-mark k-mark--circle" aria-hidden="true"></span></span><span class="k-item__body"><span class="k-item__title">Morning walk</span><span class="k-item__meta">Event · done</span></span></li>
+      <li class="k-item"><time class="k-timeline__time" datetime="2030-01-15T09:00">09:00</time><span class="k-timeline__lead"><span class="k-mark k-mark--square" aria-hidden="true"></span></span><span class="k-item__body"><span class="k-item__title">Reading</span><span class="k-item__meta">Task · done</span></span></li>
+      </ul>
+      <ul class="k-list k-timeline__list">
+      <li class="k-item"><time class="k-timeline__time" datetime="2030-01-15T11:00">11:00</time><span class="k-timeline__lead"><span class="k-mark k-mark--diamond is-late" aria-hidden="true"></span></span><span class="k-item__body"><span class="k-item__title">Pay the studio</span><span class="k-item__meta">Payment · late</span></span></li>
+      <li class="k-item"><time class="k-timeline__time" datetime="2030-01-15T12:45">12:45</time><span class="k-timeline__lead"><span class="k-mark k-mark--square is-missed" aria-hidden="true"></span></span><span class="k-item__body"><span class="k-item__title">Lunch break</span><span class="k-item__meta">Task · missed</span></span></li>
+      <li class="k-item"><time class="k-timeline__time" datetime="2030-01-15T14:00">14:00</time><span class="k-timeline__lead"><span class="k-mark k-mark--pill is-now" aria-hidden="true"></span></span><span class="k-item__body"><span class="k-item__title">Team call</span><span class="k-item__meta">Session · under way</span></span><button class="k-iconbtn k-iconbtn--sm" type="button" aria-label="Pause"><span class="k-icon" aria-hidden="true">pause</span></button></li>
+      <li class="k-timeline__now"><span class="k-timeline__time"><span class="k-timeline__pill" aria-hidden="true">14:15</span></span><span class="k-timeline__lead"><span class="k-timeline__dot" aria-hidden="true"></span></span><span class="k-timeline__line" aria-hidden="true"></span><span class="k-sr">Now, 14:15</span></li>
+      <li class="k-item"><time class="k-timeline__time" datetime="2030-01-15T16:30">16:30</time><span class="k-timeline__lead"><span class="k-mark k-mark--square is-next" aria-hidden="true"></span></span><span class="k-item__body"><span class="k-item__title">Review</span><span class="k-item__meta">Task · next</span></span></li>
+      <li class="k-item"><time class="k-timeline__time" datetime="2030-01-15T20:00">Tonight</time><span class="k-timeline__lead"><span class="k-mark k-mark--circle is-next" aria-hidden="true"></span></span><span class="k-item__body"><span class="k-item__title">Evening run</span><span class="k-item__meta">Event · next</span></span></li>
+      </ul>
+    </div>
+  </section>
+</div>
+<script>
+  document.querySelectorAll('.k-timeline__fold').forEach(function (fold) {
+    var panel = document.getElementById(fold.getAttribute('aria-controls'));
+    function set(open) {
+      fold.setAttribute('aria-expanded', String(open));
+      if (open) panel.removeAttribute('hidden'); else panel.setAttribute('hidden', 'until-found');
+    }
+    fold.addEventListener('click', function () { set(fold.getAttribute('aria-expanded') !== 'true'); });
+    panel.addEventListener('beforematch', function () { set(true); });
+  });
+</script>
+</body>
+</html>

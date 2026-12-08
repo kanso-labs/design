@@ -118,7 +118,8 @@ export const catalogue: Component[] = [
   entry('Card', 'Content', 'Default, web, flush and flat', 'Card'),
   entry('Divider', 'Content', 'Hairline and the now line', 'Separator'),
   // kanso-ui has StatusMark and InlineAlert since 0.56.0, Figure and
-  // SpotlightCard since 0.57.0, and NavigationPane since 0.60.0.
+  // SpotlightCard since 0.57.0, NavigationPane since 0.60.0, and Timeline
+  // since 0.62.0.
   entry('Figure', 'Content', 'Hero, display and signed figures', 'Figure'),
   entry('ListItem', 'Content', 'Statement, day and web rows', 'ListItem'),
   entry(
@@ -128,6 +129,7 @@ export const catalogue: Component[] = [
     'SpotlightCard',
   ),
   entry('Table', 'Content', 'The timeline as a compact table', 'Table'),
+  entry('Timeline', 'Content', 'The day in time order, with now', 'Timeline'),
   entry('InlineAlert', 'Status', 'Icon, bold lead, short text', 'InlineAlert'),
   entry('Meter', 'Status', 'A value against a known total', 'Meter'),
   entry(
