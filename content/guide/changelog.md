@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2 · 8 December 2026
+
+Four components and three states for the status marks, as kanso-ui 0.62.0 builds them: 41 components, in the same seven groups.
+
+- Timeline, in Content: the day in time order, with a now mark and the done part before now folded under "Earlier".
+- Calendar, in Inputs: a month to pick a day from, with marked days and their legend.
+- Highlight, in Content: the searched-for term, marked in a result's text.
+- GlyphPicker, in Selection: one glyph from a small set, the choice shown by an ink ring.
+- StatusMark: missed, skipped and caution join done, next, now and late. Late is a hatch inside a `caution` outline at every size, and a large size, `k-mark--xl`, holds a glyph.
+- The principles, Shape and marks, the timeline pattern and the `caution-stripe` token follow the new states.
+
 ## 0.1.1 · 2 December 2026
 
 Kanso holds nothing of any one product: a product colour is the product's own, and the system shows one with a sample.
