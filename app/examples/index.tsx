@@ -14,6 +14,7 @@ import {
   EmptyState,
   Fab,
   FabMenu,
+  GlyphPicker,
   Highlight,
   IconButton,
   Link,
@@ -1000,6 +1001,31 @@ function Highlights() {
   )
 }
 
+const GLYPHS = [
+  { label: 'Book', name: 'menu_book' },
+  { label: 'Flag', name: 'flag' },
+  { label: 'Home', name: 'home' },
+  { label: 'Star', name: 'star' },
+  { label: 'Music', name: 'music_note' },
+  { label: 'Plant', name: 'potted_plant' },
+]
+
+function GlyphPickers() {
+  return (
+    <GlyphPicker aria-label="Glyph" defaultValue="menu_book">
+      {GLYPHS.map((glyph) => (
+        <GlyphPicker.Item
+          key={glyph.name}
+          label={glyph.label}
+          value={glyph.name}
+        >
+          <Glyph name={glyph.name} />
+        </GlyphPicker.Item>
+      ))}
+    </GlyphPicker>
+  )
+}
+
 export const examples: Record<string, ComponentType> = {
   'app-bar': AppBars,
   avatar: Avatars,
@@ -1014,6 +1040,7 @@ export const examples: Record<string, ComponentType> = {
   divider: Dividers,
   'empty-state': EmptyStates,
   fab: Fabs,
+  'glyph-picker': GlyphPickers,
   highlight: Highlights,
   'icon-button': IconButtons,
   link: Links,

@@ -87,6 +87,12 @@ export const catalogue: Component[] = [
   ),
   entry('Chip', 'Selection', 'Filter, assist and input', 'Chip'),
   entry(
+    'GlyphPicker',
+    'Selection',
+    'One glyph from a small set',
+    'GlyphPicker',
+  ),
+  entry(
     'RadioGroup',
     'Selection',
     'One choice, with a disabled option',
@@ -118,8 +124,8 @@ export const catalogue: Component[] = [
   entry('Card', 'Content', 'Default, web, flush and flat', 'Card'),
   entry('Divider', 'Content', 'Hairline and the now line', 'Separator'),
   // kanso-ui has StatusMark and InlineAlert since 0.56.0, Figure and
-  // SpotlightCard since 0.57.0, NavigationPane since 0.60.0, and Timeline and
-  // Highlight since 0.62.0.
+  // SpotlightCard since 0.57.0, NavigationPane since 0.60.0, and Timeline,
+  // Highlight and GlyphPicker since 0.62.0.
   entry('Figure', 'Content', 'Hero, display and signed figures', 'Figure'),
   entry(
     'Highlight',
