@@ -42,7 +42,7 @@ const kinds: Record<string, string> = {
   '/brand/downloads': 'brand-downloads',
   '/components': 'components',
   '/components/button': 'component',
-  '/components/status-mark': 'component-without-example',
+  '/components/inline-alert': 'component-without-example',
   '/foundations': 'section',
   '/foundations/colour': 'guide',
   '/foundations/product-colours': 'product-colours',

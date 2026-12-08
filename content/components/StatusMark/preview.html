@@ -1,4 +1,4 @@
-<!-- @dsCard group="Status" height=350 subtitle="Shape is the type, fill is the state" -->
+<!-- @dsCard group="Status" height=520 subtitle="The shape is the kind, the drawing is the state" -->
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>StatusMark · Kanso</title></head>
@@ -13,41 +13,61 @@
 <div class="k-demo k-demo--col k-demo--top">
   <div class="k-table-wrap" style="max-width: 100%">
     <table class="k-table sm-key">
-      <caption class="k-sr">Status marks: the shape is the type, the fill is the state</caption>
+      <caption class="k-sr">Status marks: the shape is the kind, the state draws on it</caption>
       <thead>
-        <tr><th scope="col"><span class="k-sr">Type</span></th><th scope="col">Done <span class="k-caption">Filled ink</span></th><th scope="col">Next <span class="k-caption">Outlined</span></th><th scope="col">Late <span class="k-caption">Caution</span></th><th scope="col">Now <span class="k-caption">Accent</span></th></tr>
+        <tr><th scope="col"><span class="k-sr">Kind</span></th><th scope="col">Done <span class="k-caption">Filled ink</span></th><th scope="col">Next <span class="k-caption">Outlined</span></th><th scope="col">Now <span class="k-caption">Accent</span></th><th scope="col">Late <span class="k-caption">Hatched</span></th><th scope="col">Missed <span class="k-caption">Crossed</span></th><th scope="col">Skipped <span class="k-caption">Barred</span></th><th scope="col">Caution <span class="k-caption">Caution</span></th></tr>
       </thead>
       <tbody>
         <tr><th scope="row">Circle <span class="k-caption">Event</span></th>
           <td><span class="k-mark k-mark--lg k-mark--circle" aria-hidden="true"></span><span class="k-sr">Event, done</span></td>
           <td><span class="k-mark k-mark--lg k-mark--circle is-next" aria-hidden="true"></span><span class="k-sr">Event, next</span></td>
+          <td><span class="k-mark k-mark--lg k-mark--circle is-now" aria-hidden="true"></span><span class="k-sr">Event, now</span></td>
           <td><span class="k-mark k-mark--lg k-mark--circle is-late" aria-hidden="true"></span><span class="k-sr">Event, late</span></td>
-          <td><span class="k-mark k-mark--lg k-mark--circle is-now" aria-hidden="true"></span><span class="k-sr">Event, now</span></td></tr>
+          <td><span class="k-mark k-mark--lg k-mark--circle is-missed" aria-hidden="true"></span><span class="k-sr">Event, missed</span></td>
+          <td><span class="k-mark k-mark--lg k-mark--circle is-skipped" aria-hidden="true"></span><span class="k-sr">Event, skipped</span></td>
+          <td><span class="k-mark k-mark--lg k-mark--circle is-caution" aria-hidden="true"></span><span class="k-sr">Event, caution</span></td></tr>
         <tr><th scope="row">Pill <span class="k-caption">Session</span></th>
           <td><span class="k-mark k-mark--lg k-mark--pill" aria-hidden="true"></span><span class="k-sr">Session, done</span></td>
           <td><span class="k-mark k-mark--lg k-mark--pill is-next" aria-hidden="true"></span><span class="k-sr">Session, next</span></td>
+          <td><span class="k-mark k-mark--lg k-mark--pill is-now" aria-hidden="true"></span><span class="k-sr">Session, now</span></td>
           <td><span class="k-mark k-mark--lg k-mark--pill is-late" aria-hidden="true"></span><span class="k-sr">Session, late</span></td>
-          <td><span class="k-mark k-mark--lg k-mark--pill is-now" aria-hidden="true"></span><span class="k-sr">Session, now</span></td></tr>
+          <td><span class="k-mark k-mark--lg k-mark--pill is-missed" aria-hidden="true"></span><span class="k-sr">Session, missed</span></td>
+          <td><span class="k-mark k-mark--lg k-mark--pill is-skipped" aria-hidden="true"></span><span class="k-sr">Session, skipped</span></td>
+          <td><span class="k-mark k-mark--lg k-mark--pill is-caution" aria-hidden="true"></span><span class="k-sr">Session, caution</span></td></tr>
         <tr><th scope="row">Diamond <span class="k-caption">Payment</span></th>
           <td><span class="k-mark k-mark--lg k-mark--diamond" aria-hidden="true"></span><span class="k-sr">Payment, done</span></td>
           <td><span class="k-mark k-mark--lg k-mark--diamond is-next" aria-hidden="true"></span><span class="k-sr">Payment, next</span></td>
+          <td><span class="k-mark k-mark--lg k-mark--diamond is-now" aria-hidden="true"></span><span class="k-sr">Payment, now</span></td>
           <td><span class="k-mark k-mark--lg k-mark--diamond is-late" aria-hidden="true"></span><span class="k-sr">Payment, late</span></td>
-          <td><span class="k-mark k-mark--lg k-mark--diamond is-now" aria-hidden="true"></span><span class="k-sr">Payment, now</span></td></tr>
+          <td><span class="k-mark k-mark--lg k-mark--diamond is-missed" aria-hidden="true"></span><span class="k-sr">Payment, missed</span></td>
+          <td><span class="k-mark k-mark--lg k-mark--diamond is-skipped" aria-hidden="true"></span><span class="k-sr">Payment, skipped</span></td>
+          <td><span class="k-mark k-mark--lg k-mark--diamond is-caution" aria-hidden="true"></span><span class="k-sr">Payment, caution</span></td></tr>
         <tr><th scope="row">Square <span class="k-caption">Task</span></th>
           <td><span class="k-mark k-mark--lg k-mark--square" aria-hidden="true"></span><span class="k-sr">Task, done</span></td>
           <td><span class="k-mark k-mark--lg k-mark--square is-next" aria-hidden="true"></span><span class="k-sr">Task, next</span></td>
+          <td><span class="k-mark k-mark--lg k-mark--square is-now" aria-hidden="true"></span><span class="k-sr">Task, now</span></td>
           <td><span class="k-mark k-mark--lg k-mark--square is-late" aria-hidden="true"></span><span class="k-sr">Task, late</span></td>
-          <td><span class="k-mark k-mark--lg k-mark--square is-now" aria-hidden="true"></span><span class="k-sr">Task, now</span></td></tr>
+          <td><span class="k-mark k-mark--lg k-mark--square is-missed" aria-hidden="true"></span><span class="k-sr">Task, missed</span></td>
+          <td><span class="k-mark k-mark--lg k-mark--square is-skipped" aria-hidden="true"></span><span class="k-sr">Task, skipped</span></td>
+          <td><span class="k-mark k-mark--lg k-mark--square is-caution" aria-hidden="true"></span><span class="k-sr">Task, caution</span></td></tr>
       </tbody>
     </table>
   </div>
   <div class="k-row-wrap" style="gap: var(--space-sm) var(--space-xl)">
     <span class="k-status"><span class="k-mark k-mark--circle" aria-hidden="true"></span><span>Event · done</span></span>
     <span class="k-status"><span class="k-mark k-mark--circle is-late" aria-hidden="true"></span><span>Event · late</span></span>
-    <span class="k-status"><span class="k-mark k-mark--pill" aria-hidden="true"></span><span>Session · <span class="k-mono">50 min</span></span></span>
-    <span class="k-status"><span class="k-mark k-mark--diamond" aria-hidden="true"></span><span>Payment · <span class="k-mono">46.90</span></span></span>
+    <span class="k-status"><span class="k-mark k-mark--square is-missed" aria-hidden="true"></span><span>Task · missed</span></span>
+    <span class="k-status"><span class="k-mark k-mark--pill is-skipped" aria-hidden="true"></span><span>Session · skipped</span></span>
+    <span class="k-status"><span class="k-mark k-mark--diamond is-caution" aria-hidden="true"></span><span>Payment · <span class="k-mono">46.90</span>, needs attention</span></span>
     <span class="k-status"><span class="k-mark k-mark--square is-next" aria-hidden="true"></span><span>Task · Home</span></span>
-    <span class="k-status"><span class="k-mark k-mark--circle is-next" aria-hidden="true"></span><span>Event · tonight</span></span>
+  </div>
+  <div class="k-row-wrap" style="gap: var(--space-md) var(--space-xl)">
+    <span class="k-status"><span class="k-mark k-mark--xl k-mark--circle" aria-hidden="true"><span class="k-icon" aria-hidden="true">check</span></span><span>Event · done</span></span>
+    <span class="k-status"><span class="k-mark k-mark--xl k-mark--square is-missed" aria-hidden="true"><span class="k-icon" aria-hidden="true">close</span></span><span>Task · missed</span></span>
+    <span class="k-status"><span class="k-mark k-mark--xl k-mark--pill is-skipped" aria-hidden="true"><span class="k-icon" aria-hidden="true">remove</span></span><span>Session · skipped</span></span>
+    <span class="k-status"><span class="k-mark k-mark--xl k-mark--diamond is-late" aria-hidden="true"></span><span>Payment · late</span></span>
+    <span class="k-status"><span class="k-mark k-mark--xl k-mark--circle is-now" aria-hidden="true"><span class="k-icon" aria-hidden="true">star</span></span><span>Event · now, a glyph of the product’s</span></span>
+    <span class="k-status"><span class="k-mark k-mark--xl k-mark--square is-missed" aria-hidden="true"></span><span>Task · missed, no glyph</span></span>
   </div>
 </div>
 </body>

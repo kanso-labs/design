@@ -139,7 +139,7 @@ export const catalogue: Component[] = [
   entry(
     'StatusMark',
     'Status',
-    'Shape is the type, fill is the state',
+    'The shape is the kind, the drawing is the state',
     'StatusMark',
   ),
   entry('Dialog', 'Feedback', 'One question before going on', 'Dialog'),

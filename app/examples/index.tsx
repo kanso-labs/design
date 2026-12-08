@@ -33,6 +33,7 @@ import {
   Slider,
   Snackbar,
   Stack,
+  StatusMark,
   Switch,
   Table,
   Tabs,
@@ -794,6 +795,61 @@ function TabSet() {
   )
 }
 
+// A glyph drawn at the size of the slot it sits in, as StatusMark's and
+// GlyphPicker's slots ask.
+function Glyph({ name }: { name: string }) {
+  return (
+    <span aria-hidden="true" className="icon" style={{ fontSize: '1em' }}>
+      {name}
+    </span>
+  )
+}
+
+function StatusMarks() {
+  return (
+    <Stack gap="lg">
+      <Caption>Seven states on four shapes; the words say both</Caption>
+      <Row>
+        <StatusMark state="done">Event · done</StatusMark>
+        <StatusMark shape="square" state="next">
+          Task · next
+        </StatusMark>
+        <StatusMark shape="pill" state="now">
+          Session · now
+        </StatusMark>
+        <StatusMark shape="diamond" state="late">
+          Payment · late
+        </StatusMark>
+        <StatusMark shape="square" state="missed">
+          Task · missed
+        </StatusMark>
+        <StatusMark shape="pill" state="skipped">
+          Session · skipped
+        </StatusMark>
+        <StatusMark state="caution">Event · needs attention</StatusMark>
+      </Row>
+      <Caption>
+        The large size holds a glyph: the state&rsquo;s own, one of yours, or
+        none
+      </Caption>
+      <Row>
+        <StatusMark size="xl" state="done">
+          Event · done
+        </StatusMark>
+        <StatusMark shape="square" size="xl" state="missed">
+          Task · missed
+        </StatusMark>
+        <StatusMark glyph={<Glyph name="star" />} size="xl" state="now">
+          Event · now
+        </StatusMark>
+        <StatusMark glyph={null} shape="square" size="xl" state="missed">
+          Task · missed, no glyph
+        </StatusMark>
+      </Row>
+    </Stack>
+  )
+}
+
 export const examples: Record<string, ComponentType> = {
   'app-bar': AppBars,
   avatar: Avatars,
@@ -823,6 +879,7 @@ export const examples: Record<string, ComponentType> = {
   sheet: Sheets,
   slider: Sliders,
   snackbar: Snackbars,
+  'status-mark': StatusMarks,
   switch: Switches,
   table: Tables,
   tabs: TabSet,

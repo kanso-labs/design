@@ -279,7 +279,8 @@
 .k-mark--diamond { width: 8px; height: 8px; margin: 0 1px; border-radius: 1.5px; transform: rotate(45deg); }
 .k-mark--square { width: 9px; height: 9px; border-radius: 2.5px; }
 .k-mark.is-next { background: transparent; border: 1.5px solid var(--ink); }
-.k-mark.is-late { background: var(--caution); }
+.k-mark.is-late { background: repeating-linear-gradient(135deg, var(--caution) 0 2px, var(--caution-stripe) 2px 4px); border: 1.5px solid var(--caution); }
+.k-mark--diamond.is-late { background-image: repeating-linear-gradient(90deg, var(--caution) 0 2px, var(--caution-stripe) 2px 4px); }
 .k-mark.is-now { background: var(--accent); }
 .k-mark--lg.k-mark--circle { width: 16px; height: 16px; }
 .k-mark--lg.k-mark--pill { width: 22px; height: 12px; border-radius: 6px; }
@@ -666,4 +667,41 @@ button.k-menu__item { width: 100%; border: 0; background: none; text-align: star
   .k-spinner { animation-duration: 2.4s; }
   .k-progress--indeterminate .k-progress__bar { animation: none; width: 100%; opacity: 0.4; }
   .k-tip > .k-tooltip { transition: none; }
+}
+
+/* ---------- Additions for kanso-ui 0.62.0 ---------- */
+
+/* Status mark: missed, skipped and caution, and the 24px mark that holds a
+   glyph. Late is a hatch over a caution outline at every size (above). A
+   missed diamond's stroke and a skipped diamond's bar run upright and level
+   once the diamond is turned. */
+.k-mark.is-missed { background: linear-gradient(to bottom right, transparent calc(50% - 0.75px), var(--ink) calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px)) border-box; border: 1.5px solid var(--ink); }
+.k-mark--diamond.is-missed { background-image: linear-gradient(to bottom left, transparent calc(50% - 0.75px), var(--ink) calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px)); }
+.k-mark.is-skipped { background: linear-gradient(to bottom, transparent calc(50% - 0.75px), var(--ink-muted) calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px)) border-box; border: 1.5px solid var(--ink-muted); }
+.k-mark--diamond.is-skipped { background-image: linear-gradient(to bottom right, transparent calc(50% - 0.75px), var(--ink-muted) calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px)); }
+.k-mark.is-caution { background: var(--caution); }
+.k-mark--xl { display: inline-flex; align-items: center; justify-content: center; color: var(--on-ink); }
+.k-mark--xl.k-mark--circle { width: 24px; height: 24px; }
+.k-mark--xl.k-mark--square { width: 24px; height: 24px; border-radius: 5px; }
+.k-mark--xl.k-mark--pill { width: 24px; height: 14px; margin: 5px 0; border-radius: 7px; }
+.k-mark--xl.k-mark--diamond { width: 16px; height: 16px; margin: 4px; border-radius: 3px; }
+.k-mark--xl.is-next, .k-mark--xl.is-late, .k-mark--xl.is-missed, .k-mark--xl.is-skipped { border-width: 2px; }
+.k-mark--xl.is-late { background-image: repeating-linear-gradient(135deg, var(--caution) 0 2px, var(--caution-stripe) 2px 5px); }
+.k-mark--xl.k-mark--diamond.is-late { background-image: repeating-linear-gradient(90deg, var(--caution) 0 2px, var(--caution-stripe) 2px 5px); }
+.k-mark--xl.is-next, .k-mark--xl.is-missed { background: transparent; color: var(--ink); }
+.k-mark--xl.is-skipped { background: transparent; color: var(--ink-muted); }
+.k-mark--xl.is-now { color: var(--on-accent); }
+.k-mark--xl .k-icon { font-size: 16px; font-variation-settings: 'FILL' 0, 'wght' 700, 'GRAD' 0, 'opsz' 20; }
+.k-mark--xl.k-mark--pill .k-icon { font-size: 14px; }
+.k-mark--xl.k-mark--diamond .k-icon { font-size: 12px; transform: rotate(-45deg); }
+@media (forced-colors: active) {
+  .k-mark { forced-color-adjust: none; background: CanvasText; color: Canvas; }
+  .k-mark.is-next { background: transparent; border-color: CanvasText; color: CanvasText; }
+  .k-mark.is-late { border-color: CanvasText; background-image: repeating-linear-gradient(135deg, CanvasText 0 2px, Canvas 2px 4px); }
+  .k-mark--diamond.is-late { background-image: repeating-linear-gradient(90deg, CanvasText 0 2px, Canvas 2px 4px); }
+  .k-mark.is-missed { background-color: transparent; border-color: CanvasText; color: CanvasText; background-image: linear-gradient(to bottom right, transparent calc(50% - 0.75px), CanvasText calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px)); }
+  .k-mark--diamond.is-missed { background-image: linear-gradient(to bottom left, transparent calc(50% - 0.75px), CanvasText calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px)); }
+  .k-mark.is-skipped { background-color: transparent; border-color: GrayText; color: GrayText; background-image: linear-gradient(to bottom, transparent calc(50% - 0.75px), GrayText calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px)); }
+  .k-mark--diamond.is-skipped { background-image: linear-gradient(to bottom right, transparent calc(50% - 0.75px), GrayText calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px)); }
+  .k-mark.is-now { background: Highlight; color: HighlightText; }
 }
