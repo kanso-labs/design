@@ -58,4 +58,4 @@ Dividers are static. The now line moves with the clock: its label updates once a
 
 ## In code
 
-`k-divider`, `k-now`, `k-now__label`, `k-now__line`, with the row hairline from `k-item`. Maps to Separator in kanso-ui and react-native-kanso-ui; the now line is new in Kanso.
+`k-divider`, `k-now`, `k-now__label`, `k-now__line`, with the row hairline from `k-item`. Maps to `Divider` in kanso-ui and react-native-kanso-ui; its `label` draws the now line, which is new in Kanso.

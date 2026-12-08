@@ -7,6 +7,7 @@ It is Kanso's field: the label above the box, 13px at weight 500 in `ink-muted`;
 ## When to use
 
 - One line of free text: a name, a title, an address line.
+- A password, with `passwordToggle`, and a one-time code, with `oneTimeCode`, on sign-in, sign-up, reset and confirm screens.
 - Reach for `TextArea` when the text runs over several lines, `NumberField` for a number with steppers, `SearchField` for a search bar, and `TokenField` when the value holds tags or mentions.
 - Put several fields inside a `Form`, which reserves their message lines and hands server errors to each by `name`.
 
@@ -30,6 +31,8 @@ Extends React Aria's `TextField` (less `children`, `isInvalid`, `prefix` and `va
 - `characterCount` (default `false`): counts the characters at the end of the supporting line, against `maxLength` where there is one. `characterLimitLabel` replaces what a screen reader hears about the limit, and `characterLimitReachedLabel` what it is told once the length reaches `maxLength` ("Character limit reached" in English).
 - `numeric` (default `false`): sets the value in the mono face with tabular figures, for numbers compared down a column, offers a decimal keyboard, and keeps a sign left-to-right under a right-to-left locale.
 - `isDisabled`: fades the border to `ink` at 12% and the label, the value, the icons and the description to `ink` at 38%. `isReadOnly` fills the box with `surface-sunken`.
+- `passwordToggle` (default `false`): makes the field a password field with an `xs` standard `IconButton` in the trailing slot, a struck-through eye while the password is hidden and an open one while it shows. The toggle has one name, "Show password" in the locale or `showPasswordLabel`, and reports its state through `aria-pressed`. A press does not move focus out of the input, and the caret and selection are kept. While the password shows, the input turns spellcheck, autocorrect and autocapitalisation off. `autoComplete` passes through, so set `current-password` or `new-password`. A `trailingIcon` beside it is not drawn, and another `type` is not used; each warns once in development.
+- `oneTimeCode`: `number`, the code's length. It sets `autoComplete="one-time-code"`, a numeric keyboard, the length as `minLength` and `maxLength`, a digits-only pattern and the `numeric` look; anything the call site sets itself wins. Spaces and hyphens typed or pasted are taken out, so `123 456` goes in as `123456`. A short or non-digit code shows "Enter the 6-digit code" in the locale, but only once the field has been left, and clearing the field starts that over; the call site's own `validate` runs first. Ignored on a password field.
 - `inputRef`: a ref to the `<input>` itself, for moving focus to it. `ref` is the field as a whole.
 
 ## Example
@@ -38,6 +41,8 @@ Extends React Aria's `TextField` (less `children`, `isInvalid`, `prefix` and `va
 const { TextField } = window.KansoLabsKansoUi
 <TextField label="Label" defaultValue="Value" description="Supporting line" />
 <TextField label="Label" placeholder="Ada Lovelace" error="Enter a value." />
+<TextField autoComplete="current-password" label="Password" passwordToggle />
+<TextField label="Code" oneTimeCode={6} />
 ```
 
 Spec: https://m3.material.io/components/text-fields/specs, in Kanso's colours, type and metrics.

@@ -1,4 +1,4 @@
-# SegmentedButton
+# SegmentedControl
 
 A row of two to five joined segments, of which one, or with `selectionMode="multiple"` several, is chosen.
 
@@ -12,7 +12,7 @@ It is Kanso's SegmentedControl: one sunken pill, `surface-sunken` with 4px of pa
 
 ## What you provide
 
-- `children`: two to five `SegmentedButton.Segment`s, each with an `id`, which is the key selection is reported by.
+- `children`: two to five `SegmentedControl.Segment`s, each with an `id`, which is the key selection is reported by.
 - `aria-label` or `aria-labelledby`, one of which is required: nothing else names the set.
 
 ## Props
@@ -27,18 +27,18 @@ When the track is squeezed, some padding gives way first, and only then is a lab
 
 ## Parts
 
-- `SegmentedButton.Segment`: one segment. Its `children` are the label and its `id` (required) the selection key: a segment without one would keep a pressed state of its own, apart from the group's selection. `icon` sets an 18px icon before the label; given with no label, the icon is the segment, kept while chosen, and the segment needs an `aria-label`. `isDisabled` turns off one segment; `disableRipple` turns off its ripple.
+- `SegmentedControl.Segment`: one segment. Its `children` are the label and its `id` (required) the selection key: a segment without one would keep a pressed state of its own, apart from the group's selection. `icon` sets an 18px icon before the label; given with no label, the icon is the segment, kept while chosen, and the segment needs an `aria-label`. `isDisabled` turns off one segment; `disableRipple` turns off its ripple.
 
 ## Example
 
 ```jsx
-const { SegmentedButton } = window.KansoLabsKansoUi
+const { SegmentedControl } = window.KansoLabsKansoUi
 
-<SegmentedButton aria-label="Label" defaultSelectedKeys={['first']}>
-  <SegmentedButton.Segment id="first">First item</SegmentedButton.Segment>
-  <SegmentedButton.Segment id="second">Second item</SegmentedButton.Segment>
-  <SegmentedButton.Segment id="third">Third item</SegmentedButton.Segment>
-</SegmentedButton>
+<SegmentedControl aria-label="Label" defaultSelectedKeys={['first']}>
+  <SegmentedControl.Segment id="first">First item</SegmentedControl.Segment>
+  <SegmentedControl.Segment id="second">Second item</SegmentedControl.Segment>
+  <SegmentedControl.Segment id="third">Third item</SegmentedControl.Segment>
+</SegmentedControl>
 ```
 
 Spec: https://m3.material.io/components/segmented-buttons/specs, drawn as Kanso's SegmentedControl.

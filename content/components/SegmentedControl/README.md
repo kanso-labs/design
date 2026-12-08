@@ -59,4 +59,4 @@ Use Chip when several filters can be on together, Tabs to move between pages of 
 
 `k-seg`, `k-seg--fill`, `k-seg__item` with `aria-pressed`; bundle.css gives `aria-selected` and `aria-checked` the same look, for tab and radio markup.
 
-Maps to SegmentedButton in kanso-ui and react-native-kanso-ui; Kanso calls it SegmentedControl.
+Maps to `SegmentedControl` in kanso-ui and react-native-kanso-ui, with a `SegmentedControl.Segment` for each segment.

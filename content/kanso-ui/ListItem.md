@@ -2,11 +2,11 @@
 
 A single list row, flat on the paper: a title with optional leading content, a line under it, an overline and trailing content.
 
-It is Kanso's row, the one `List` draws: 60px, or 44px with `density="compact"`, 16px in from either end with 12px between the slots, its content centred top to bottom. The title is 16 on 22 at weight 500 in `ink`; the line under it and an overline are 13 on 18 in `ink-muted`; and the trailing slot is set in mono with tabular figures. An interactive row takes Kanso's hover and focus layers, ripples at its pressed layer, and draws a 2px `focus-ring` 2px in from its edge. A ListItem draws no hairline of its own, so a `Separator` placed between rows stays. Nothing truncates: a long title wraps and the row grows.
+It is Kanso's row, the one `List` draws: 60px, or 44px with `density="compact"`, 16px in from either end with 12px between the slots, its content centred top to bottom. The title is 16 on 22 at weight 500 in `ink`; the line under it and an overline are 13 on 18 in `ink-muted`; and the trailing slot is set in mono with tabular figures. An interactive row takes Kanso's hover and focus layers, ripples at its pressed layer, and draws a 2px `focus-ring` 2px in from its edge. A ListItem draws no hairline of its own, so a `Divider` placed between rows stays. Nothing truncates: a long title wraps and the row grows.
 
 ## When to use
 
-- One row on its own, or a few presenting rows composed inside an outlined Card with a Separator between them.
+- One row on its own, or a few presenting rows composed inside an outlined Card with a Divider between them.
 - `density="compact"` for one-line rows on the web.
 - A pressable row that does one thing: set `interactive`.
 - Reach for **List** when rows need selection, keyboard navigation between them, sections or paging, and **ListBox** for a list of selectable options.

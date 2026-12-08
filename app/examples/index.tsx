@@ -12,6 +12,7 @@ import {
   Chip,
   ChipGroup,
   Dialog,
+  Divider,
   EmptyState,
   Fab,
   FabMenu,
@@ -29,9 +30,8 @@ import {
   Radio,
   RadioGroup,
   SearchField,
-  SegmentedButton,
+  SegmentedControl,
   Select,
-  Separator,
   Sheet,
   Slider,
   Snackbar,
@@ -293,11 +293,11 @@ function Radios() {
 
 function Segments() {
   return (
-    <SegmentedButton aria-label="View" defaultSelectedKeys={['list']}>
-      <SegmentedButton.Segment id="list">List</SegmentedButton.Segment>
-      <SegmentedButton.Segment id="table">Table</SegmentedButton.Segment>
-      <SegmentedButton.Segment id="week">Week</SegmentedButton.Segment>
-    </SegmentedButton>
+    <SegmentedControl aria-label="View" defaultSelectedKeys={['list']}>
+      <SegmentedControl.Segment id="list">List</SegmentedControl.Segment>
+      <SegmentedControl.Segment id="table">Table</SegmentedControl.Segment>
+      <SegmentedControl.Segment id="week">Week</SegmentedControl.Segment>
+    </SegmentedControl>
   )
 }
 
@@ -423,11 +423,11 @@ function Dividers() {
       <Text block variant="bodyLarge">
         Morning check-in
       </Text>
-      <Separator />
+      <Divider />
       <Text block variant="bodyLarge">
         Weekly review
       </Text>
-      <Separator />
+      <Divider />
       <Text block variant="bodyLarge">
         Evening call
       </Text>
@@ -690,7 +690,7 @@ function Menus() {
       <Menu.Content>
         <Menu.Item id="edit">Edit project</Menu.Item>
         <Menu.Item id="members">Members</Menu.Item>
-        <Menu.Separator />
+        <Menu.Divider />
         <Menu.Item id="leave">Leave project</Menu.Item>
       </Menu.Content>
     </Menu>

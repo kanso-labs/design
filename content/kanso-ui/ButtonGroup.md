@@ -8,7 +8,7 @@ It follows the Material Design button groups page, in Kanso's spacing and corner
 
 - For a few related actions that belong together in one row.
 - With `selectionMode`, for buttons that toggle and whose selection the group keeps, one at a time or several.
-- Reach for `SegmentedButton` for a choice between two to five options drawn as one sunken track, `Toolbar` for a set of controls a screen reader should announce as a toolbar, and `SplitButton` for an action with a menu of alternatives.
+- Reach for `SegmentedControl` for a choice between two to five options drawn as one sunken track, `Toolbar` for a set of controls a screen reader should announce as a toolbar, and `SplitButton` for an action with a menu of alternatives.
 
 ## What you provide
 
@@ -20,7 +20,7 @@ It follows the Material Design button groups page, in Kanso's spacing and corner
 A plain group is React Aria's `Group`; given `selectionMode` it is its `ToggleButtonGroup`, so `selectedKeys`, `defaultSelectedKeys`, `onSelectionChange` and `isDisabled` work as there.
 
 - `variant`: `'standard' | 'connected'`, default `'standard'`. `standard` sets the buttons 8px apart at every size and widens a pressed one; `connected` sets them 2px apart with inner corners of 8px, or 4px at `xs`, and rounds its two ends no more than the theme's pill.
-- `selectionMode`: `'single' | 'multiple'`. Makes every button a toggle: a radio group for `single`, with the arrow keys moving the choice and one tab stop, as `SegmentedButton` has; a toolbar for `multiple`. Left out, the buttons are plain buttons.
+- `selectionMode`: `'single' | 'multiple'`. Makes every button a toggle: a radio group for `single`, with the arrow keys moving the choice and one tab stop, as `SegmentedControl` has; a toolbar for `multiple`. Left out, the buttons are plain buttons.
 - `disallowEmptySelection`: `boolean`. Whether the checked button stays checked when pressed again. Default `true` for `single`, since a radio group always holds a choice, and `false` for `multiple`.
 - `size`: `'xs' | 'md' | 'lg'`, default `'md'`. The size every button takes unless it names its own, and the size the group shapes them for. `xl` and `xxl` are deprecated and draw at `lg`, as Button's do.
 - `shape`: `'round' | 'square'`, default `'round'`. The shape a connected group gives its two ends; `square` takes the size's corner, which the inner corners take too.
