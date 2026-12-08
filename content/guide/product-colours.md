@@ -16,7 +16,7 @@ Violet is the sample product colour: it belongs to no product, and the stories, 
 
 ## Defining a product's colours
 
-A product keeps its colours as data in its own package: a palette that sets the twelve product roles, every one of them, in light and in dark. kanso-ui-core's `defineProductTheme(palette)` turns it into a theme. It checks every pair Kanso's usage notes name, and every Material Design pair the libraries draw, against 4.5:1 for text and 3:1 for everything else in both schemes, and throws a `ProductThemeError` listing each pair that misses. A product passes exactly when it clears what the base clears. Call it once, at module scope, and keep the result as a constant.
+A product keeps its colours as data in its own package: a palette that sets the product roles in light and in dark: eleven it must set, and two it may, `spotlightTonal`, which is worked out from the others when left out, and `ring`, a badge's ring, which is `paper` until a container sets it. kanso-ui-core's `defineProductTheme(palette)` turns it into a theme. It checks every pair Kanso's usage notes name, and every Material Design pair the libraries draw, against 4.5:1 for text and 3:1 for everything else in both schemes, and throws a `ProductThemeError` listing each pair that misses. A product passes exactly when it clears what the base clears. Call it once, at module scope, and keep the result as a constant.
 
 ```js
 import { defineProductTheme } from '@kanso-labs/kanso-ui-core'

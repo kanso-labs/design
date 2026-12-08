@@ -4,6 +4,8 @@ A surface that holds related content, separated from the page by a shadow or a h
 
 It is Kanso's card on Material Design's cards page: `kanso-surface` with 20px corners and 16px of padding. The default card is lifted by `shadow-1`; the flat card draws a `divider` hairline, or `outline` when it is pressable. A pressable card no longer lifts on hover: it takes Kanso's hover and focus layers, 8% and 10% of `ink`, ripples at its pressed layer, and takes the focus ring. A disabled card fills at 12% of `ink` and fades its content to 38%. `interactive` and `render` are separate choices — one makes the card pressable, the other decides which element it is.
 
+The card sets `--kui-color-ring` to its own fill, so a `Badge` on it rings itself in the card, and draws the badge's `ink` mark even inside a SpotlightCard, whose inverted mark it sets back.
+
 ## When to use
 
 - To group a headline, supporting text, media or actions that belong together.

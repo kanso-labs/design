@@ -157,4 +157,5 @@ function Summary() {
 | NavigationPane | Built in kanso-ui since 0.60.0 and in react-native-kanso-ui since 0.23.0, in place of `NavigationRail` and `NavigationTree`, which are deprecated. |
 | StatusMark, InlineAlert | Built under the same names, in kanso-ui since 0.56.0 and in react-native-kanso-ui since 0.21.0. |
 | SpotlightCard | Built in kanso-ui since 0.57.0; coming in react-native-kanso-ui. |
+| Timeline | Built on the timeline pattern, in kanso-ui's next release after 0.61.0, with `Highlight` for a search result's matched term and `GlyphPicker` for choosing a glyph. |
 

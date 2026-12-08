@@ -4,8 +4,10 @@ The timeline is everything a person did and will do today, in one list ordered b
 
 ## On phones
 
-- Under the spotlight and the summary, "Later today" lists what is still ahead as two-line `ListItem` rows: the time in mono in the `leading` slot, the title, and a `supporting` line with the status mark and the kind ("Task · Home").
-- What already happened folds into "Earlier" above the now line, collapsed to one line ("Earlier · 5"), so the screen stays about the rest of the day. A `Disclosure` holds it.
+- Under the spotlight and the summary, a `Timeline` lists the day as two-line rows: the time in mono in a column of its own, the status mark, the title, and a `supporting` line with the kind and the state in words ("First item · next").
+- The now mark sits between the rows, the time in an accent pill with an accent dot and line.
+- What already happened and is done folds into "Earlier" above the now mark, collapsed to one row that counts it ("Earlier · 5 done"), so the screen stays about the rest of the day. A past row that is late, missed or still under way stays in view.
+- On a narrow screen or at a large text size the time moves above its title, so the title keeps room for its words.
 
 ## On the web
 
@@ -32,4 +34,4 @@ The timeline is everything a person did and will do today, in one list ordered b
 
 ## Components
 
-`ListItem`, `Table`, `StatusMark`, `Badge`, `Separator` (with its now line), `SegmentedButton` (in SegmentedControl's look).
+`Timeline`, `ListItem`, `Table`, `StatusMark`, `Badge`, `Separator` (with its now line), `SegmentedButton` (in SegmentedControl's look).
