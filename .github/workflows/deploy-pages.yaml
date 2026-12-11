@@ -28,7 +28,7 @@ jobs:
         uses: actions/checkout@v7.0.1
 
       - name: Set up Node
-        uses: kanso-labs/actions/setup-node@v4.8.4
+        uses: kanso-labs/actions/setup-node@v4.8.5
 
       # The build reads kanso-ui-core's usage notes from GitHub and
       # react-native-kanso-ui's declarations from npm. The token keeps the
