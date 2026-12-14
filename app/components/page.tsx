@@ -1,4 +1,4 @@
-import { Breadcrumbs, Code, Link, Separator, Text } from '@kanso-labs/kanso-ui'
+import { Breadcrumbs, Code, Divider, Link, Text } from '@kanso-labs/kanso-ui'
 import type { ReactNode } from 'react'
 import Markdown, { type Components } from 'react-markdown'
 import rehypeSlug from 'rehype-slug'
@@ -375,7 +375,7 @@ const components: Components = {
       {children}
     </Text>
   ),
-  hr: () => <Separator />,
+  hr: () => <Divider />,
   p: ({ children }) => (
     <Text block variant="bodyLarge">
       {children}

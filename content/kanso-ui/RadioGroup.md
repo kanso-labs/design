@@ -35,7 +35,7 @@ message while the radios keep their colours.
 - The radios stack, as Kanso has them, so long labels wrap cleanly.
   `orientation="horizontal"` is deprecated: it still lays them along a line,
   with a warning in development. For a short set of choices in one row, use a
-  `SegmentedButton`.
+  `SegmentedControl`.
 - `description`: a hint under the group. Replaced by `error` when there is one.
 - `error`: the problem with the current selection; puts the group in its error
   state and sets `aria-invalid`.

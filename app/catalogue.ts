@@ -102,7 +102,7 @@ export const catalogue: Component[] = [
     'SegmentedControl',
     'Selection',
     'One choice, outlined when selected',
-    'SegmentedButton',
+    'SegmentedControl',
   ),
   entry('Slider', 'Selection', 'Focus length, value always in text', 'Slider'),
   entry('Switch', 'Selection', 'On, off and disabled', 'Switch'),
@@ -128,7 +128,7 @@ export const catalogue: Component[] = [
   entry('Avatar', 'Content', 'Sizes, styles, stack and persona', 'Avatar'),
   entry('Badge', 'Content', 'Status in words, colour second', 'Badge'),
   entry('Card', 'Content', 'Default, web, flush and flat', 'Card'),
-  entry('Divider', 'Content', 'Hairline and the now line', 'Separator'),
+  entry('Divider', 'Content', 'Hairline and the now line', 'Divider'),
   // kanso-ui has StatusMark and InlineAlert since 0.56.0, Figure and
   // SpotlightCard since 0.57.0, NavigationPane since 0.60.0, and Timeline,
   // Highlight and GlyphPicker since 0.62.0.

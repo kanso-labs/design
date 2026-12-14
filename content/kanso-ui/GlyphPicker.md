@@ -7,7 +7,7 @@ No Material Design page draws one; it takes the icon button's metrics at Kanso's
 ## When to use
 
 - To let a person pick a mark for something they made, from a handful of glyphs in view.
-- For a colour, use `ColorSwatchPicker`; for a few labelled options, `RadioGroup` or `SegmentedButton`.
+- For a colour, use `ColorSwatchPicker`; for a few labelled options, `RadioGroup` or `SegmentedControl`.
 
 ## What you provide
 

@@ -1,4 +1,4 @@
-# Separator
+# Divider
 
 A 1px rule between items, horizontal or vertical, in Kanso's `divider` hairline; or, given a `label`, Kanso's now line.
 
@@ -9,7 +9,7 @@ It is Kanso's divider in the three forms of the Material Design divider page: fu
 - To divide rows in a list or a stack, or items in a row, where spacing alone does not separate them enough.
 - `inset="start"` between list rows, so the rule lines up with their text rather than the container's edge.
 - Inside a `Menu` or `Toolbar`, where it joins the collection or turns across the toolbar's direction through React Aria's context.
-- `DisclosureGroup` draws its own rules between sections, so a separator is not needed there, and a `List` draws a hairline above every row after the first.
+- `DisclosureGroup` draws its own rules between sections, so a divider is not needed there, and a `List` draws a hairline above every row after the first.
 - With `label`, to mark the current time in a list ordered by time, between the last entry before it and the first after it, once per list.
 
 ## What you provide
@@ -29,19 +29,19 @@ Extends React Aria's `Separator`.
 ## Example
 
 ```jsx
-const { Separator, Stack, Text } = window.KansoLabsKansoUi
+const { Divider, Stack, Text } = window.KansoLabsKansoUi
 
 <Stack gap="none">
   <Text variant="bodyMedium">First item</Text>
-  <Separator inset="start" />
+  <Divider inset="start" />
   <Text variant="bodyMedium">Second item</Text>
 </Stack>
 
-<Separator label={<>Now · <time>14:32</time></>} />
+<Divider label={<>Now · <time>14:32</time></>} />
 
 <Stack direction="row" gap="md" align="center">
   <Text variant="labelLarge">First</Text>
-  <Separator orientation="vertical" />
+  <Divider orientation="vertical" />
   <Text variant="labelLarge">Second</Text>
 </Stack>
 ```

@@ -48,7 +48,7 @@ It follows Kanso's Menu page, on Material Design's menu: `kanso-surface` with a 
   `isDisabled` greys it out. An item that opens a submenu draws the chevron
   itself.
 - `Menu.Section`: a named group of items; `header` names it, in `t-label` and `ink-muted`.
-- `Menu.Separator`: a rule between groups, with 4px either side.
+- `Menu.Divider`: a rule between groups, with 4px either side.
 - `Menu.Submenu`: exactly two children, the `Menu.Item` that opens it and the
   `Menu.Content` it opens. `delay` is how long the pointer rests before it
   opens, 200ms by default.
@@ -65,7 +65,7 @@ const { Menu, Button } = window.KansoLabsKansoUi
   <Menu.Content>
     <Menu.Item id="cut" keyShortcuts="Control+X" shortcut="Ctrl X">Cut</Menu.Item>
     <Menu.Item id="copy" keyShortcuts="Control+C" shortcut="Ctrl C">Copy</Menu.Item>
-    <Menu.Separator />
+    <Menu.Divider />
     <Menu.Item id="delete" isCritical>Delete</Menu.Item>
   </Menu.Content>
 </Menu>

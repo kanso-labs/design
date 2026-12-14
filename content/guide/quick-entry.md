@@ -11,7 +11,7 @@ Quick entry adds something to the timeline, whatever its kind. It always happens
 ## The form
 
 1. **Title:** "Add at 14:32", the time the entry will be added at, editable with a `TimeField`.
-2. **Kind:** a full-width segmented control with one segment per kind. The fields below change with it. `SegmentedButton` is the control today.
+2. **Kind:** a full-width segmented control with one segment per kind. The fields below change with it. `SegmentedControl` is the control.
 3. **Fields:** a label above each, the fewest that make sense: `TextField` for what, `NumberField` or `TextField` for an amount (in mono), `Select` for a list or a project.
 4. **Action:** one ink button that names the outcome: "Add an entry".
 
@@ -25,4 +25,4 @@ Quick entry adds something to the timeline, whatever its kind. It always happens
 
 ## Components
 
-`Fab`, `Sheet`, `SegmentedButton` (in SegmentedControl's look), `TextField`, `NumberField`, `TimeField`, `Select`, `Button`, `Snackbar`.
+`Fab`, `Sheet`, `SegmentedControl`, `TextField`, `NumberField`, `TimeField`, `Select`, `Button`, `Snackbar`.

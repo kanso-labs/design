@@ -14,7 +14,7 @@ import './styles/generated/tokens.css'
 import './styles/theme.css'
 import './styles/layout.css'
 
-import { Button, Stack, Text } from '@kanso-labs/kanso-ui'
+import { Button, I18nProvider, Stack, Text } from '@kanso-labs/kanso-ui'
 
 import { SCRIPT } from './appearance'
 import { MEASUREMENT_ID } from './components/analytics'
@@ -76,7 +76,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
         />
       </head>
       <body>
-        {children}
+        {/* The site is in English, which kanso-ui builds in, so pinning it
+            keeps a reader whose browser asks for another language from
+            waiting on that language's words after hydration. */}
+        <I18nProvider locale="en-US">{children}</I18nProvider>
         <ScrollRestoration />
         <Scripts />
       </body>

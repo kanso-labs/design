@@ -20,7 +20,7 @@ gap to the label is 12px.
 - A setting that takes effect the moment it is flipped.
 - An option that only applies once a form is submitted: use `Checkbox`.
 - A choice between more than two states: use `RadioGroup` or a
-  `SegmentedButton`.
+  `SegmentedControl`.
 
 ## What you provide
 

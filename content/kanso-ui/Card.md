@@ -9,7 +9,7 @@ The card sets `--kui-color-ring` to its own fill, so a `Badge` on it rings itsel
 ## When to use
 
 - To group a headline, supporting text, media or actions that belong together.
-- As the container for a bordered list: an outlined card with `padding="none"` and a `Separator` between rows.
+- As the container for a bordered list: an outlined card with `padding="none"` and a `Divider` between rows.
 - Make it `interactive` when the whole card is the thing you press. Kanso's page draws a card that is not a control, so prefer a card whose title is a link and whose actions are buttons of their own. Leave it static when it only holds content, including its own buttons — reach for `Button` inside it instead.
 - For a card that navigates, pass an anchor through `render` so it is a real link rather than a button with a click handler.
 
