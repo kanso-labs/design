@@ -48,7 +48,7 @@
     "@react-router/dev": "8.5.4",
     "@resvg/resvg-js": "2.6.2",
     "@types/node": "26.6.12",
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "fflate": "0.8.4",
     "harfbuzzjs": "1.6.4",
