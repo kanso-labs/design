@@ -52,7 +52,7 @@
     "@types/react-dom": "19.3.0",
     "fflate": "0.8.4",
     "harfbuzzjs": "1.6.4",
-    "oxfmt": "0.83.0",
+    "oxfmt": "0.84.0",
     "pagefind": "1.6.0",
     "typescript": "7.1.2",
     "vite": "8.4.5",
